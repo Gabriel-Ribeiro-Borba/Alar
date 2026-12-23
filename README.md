@@ -1,4 +1,4 @@
-# Envergadura
+# Alar
 
 Plataforma de estudos: do zero a engenheiro(a) de IA. HTML, CSS e JavaScript puros, sem etapa de build.
 

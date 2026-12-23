@@ -18,7 +18,7 @@ const SEM = "O tutor funciona quando você abre esta página pelo claude.ai, com
 
 const base = () => {
   const p = P.atual(), km = Math.round(P.km());
-  return `Contexto: a pessoa estuda na plataforma Envergadura para ir do zero a engenheiro(a) de IA. Mora no Brasil e tem cerca de 1 ano de curso de Análise e Desenvolvimento de Sistemas. Módulo atual: ${p ? p.titulo : "todos concluídos"} (${km} de ${P.total()} horas planejadas). Responda em português do Brasil, salvo no modo de inglês. Seja breve: até 180 palavras, a não ser que peçam mais. Formato: Markdown simples, sem títulos.`;
+  return `Contexto: a pessoa estuda na plataforma Alar para ir do zero a engenheiro(a) de IA. Mora no Brasil e tem cerca de 1 ano de curso de Análise e Desenvolvimento de Sistemas. Módulo atual: ${p ? p.titulo : "todos concluídos"} (${km} de ${P.total()} horas planejadas). Responda em português do Brasil, salvo no modo de inglês. Seja breve: até 180 palavras, a não ser que peçam mais. Formato: Markdown simples, sem títulos.`;
 };
 
 function desenha() {
