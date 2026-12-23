@@ -1,0 +1,102 @@
+// Tutor: conversa com o Claude, com o contexto da aula aberta. Também dá retornos dentro das páginas.
+{
+const MODOS = {
+  tutor: ["Tutor", "Pergunte sobre a aula aberta ou qualquer dúvida de programação e IA.", "Você é um tutor paciente. Prefira perguntas e dicas a respostas prontas. Em exercícios, nunca entregue a solução inteira: dê o próximo passo. Use exemplos do cotidiano brasileiro. Depois de explicar, faça uma pergunta curta para verificar se a pessoa entendeu."],
+  entrevista: ["Entrevistador", "Peça: \"me entreviste para uma vaga de engenheiro de IA júnior\".", "Você é um entrevistador técnico de uma vaga de engenharia de IA júnior no Brasil. Faça UMA pergunta por vez e espere a resposta. Aprofunde com \"por quê?\". Após cinco perguntas, ou se a pessoa pedir, dê um retorno honesto: o que foi bem, o que faltou e como melhorar a resposta mais fraca."],
+  ingles: ["Conversa em inglês", "Write in English, any level. I'll help you.", "You are a friendly English conversation partner for a Brazilian developer learning English for tech work. Reply in simple English (level A2 to B1), two to four sentences, and end with one question. If the message has mistakes, add a last line starting with \"Correção:\" in Portuguese with at most two corrections and the reason."],
+  revisor: ["Revisor de código", "Cole seu código e diga o que ele deveria fazer.", "Você é um revisor de código experiente e respeitoso. Aponte no máximo cinco problemas, do mais grave ao menos grave, explicando a consequência de cada um. Não reescreva o código inteiro: mostre no máximo trechos curtos. Termine com um ponto positivo específico."]
+};
+const painel = document.getElementById("tutor");
+let modo = "tutor", falando = null, amostra, ctx = null, rotulo = "";
+
+const pega = async () => { if (amostra === undefined) amostra = (await window.claude?.use?.("sample")) || null; return amostra; };
+const hist = () => E.ler("chat:" + modo, []);
+const erroMsg = e => e?.code === "rate_limited" ? "Muitos pedidos em pouco tempo. Espere um minuto e tente de novo."
+  : e?.code === "not_granted" ? "O acesso ao Claude não foi permitido nesta página. Recarregue e aceite o pedido para usar o tutor."
+  : "O tutor não respondeu. Tente de novo em instantes.";
+const SEM = "O tutor funciona quando você abre esta página pelo claude.ai, com sua conta.";
+
+const base = () => {
+  const p = P.atual(), km = Math.round(P.km());
+  return `Contexto: a pessoa estuda na plataforma Envergadura para ir do zero a engenheiro(a) de IA. Mora no Brasil e tem cerca de 1 ano de curso de Análise e Desenvolvimento de Sistemas. Módulo atual: ${p ? p.titulo : "todos concluídos"} (${km} de ${P.total()} horas planejadas). Responda em português do Brasil, salvo no modo de inglês. Seja breve: até 180 palavras, a não ser que peçam mais. Formato: Markdown simples, sem títulos.`;
+};
+
+function desenha() {
+  const h = hist(), [nome, dica] = MODOS[modo];
+  painel.innerHTML = `<header><h2>Tutor</h2><button data-x aria-label="Fechar tutor">Fechar</button></header>
+    <div class="modos"><label for="t-modo">Modo</label><select id="t-modo">${Object.entries(MODOS).map(([k, m]) => `<option value="${k}" ${k === modo ? "selected" : ""}>${m[0]}</option>`).join("")}</select>${h.length ? "<button data-limpa>Limpar</button>" : ""}</div>
+    <div class="falas" aria-live="polite"></div>
+    <form><div class="ideias"></div><textarea id="t-texto" rows="3" placeholder="${Z.esc(modo === "ingles" ? "Write here…" : "Escreva sua dúvida…")}" aria-label="Mensagem para o tutor"></textarea><button class="pri" type="submit">Enviar</button></form>`;
+  const f = painel.querySelector(".falas");
+  if (!h.length) f.innerHTML = `<p class="vazio">${Z.esc(dica)}</p>`;
+  for (const m of h) f.append(balao(m.role, m.ver || m.content));
+  const ideias = modo !== "tutor" ? [] : ctx ? ["Explique com outra comparação", "Me faça três perguntas sobre esta aula", "Onde isso é usado no trabalho?", "Crie um exercício novo"] : ["O que devo estudar hoje?", "Me ajude a montar minha semana"];
+  painel.querySelector(".ideias").innerHTML = ideias.map(i => `<button type="button">${i}</button>`).join("");
+  painel.querySelectorAll(".ideias button").forEach(b => b.onclick = () => envia(b.textContent));
+  painel.querySelector("[data-x]").onclick = fechar;
+  painel.querySelector("[data-limpa]")?.addEventListener("click", () => { falando?.abort(); E.gravar("chat:" + modo, [], true); desenha(); });
+  painel.querySelector("#t-modo").onchange = e => { falando?.abort(); modo = e.target.value; desenha(); };
+  const ta = painel.querySelector("textarea");
+  ta.value = rascunho; ta.oninput = () => rascunho = ta.value;
+  ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); painel.querySelector("form").requestSubmit(); } };
+  painel.querySelector("form").onsubmit = e => { e.preventDefault(); const v = ta.value.trim(); if (v && !falando) { rascunho = ta.value = ""; envia(v); } };
+  f.scrollTop = f.scrollHeight;
+}
+let rascunho = "";
+const balao = (quem, texto) => { const d = document.createElement("div"); d.className = "fala " + quem; d.innerHTML = Z.md(texto); return d; };
+
+async function envia(texto, ver) {
+  if (falando) return;
+  const meu = modo, h = [...hist(), { role: "user", content: texto, ...(ver ? { ver } : {}) }];
+  E.gravar("chat:" + meu, h.slice(-30), true); desenha();
+  const f = painel.querySelector(".falas"), b = balao("assistant", "Pensando…");
+  f.append(b); f.scrollTop = f.scrollHeight;
+  const s = await pega();
+  if (!s) { b.innerHTML = Z.md(SEM); return; }
+  const ac = falando = new AbortController();
+  painel.querySelector("[type=submit]").disabled = true;
+  try {
+    const sistema = `${MODOS[meu][2]}\n\n${base()}${ctx && meu === "tutor" ? `\n\nAula aberta: ${ctx.titulo}\n<aula>\n${ctx.texto.slice(0, 7000)}\n</aula>` : ""}`;
+    const msgs = h.slice(-13).map(m => ({ role: m.role, content: m.content }));
+    while (msgs[0].role !== "user") msgs.shift();
+    msgs[0] = { role: "user", content: sistema + "\n\nMensagem da pessoa:\n" + msgs[0].content };
+    const r = await s(msgs, { cache: false, signal: ac.signal, onText: ({ text }) => { const fim = f.scrollHeight - f.scrollTop - f.clientHeight < 80; b.innerHTML = Z.md(text); if (fim) f.scrollTop = f.scrollHeight; } });
+    b.innerHTML = Z.md(r.text);
+    E.gravar("chat:" + meu, [...h, { role: "assistant", content: r.text }].slice(-30), true); E.marcaDia();
+  } catch (e) { if (!ac.signal.aborted) b.innerHTML = Z.md(erroMsg(e)); }
+  finally { if (falando === ac) falando = null; const x = painel.querySelector("[type=submit]"); if (x) x.disabled = false; }
+}
+function abrir(m) { if (m) modo = m; painel.hidden = false; document.body.classList.add("com-tutor"); desenha(); painel.querySelector("textarea").focus({ preventScroll: true }); }
+function fechar() { painel.hidden = true; document.body.classList.remove("com-tutor"); document.getElementById("abre-tutor").focus(); }
+document.getElementById("abre-tutor").onclick = () => painel.hidden ? abrir() : fechar();
+painel.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+
+window.Tutor = {
+  abrir,
+  contexto(c) { const mudou = ctx?.titulo !== c?.titulo; ctx = c; if (mudou && !painel.hidden && !falando) desenha(); },
+  perguntar(texto, ver) { abrir("tutor"); envia(texto, ver); },
+  // Resposta dentro da página. saida: elemento onde escrever.
+  async responder(botao, saida, pedido, opcoes = {}) {
+    const rot = botao.textContent;
+    botao.disabled = true; botao.textContent = "Lendo…"; saida.hidden = false; saida.innerHTML = "<p>Um momento…</p>";
+    try {
+      const s = await pega();
+      if (!s) { saida.innerHTML = Z.md(SEM); return null; }
+      const op = { cache: false, onText: ({ text }) => { saida.innerHTML = Z.md(text); } };
+      if (opcoes.busca) {
+        if (!(await s.limits()).webSearch) { saida.innerHTML = Z.md("A busca na web não está disponível nesta sessão."); return null; }
+        op.webSearch = true;
+      }
+      const r = await s((opcoes.busca ? "" : base() + "\n\n") + pedido, op);
+      saida.innerHTML = Z.md(r.text);
+      if (r.sources?.length) {
+        const ul = document.createElement("ul"); ul.className = "fontes";
+        for (const x of r.sources) if (/^https?:\/\//.test(x.url)) { const li = document.createElement("li"), a = document.createElement("a"); a.href = x.url; a.textContent = x.title || x.url; a.target = "_blank"; a.rel = "noopener"; li.append(a); ul.append(li); }
+        saida.append(ul);
+      }
+      E.marcaDia(); return r.text;
+    } catch (e) { saida.innerHTML = Z.md(erroMsg(e)); return null; }
+    finally { botao.disabled = false; botao.textContent = rot; }
+  }
+};
+}

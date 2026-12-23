@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Envergadura</title>
+<meta name="claude:search" content="Plataforma de estudos em português para ir do zero a engenheiro de IA. O progresso aparece como uma asa de planador em 3D, de madeira e linho, que é revestida conforme a pessoa estuda 25 módulos. Traz aulas, exercícios em Python corrigidos na página, provas, revisão espaçada, projetos de portfólio, posts para o LinkedIn, diário de sessões de estudo e um tutor de IA. Também conhecida como roadmap, trilha ou curso de engenharia de IA.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Zalando+Sans+Expanded:wght@300..700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-tela="inicio">
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Envergadura, início"><svg viewBox="-1 -12 102 16" aria-hidden="true"><path fill-rule="evenodd" d="M0 0C.6-4.600 12-11.200 36-11.200C62-11.200 84-4.800 100 0C80 .3 62 1 46 1.900C30 2.800 20 3.500 12 3.300C4 3 0 2 0 0ZM11-2.800a4.600 4.600 0 1 0 9.200 0a4.600 4.600 0 1 0-9.200 0ZM36.500-4.400a5 5 0 1 0 10 0a5 5 0 1 0-10 0ZM66-3.200a3.200 3.200 0 1 0 6.400 0a3.200 3.200 0 1 0-6.400 0Z"/></svg><b>Envergadura</b></a>
+  <nav id="nav" aria-label="Principal"></nav>
+  <div class="ferramentas"><button id="abre-busca">Buscar</button><button id="sessao">Iniciar sessão</button><button id="abre-tutor">Tutor</button><claude-share></claude-share></div>
+  <div id="lido" hidden></div>
+</header>
+<main id="tela" tabindex="-1"><p class="carregando">Carregando os módulos…</p></main>
+<aside id="tutor" aria-label="Tutor" hidden></aside>
+<dialog id="dialogo"></dialog>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script id="three" src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" async onerror="this.dataset.falhou=1"></script>
+<script src="js/estacoes.js"></script>
+<script src="js/conteudo.js"></script>
+<script src="js/estado.js"></script>
+<script src="js/python.js"></script>
+<script src="js/figuras.js"></script>
+<script src="js/asa.js"></script>
+<script src="js/tutor.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
