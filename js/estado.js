@@ -87,6 +87,10 @@ window.E = {
 };
 
 // ---- progresso, medido em horas de esforço ----
+// Uma etapa conclui quando o trabalho (passos e projetos essenciais) está feito e a pessoa mostrou que aprendeu (critérios e explicação).
+// Chaves da prova: pronto:<etapa>/<n> critério, /x<n> ponto da explicação, /visto, /ok data da conclusão, /r7 e /r30 revisões. Os textos ficam em txt:<etapa>/.
+// Quem terminou o trabalho da etapa antes desta data continua com ela concluída.
+const REGRA = Date.UTC(2026, 11, 24), DIA = 864e5;
 window.P = {
   feito: p => !!E.ler("passo:" + p.k),
   // Passos na ordem em que aparecem. Com "priorizar português", a alternativa brasileira assume o lugar do passo original.
@@ -98,15 +102,33 @@ window.P = {
     const ps = P.passos(e), ess = e.projetos.filter(p => p.nivel === "essencial"), fp = p => E.ler("proj:" + p.id) === "pronto";
     const total = ps.reduce((a, x) => a + x.p.h, 0) + ess.reduce((a, p) => a + p.horas, 0);
     const feitas = ps.reduce((a, x) => a + (P.feito(x.p) ? x.p.h : 0), 0) + ess.reduce((a, p) => a + (fp(p) ? p.horas : 0), 0);
-    return { total: Math.round(total), feitas, f: total ? feitas / total : 0, itens: ps.length + ess.length, prontos: ps.filter(x => P.feito(x.p)).length + ess.filter(fp).length, completa: feitas >= total - .01 };
+    return { total: Math.round(total), feitas, f: total ? feitas / total : 0, itens: ps.length + ess.length, prontos: ps.filter(x => P.feito(x.p)).length + ess.filter(fp).length, ...P.conclusao(e, feitas >= total - .01, [...ps.map(x => "passo:" + x.p.k), ...ess.map(p => "proj:" + p.id)]) };
   },
+  conclusao(e, trabalho, chaves) { const provou = !!E.ler(`pronto:${e.id}/ok`), antiga = trabalho && !provou && chaves.every(k => E.quando(k) < REGRA); return { trabalho, antiga, completa: trabalho && (provou || antiga) }; },
+  criterios: e => e.pronto.map((_, k) => `pronto:${e.id}/${k}`),
+  pontos: e => (PERGUNTAS[e.id]?.explica[1] || []).map((_, k) => `pronto:${e.id}/x${k}`),
+  // Chamada a cada marcação. Devolve true só no momento em que a etapa conclui.
+  confere(e) {
+    const ok = `pronto:${e.id}/ok`, tudo = [...P.criterios(e), ...P.pontos(e)].every(k => E.ler(k));
+    if (E.ler(ok)) { if (!tudo) E.gravar(ok, 0, true); return false; }
+    if (!tudo || !P.situacao(e).trabalho) return false;
+    E.gravar(ok, 1, true); return true;
+  },
+  // A próxima revisão da etapa: 7 e 30 dias depois de concluir. Se a de 7 passou em branco por 30 dias, vale só a de 30.
+  revisao(e) {
+    if (!PERGUNTAS[e.id] || !E.ler(`pronto:${e.id}/ok`) || !P.situacao(e).trabalho) return null;
+    const t = E.quando(`pronto:${e.id}/ok`), feita = d => E.ler(`pronto:${e.id}/r${d}`) && E.quando(`pronto:${e.id}/r${d}`) > t;
+    const dias = !feita(7) && !feita(30) && Date.now() < t + 30 * DIA ? 7 : feita(30) ? 0 : 30;
+    return dias ? { e, dias, em: new Date(t + dias * DIA), hoje: Date.now() >= t + dias * DIA } : null;
+  },
+  revisoes: () => ETAPAS.map(P.revisao).filter(r => r?.hoje),
   soma(lista = ETAPAS) { return lista.reduce((a, e) => { const s = P.situacao(e); return { total: a.total + s.total, feitas: a.feitas + s.feitas }; }, { total: 0, feitas: 0 }); },
   atual: () => ETAPAS.find(e => !e.opcional && !P.situacao(e).completa) || ETAPAS.find(e => !P.situacao(e).completa),
-  // Próxima coisa a fazer dentro de uma etapa: primeiro os passos, depois os projetos essenciais
+  // Próxima coisa a fazer dentro de uma etapa: os passos, os projetos essenciais e, por fim, mostrar que aprendeu
   proximo(e) {
     if (!e) return null;
     const x = P.passos(e).find(x => !P.feito(x.p)); if (x) return { tipo: "passo", x: x.p };
-    const p = e.projetos.find(p => p.nivel === "essencial" && E.ler("proj:" + p.id) !== "pronto"); return p ? { tipo: "projeto", x: p } : null;
+    const p = e.projetos.find(p => p.nivel === "essencial" && E.ler("proj:" + p.id) !== "pronto"); return p ? { tipo: "projeto", x: p } : P.situacao(e).completa ? null : { tipo: "prova", x: e };
   }
 };
 }

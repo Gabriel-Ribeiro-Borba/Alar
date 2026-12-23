@@ -74,6 +74,9 @@ li:hover>.livro{transform:rotateY(-6deg)}.livro::after{content:"";position:absol
 .leituras{margin-top:10px}.leituras li{padding:16px 0}.leituras li+li{border-top:1px solid var(--linha)}
 .pronto{margin-top:12px}.pronto label{display:flex;gap:14px;align-items:flex-start;padding:11px 0;font-weight:400;font-size:1.04rem;cursor:pointer}.pronto input{margin-top:3px}.pronto span{transition:color .2s}.pronto :checked+span{color:var(--apoio)}
 
+/* mostrar que aprendeu */
+.prova h3{margin-top:30px}.pergunta{font-size:1.16rem;font-weight:500;margin:8px 0 14px;max-width:36em}.prova textarea{margin-top:8px}.prova .acoes{margin-top:14px}.pontos{margin-top:22px}.pontos>p{max-width:44em}.fecho{margin-top:26px;padding:18px 20px;background:var(--tom);border-radius:14px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.fecho.ok{background:var(--verde-tom)}dialog .pontos{margin-top:6px}dialog .pontos ul{list-style:none;padding:0}dialog [hidden]{display:none}
+.revisar ul{margin-top:14px}.revisar li{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid var(--linha)}.revisar li:last-child{border-bottom:1px solid var(--linha)}.revisar li p{color:var(--apoio)}.revisar button{flex:none}
 /* projetos e posts */
 .marco{padding:24px;background:var(--tom);border-radius:14px}.marco.completo{background:var(--verde-tom)}.marco p{margin-top:8px;max-width:44em}.marco ul{margin-top:4px;font-size:.99rem}.marco li,.fase .marco li+li{border:0;animation:none}.marco li a,.fase .marco li a{display:inline;padding:0;text-decoration:underline;text-decoration-color:var(--borda);text-decoration-thickness:1px}.marco .botao{margin-top:18px}.etapa article>.marco{margin-top:64px}
 .vitrine>p+p{margin-top:10px}.vitrine .barra-etapa{margin-top:20px}.vitrine .lista-p{margin-top:18px}.partes{display:flex;flex-wrap:wrap;gap:2px 16px}

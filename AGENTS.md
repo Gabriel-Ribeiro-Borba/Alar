@@ -17,6 +17,7 @@ Não reverta sem pedido explícito do dono do projeto.
 - **O mercado define o peso.** Software, busca, avaliação e agentes recebem mais horas. Ajuste fino é etapa opcional.
 - **Três projetos de portfólio.** Ficam em `PORTFOLIO` e crescem no mesmo repositório, parte por parte. O resto é exercício. Projeto novo entra como exercício, a não ser que substitua uma parte.
 - **LLM cedo, candidatura no meio.** Há um projeto com LLM já na etapa Python, e o `MARCO` manda a pessoa se candidatar depois da fase de software, sem esperar o fim.
+- **Concluir é mostrar que aprendeu.** A etapa conclui com passos, projetos, critérios e uma explicação. A pergunta volta em 7 dias, e outra em 30. Funciona sem o tutor: ela marca os pontos que disse. Nada trava a navegação.
 - **Horas contam.** Curso longo que não é indispensável fica em `opcoes`, para o caminho obrigatório não crescer.
 - **Posts sem experiência inventada.** Todo post tem pelo menos um espaço `[ ]` para o caso real de quem publica.
 - **O nome é Alar.** Existiram versões com mapa de metrô e com asa em 3D. As duas foram descartadas por parecerem feitas por IA.
@@ -40,6 +41,7 @@ HTML, CSS e JavaScript puros. Sem framework, sem build, sem dependências. Todos
 | Arquivo | Papel |
 |---|---|
 | `dados/etapas.js` | `FASES`, `ETAPAS`, `TRILHAS`, `LIVROS`, `PORTFOLIO` e `MARCO`. O formato está no comentário do topo |
+| `dados/perguntas.js` | `PERGUNTAS`: o que a pessoa explica para concluir a etapa e nas revisões |
 | `dados/projetos.md` | Projetos e posts. O formato está no topo |
 | `js/conteudo.js` | Junta os dados em `Z` e converte Markdown |
 | `js/estado.js` | `E` guarda o estado; `P` calcula o progresso em horas |
@@ -57,7 +59,8 @@ A mesma base roda em dois lugares:
 ## Regras que protegem o progresso de quem já usa
 
 - Não mude `id` de etapa, passo, projeto ou post. Para trocar um material, crie um item com `id` novo.
-- Critério novo em `pronto` entra no fim da lista: a marcação é salva pela posição.
+- Critério novo em `pronto` e ponto novo em `explica` entram no fim da lista: a marcação é salva pela posição.
+- Não mude a data `REGRA` em `js/estado.js`: ela mantém concluídas as etapas de quem terminou antes da explicação existir.
 - Não mude a chave `linha-zero-v1` do `localStorage`, nem os prefixos em `js/estado.js`.
 
 ## Como acrescentar um material
