@@ -97,6 +97,27 @@ O que eu mudei no meu estudo depois disso: [ex.: tento por 15 minutos antes de p
 
 **Por que se destaca.** Pouca gente em início de curso explica um modelo de linguagem com 30 linhas próprias.
 
+:::projeto python | python/primeiro-llm | Seu primeiro programa com LLM | essencial | 6
+**O que é.** Uma versão nova do controle de gastos. Você escreve "gastei 45 no mercado ontem" e um LLM devolve descrição, valor e categoria para o seu programa guardar.
+
+**Por que agora.** É uma amostra da profissão antes dos meses de base. Você vai ver com os próprios olhos onde o modelo ajuda e onde ele erra. O assunto volta com calma na etapa LLMs por API.
+
+**Antes de começar.** Instale o [Ollama](https://ollama.com/download), que roda modelos no seu computador, de graça e sem chave. Baixe um modelo pequeno do [catálogo](https://ollama.com/library) e siga o exemplo da [biblioteca para Python](https://pypi.org/project/ollama/).
+
+**Passos**
+1. Faça o modelo responder a uma pergunta qualquer dentro de um programa seu.
+2. Escreva a função `entende(frase)`. Peça a resposta em JSON, com descrição, valor e categoria, e leia com `json.loads`.
+3. Confira a resposta antes de guardar: o valor é um número? A categoria existe na sua lista? Se não, peça para a pessoa corrigir.
+4. Escreva 20 frases como você fala, com gíria, vírgula e erro de digitação. Anote antes a resposta certa de cada uma.
+5. Rode as 20 e conte os acertos. Mude só o texto do pedido, rode de novo e compare.
+
+**Pronto quando**
+- Uma resposta torta do modelo não derruba o programa nem entra na lista.
+- O README mostra os acertos antes e depois da mudança, como "13 de 20 para 17 de 20".
+- Há três exemplos do que o modelo errou, com o seu palpite do motivo.
+
+**Por que se destaca.** Você já mede um LLM no segundo ou terceiro mês de estudo. Muita gente só mostra que ele respondeu.
+
 :::projeto python | python/forca | Jogo da forca ou termo | extra | 4
 **O que é.** Um jogo de adivinhar palavras no terminal, com limite de tentativas e dica por cor ou posição.
 
@@ -115,6 +136,19 @@ Alimentei com [texto que você usou] e ele escreveu:
 A tarefa é a mesma de um LLM: prever o próximo pedaço. A diferença é que o meu só olha 1 palavra para trás.
 
 Código nos comentários.
+
+:::post python | python/primeiro-llm | Mostrar: meu primeiro programa com LLM
+Coloquei um LLM dentro de um programa meu pela primeira vez.
+
+Eu escrevo "gastei 45 no mercado ontem" e ele separa valor, categoria e descrição.
+
+Antes de comemorar, testei com 20 frases do meu jeito de falar. Ele acertou [ ].
+
+O erro mais curioso: [frase] virou [o que ele entendeu].
+
+Mudei só o texto do pedido e foi para [ ] de 20.
+
+Código no GitHub, link nos comentários.
 
 :::post python | python/erro | Ensinar: leia o erro de baixo para cima
 A dica que mais me economizou tempo aprendendo Python:
@@ -868,7 +902,7 @@ Eu mudaria de ideia se [condição].
 Passei a escrever uma página dessas para cada decisão. Seis semanas depois, eu já tinha esquecido metade dos motivos.
 
 :::projeto final | contratacao/campanha | Quatro semanas de busca com método | essencial | 14
-**O que é.** Rode a busca com metas semanais, registre em uma planilha ou banco e ajuste com base nos dados.
+**O que é.** Agora com os três projetos de portfólio, mire vagas de engenharia de IA. Rode a busca com metas semanais, continue a tabela da primeira rodada e ajuste com base nos dados.
 
 **Pronto quando**
 - 20 candidaturas ajustadas e 20 mensagens enviadas.
@@ -976,6 +1010,34 @@ What's a mistake that made you a better engineer?
 - Duas pessoas leram seu perfil e disseram, com as palavras delas, o que você faz. Bateu com o que você queria?
 - Quatro posts publicados, um de cada formato.
 - Você comentou em 20 posts de outras pessoas, com algo além de "ótimo conteúdo".
+
+:::projeto carreira | contratacao/primeira-rodada | Sua primeira rodada de candidaturas | essencial | 8
+**O que é.** Duas semanas de busca por estágio, back-end júnior em Python, dados ou automação, com o primeiro projeto de portfólio na mão. Faça quando chegar ao marco "Você já pode se candidatar", depois da etapa Programar com agentes.
+
+**Passos**
+1. Escolha 10 vagas reais. Anote o que pedem, o que você já tem e o que falta.
+2. Escreva um currículo de uma página. O projeto vem no alto, com link e um número verdadeiro.
+3. Candidate-se às 10, mudando o resumo para cada uma.
+4. Escreva para 10 pessoas dessas empresas. Três frases: quem você é, o que construiu e uma pergunta específica sobre o trabalho delas.
+5. Faça uma entrevista simulada com o tutor, no modo Entrevistador, contando o seu projeto.
+
+**Pronto quando**
+- As 10 candidaturas e as 10 mensagens estão em uma tabela, com data e resposta.
+- Você conta o projeto em 60 segundos, sem ler.
+- Há uma lista do que as vagas pediram e você ainda não sabe, para ajustar o estudo.
+
+Continue estudando enquanto busca. Receber pouca ou nenhuma resposta nesta rodada é comum, e a tabela mostra o que mudar na próxima.
+
+:::post carreira | contratacao/abertura | Contar que você está buscando
+Comecei a buscar minha primeira oportunidade como [estágio, back-end júnior, dados].
+
+O que já construí: [uma frase sobre o seu projeto, com link].
+
+O que ele faz: [resultado com número].
+
+O que ainda estou aprendendo: [ ].
+
+Se a sua equipe trabalha com [tecnologia ou assunto] e recebe gente em começo de carreira, eu gostaria de conversar. Críticas ao projeto também ajudam muito.
 
 :::post carreira | vitrine/aprender-publico | Opinião: por que estudo em público
 Tenho vergonha de postar o que estudo. Posto mesmo assim.

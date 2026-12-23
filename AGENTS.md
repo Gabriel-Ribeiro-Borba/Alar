@@ -16,6 +16,8 @@ Não reverta sem pedido explícito do dono do projeto.
 - **Poucos e bons.** Cada item entra por um motivo: indicação de profissional reconhecido, relato de quem foi contratado ou alcance real. Preferência por material gratuito.
 - **O mercado define o peso.** Software, busca, avaliação e agentes recebem mais horas. Ajuste fino é etapa opcional.
 - **Três projetos de portfólio.** Ficam em `PORTFOLIO` e crescem no mesmo repositório, parte por parte. O resto é exercício. Projeto novo entra como exercício, a não ser que substitua uma parte.
+- **LLM cedo, candidatura no meio.** Há um projeto com LLM já na etapa Python, e o `MARCO` manda a pessoa se candidatar depois da fase de software, sem esperar o fim.
+- **Horas contam.** Curso longo que não é indispensável fica em `opcoes`, para o caminho obrigatório não crescer.
 - **Posts sem experiência inventada.** Todo post tem pelo menos um espaço `[ ]` para o caso real de quem publica.
 - **O nome é Alar.** Existiram versões com mapa de metrô e com asa em 3D. As duas foram descartadas por parecerem feitas por IA.
 - **Honestidade.** Nada de prometer emprego. Todo número precisa de fonte. Preço e gratuidade são ditos como são.
@@ -37,7 +39,7 @@ HTML, CSS e JavaScript puros. Sem framework, sem build, sem dependências. Todos
 
 | Arquivo | Papel |
 |---|---|
-| `dados/etapas.js` | `FASES`, `ETAPAS`, `TRILHAS`, `LIVROS` e `PORTFOLIO`. O formato está no comentário do topo |
+| `dados/etapas.js` | `FASES`, `ETAPAS`, `TRILHAS`, `LIVROS`, `PORTFOLIO` e `MARCO`. O formato está no comentário do topo |
 | `dados/projetos.md` | Projetos e posts. O formato está no topo |
 | `js/conteudo.js` | Junta os dados em `Z` e converte Markdown |
 | `js/estado.js` | `E` guarda o estado; `P` calcula o progresso em horas |
@@ -55,6 +57,7 @@ A mesma base roda em dois lugares:
 ## Regras que protegem o progresso de quem já usa
 
 - Não mude `id` de etapa, passo, projeto ou post. Para trocar um material, crie um item com `id` novo.
+- Critério novo em `pronto` entra no fim da lista: a marcação é salva pela posição.
 - Não mude a chave `linha-zero-v1` do `localStorage`, nem os prefixos em `js/estado.js`.
 
 ## Como acrescentar um material

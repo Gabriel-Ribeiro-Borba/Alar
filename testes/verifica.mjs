@@ -29,6 +29,8 @@ for (const p of lista) { unico(p.tipo + p.id); exige(etapas.some(e => e.id === p
 const partes = w.PORTFOLIO.flatMap(v => v.partes);
 exige(w.PORTFOLIO.length === 3 && new Set(partes).size === partes.length, "portfólio: são três projetos, sem parte repetida");
 for (const id of partes) exige(lista.some(p => p.tipo === "projeto" && p.id === id && p.nivel === "essencial"), "portfólio: parte precisa ser projeto essencial: " + id);
+for (const id of [...w.MARCO.precisa, w.MARCO.tarefa]) exige(lista.some(p => p.tipo === "projeto" && p.id === id), "marco: projeto " + id);
+exige(w.ETAPAS.some(e => e.id === w.MARCO.depois), "marco: etapa");
 for (const p of lista) if (p.tipo === "post") exige(/\[[^\]]*\]/.test(p.texto), p.id + ": post sem espaço [ ] para o caso real");
 for (const f of fs.readdirSync(raiz + "img/v")) exige(usadas.has(f), "imagem sem uso: " + f);
 console.log(`${w.ETAPAS.length} etapas, ${w.TRILHAS.length} trilhas, ${itens} cursos, vídeos e práticas, ${Object.keys(w.LIVROS).length} livros, ${w.PORTFOLIO.length} projetos de portfólio em ${partes.length} partes, ${lista.filter(p => p.tipo === "projeto").length - partes.length} exercícios, ${lista.filter(p => p.tipo === "post").length} posts`);
