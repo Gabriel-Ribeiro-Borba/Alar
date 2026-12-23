@@ -30,6 +30,10 @@ Preços, links e números foram vistos em dezembro de 2026 e podem mudar.
 
 Não mude os `id`: o progresso salvo depende deles. Depois de editar os dados, rode `node testes/verifica.mjs`.
 
+## Contribuir com um agente de IA
+
+O contexto, as regras e as pendências estão em [`AGENTS.md`](AGENTS.md).
+
 ## Rodar
 
 HTML, CSS e JavaScript puros, sem etapa de build. Na pasta, rode `python3 -m http.server` e abra `http://localhost:8000`.
