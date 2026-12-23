@@ -104,10 +104,25 @@ function quadro(t) {
   const [p0, a0, p1, a1] = w < 1.15
     ? [new V(-5, 3.6, 7), new V(1, .3, 1.4), new V(-7.2, 7.4, 9.6), new V(5.6, -.35, 1.2)]
     : [new V(-3.4, 2.1, 7.2), new V(2.4, .2, 1.4), new V(-4.9, 6.1, 13.6), new V(7.35, .35, .5)];
-  camera.fov = w < 1.15 ? 40 : Math.min(40, Math.max(19, 21.4 * 2.2 / w)); camera.aspect = w; camera.updateProjectionMatrix();
   camera.position.lerpVectors(p0, p1, e).add(new V(R.cx * 1.5, R.cy * -.9, 0)); camera.lookAt(new V().lerpVectors(a0, a1, e));
+  enquadra(camera, p1, a1, w);
   R.r.render(R.cena, camera); R.aoMover?.();
   if (vivo) pede();
+}
+// Ajusta a lente para a asa caber inteira no palco, em qualquer proporção de tela.
+// Sobrando largura, ela encosta à direita e deixa o título livre.
+function enquadra(camera, pos, mira, w) {
+  const { THREE } = R, chave = w.toFixed(3);
+  if (R.lente?.chave !== chave) {
+    const c = new THREE.PerspectiveCamera(); c.position.copy(pos); c.lookAt(mira); c.updateMatrixWorld(); const inv = c.matrixWorld.clone().invert(), X = [], Y = [];
+    for (let i = 0; i <= N; i++) { const e = est(i); for (const [x, y] of [[0, 0], [.1, .1], [.36, .115], [.6, .09], [1, 0], [.12, -.04]]) { const v = new THREE.Vector3(e.x + (i === N ? .5 : 0), e.y + y * e.c, e.z + x * e.c).applyMatrix4(inv); X.push(v.x / -v.z); Y.push(v.y / -v.z); } }
+    const x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y);
+    const t = Math.max((x1 - x0) / 2 / w / .96, (y1 - y0) / 2 / .93), folga = t * w - (x1 - x0) / 2;
+    R.lente = { chave, t, dx: (x0 + x1) / 2 - folga * .55, dy: w < 1.15 ? (y0 + y1) / 2 : y0 + t * .95 };
+  }
+  const { t, dx, dy } = R.lente;
+  camera.projectionMatrix.makePerspective((dx - t * w) * camera.near, (dx + t * w) * camera.near, (dy + t) * camera.near, (dy - t) * camera.near, camera.near, camera.far);
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
 }
 const pede = () => { if (R && !R.id) R.id = requestAnimationFrame(quadro); };
 
@@ -129,7 +144,8 @@ window.Asa = {
     c.onclick = e => { const i = acha(e); if (i >= 0) aoClicar?.(i); };
     pinta(); pede(); return true;
   },
-  focar(i) { if (!R) return; R.foco = i; R.prev = i + 1; pinta(); pede(); },
+  ativa: () => !!R?.w,
+  focar(i) { if (!R || (R.foco === i && R.prev === i + 1)) return; R.foco = i; R.prev = i + 1; pinta(); pede(); },
   ponto(i, k = .3) { const e = est(i + 1), v = new R.THREE.Vector3(e.x, e.y + (cam(k) + esp(k)) * e.c, e.z + k * e.c).project(R.camera); return { x: (v.x + 1) / 2 * R.w, y: (1 - v.y) / 2 * R.h }; }
 };
 }

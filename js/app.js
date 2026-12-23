@@ -62,7 +62,7 @@ function vInicio() {
   const sit = at && P.situacao(at), proj = at?.projetos.find(p => p.nivel === "essencial" && E.ler("proj:" + p.id) !== "pronto"), sem = semana(), minSem = sem.reduce((a, d) => a + d.min, 0), teto = Math.max(60, h * 60 / 5, ...sem.map(d => d.min)), viva = E.ler("cfg:sessao");
   const chama = prox ? { u: "#a-" + prox.id, t: novo ? "Começar pela primeira aula" : "Continuar: " + prox.titulo } : { u: "#e-" + (at || T[16]).id, t: at ? "Concluir " + at.nome : "Rever o projeto final" };
   tela.innerHTML = `
-  <section class="abertura"><div class="palco" id="palco"></div>
+  <section class="abertura"><div class="palco" id="palco"><div id="etiqueta" aria-hidden="true" hidden><b></b><span></span></div></div>
     <div class="dizeres"><h1>De zero a engenheiro de IA</h1><p class="medida"><b>${br(m, 2)} m</b> de ${br(tot, 2)} m de envergadura</p><a class="botao claro" href="${chama.u}">${esc(chama.t)}</a></div>
     ${novo ? `<div class="verbete"><p><b>alar</b> <i>v. e adj.</i></p><ol><li>Dar asas a.</li><li>Erguer, fazer subir.</li><li>Próprio da asa: <i>estrutura alar.</i></li></ol><p>Cada hora de estudo aqui estende a sua asa em um centímetro.</p></div>` : `<div class="verbete"><p><b>Esta semana</b></p><p>${minSem ? `${horas(minSem)} de ${h} h registradas.` : "Nenhuma sessão registrada ainda."} ${P.sequencia() > 1 ? `${P.sequencia()} dias seguidos de estudo.` : ""}</p></div>`}
     <div class="percurso"><p id="leitor" aria-live="polite"></p><label class="so-leitor" for="varre">Percorrer os módulos da asa</label><input id="varre" type="range" min="0" max="16" step="1" value="${at ? T.indexOf(at) : 16}"><div class="fases" aria-hidden="true">${FASES.map(f => `<span style="flex:${T.filter(s => s.fase === f.id).length}">${f.nome}</span>`).join("")}</div></div></section>
@@ -78,12 +78,19 @@ function vInicio() {
   <section class="banda fecho"><h2>Um módulo só fecha com trabalho feito</h2><dl><div><dt>Aulas</dt><dd>Lidas, com os laboratórios resolvidos por você.</dd></div><div><dt>Prova</dt><dd>80% ou mais. Pode repetir.</dd></div><div><dt>Projeto</dt><dd>O essencial, no seu GitHub, com README.</dd></div><div><dt>Post</dt><dd>Um texto no LinkedIn que ensina o que você aprendeu.</dd></div></dl></section>`;
   // asa e percurso
   const palco = $("#palco"), varre = $("#varre"), leitor = $("#leitor"), val = T.map(s => P.situacao(s).f), iat = at ? T.indexOf(at) : -1;
+  const etiq = $("#etiqueta"); let foco = -1;
+  const poe = () => { // prende a etiqueta ao topo da nervura em destaque
+    if (foco < 0 || etiq.hidden || !Asa.ativa()) return;
+    const p = Asa.ponto(foco, .3), L = etiq.offsetWidth, W = palco.clientWidth, x = Math.max(12, Math.min(W - L - 12, p.x - 28));
+    etiq.style.transform = `translate(${Math.round(x)}px,${Math.round(Math.max(4, p.y - etiq.offsetHeight - 26))}px)`; etiq.style.setProperty("--h", Math.round(p.x - x) + "px");
+  };
   const conta = (i, quieto) => {
     const s = T[i], x = val[i], c = chegada(+$("#horas").value, i + 1), np = T.slice(0, i + 1).reduce((a, s) => a + s.projetos.filter(p => p.nivel === "essencial").length, 0);
     leitor.innerHTML = `<a href="#e-${s.id}">${esc(s.titulo)}</a><span>${x >= .999 ? "Concluído." : `${i === iat ? "Você está aqui. " : ""}No seu ritmo, você conclui em <b>${c.texto}</b>, com ${plural(np, "projeto", "projetos")} no portfólio.`}</span>`;
+    foco = quieto ? -1 : i; etiq.hidden = quieto || !Asa.ativa(); $("b", etiq).textContent = s.titulo; $("span", etiq).textContent = `${s.horas} horas, ${plural(s.aulas.length, "aula", "aulas")}`; poe();
     varre.value = i; varre.setAttribute("aria-valuetext", s.titulo); if (!quieto) Asa.focar(i);
   };
-  const liga = () => { if (!palco.isConnected) return true; return Asa.montar(palco, { furos: T.map(s => s.aulas.length), valores: val, atual: iat, aoPassar: i => conta(i), aoClicar: i => ir("e-" + T[i].id) }); };
+  const liga = () => { if (!palco.isConnected) return true; return Asa.montar(palco, { furos: T.map(s => s.aulas.length), valores: val, atual: iat, aoPassar: i => conta(i), aoClicar: i => ir("e-" + T[i].id), aoMover: poe }); };
   if (!liga()) { const t = $("#three"); if (!window.THREE && t && !t.dataset.falhou) { soltaAsa = ok => { if (palco.isConnected && !(ok && liga())) asaPlana(palco, val); }; } else asaPlana(palco, val); }
   varre.oninput = () => conta(+varre.value);
   $("[data-ses]").onclick = () => bSes.onclick();
