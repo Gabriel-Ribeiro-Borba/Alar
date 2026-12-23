@@ -1,6 +1,7 @@
 // O roteiro. Cada etapa: passos (faça nesta ordem), opcoes (outros caminhos ou aprofundamento), livros, leituras e pronto (sinais de que pode seguir).
 // Item: id, t(ipo) curso|video|pratica|leitura, n(ome), a(utor), l(íngua), c(usto), h(oras de esforço), u(rl), y(outube, para a imagem),
-//       f(aça o quê), p(or que este), q(uem indica): [texto, url]
+//       f(aça o quê), p(or que este), q(uem indica): [texto, url], m(ais links, quando o passo tem várias partes): [[texto, url], ...]
+// No fim: LIVROS e PORTFOLIO, os três projetos de vitrine e as partes de cada um (ids de dados/projetos.md).
 {
 const CHIP = ["Lista de estudos de Chip Huyen", "https://github.com/chiphuyen/aie-book/blob/main/resources.md"];
 const LAB = ["Roteiro de Maxime Labonne, Liquid AI", "https://github.com/mlabonne/llm-course"];
@@ -45,7 +46,7 @@ window.ETAPAS = [
     { id: "helsinki", t: "pratica", n: "Python Programming MOOC 2026, partes 8 a 14", a: "Universidade de Helsinque", l: "en", c: "grátis", h: 35, u: "https://programming-26.mooc.fi/", f: "Pule o que já domina e concentre-se em objetos, arquivos e no projeto final.", p: "Centenas de exercícios curtos com correção. É onde o conhecimento vira reflexo." }
   ],
   opcoes: [
-    { id: "guanabara", sub: "cs50p", f: "Os três Mundos, na ordem. Faça todos os desafios antes da correção.", t: "curso", n: "Curso de Python 3, Mundos 1 a 3", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 45, u: yt("", "PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6"), y: "nJkVHusJp6E", g: "pt", p: "O caminho em português no lugar do CS50P. Faça todos os desafios antes de ver a correção." },
+    { id: "guanabara", sub: "cs50p", f: "Os três Mundos, na ordem. Faça todos os desafios antes da correção.", m: [["Mundo 1", yt("", "PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6")], ["Mundo 2", yt("", "PLHz_AreHm4dk_nZHmxxf_J0WRAqy5Czye")], ["Mundo 3", yt("", "PLHz_AreHm4dksnH2jVTIVNviIMBVYyFnH")]], t: "curso", n: "Curso de Python 3, Mundos 1 a 3", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 45, u: yt("", "PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6"), y: "nJkVHusJp6E", g: "pt", p: "O caminho em português no lugar do CS50P. Faça todos os desafios antes de ver a correção." },
     { id: "ng-python", t: "curso", n: "AI Python for Beginners", a: "Andrew Ng, DeepLearning.AI", l: "en", c: "vídeos grátis", h: 10, u: "https://www.deeplearning.ai/courses/ai-python-for-beginners", y: "SA7S050n58s", p: "Mais leve, se o CS50P assustar no começo." }
   ],
   leituras: [ { id: "tutorial-py", n: "Tutorial oficial do Python", a: "python.org", l: "pt", u: "https://docs.python.org/pt-br/3/tutorial/", p: "Acostume-se cedo a ler documentação." } ],
@@ -86,7 +87,7 @@ window.ETAPAS = [
   porque: "Quando a IA escreve boa parte do código, quem sabe testar, tipar e organizar vale mais. Entrevistadores dizem procurar Python forte antes de experiência com IA.",
   mercado: "Entrevistadores citam concorrência, async e depuração em Python entre o que separa candidatos.",
   passos: [
-    { id: "live-python", t: "curso", n: "Live de Python: tipos, testes, exceções e ambientes", a: "Eduardo Mendes (dunossauro)", l: "pt", c: "grátis", h: 16, u: "https://www.youtube.com/@Dunossauro", y: "QShMRcicxnE", f: "Procure no canal os episódios sobre pytest, type hints, exceções e empacotamento.", p: "O conteúdo mais profundo de Python em português." },
+    { id: "live-python", t: "curso", n: "Live de Python: tipos, testes, exceções e ambientes", a: "Eduardo Mendes (dunossauro)", l: "pt", c: "grátis", h: 16, u: "https://www.youtube.com/@Dunossauro", y: "QShMRcicxnE", f: "Veja os seis episódios abaixo, na ordem, digitando junto.", m: [["Ambientes virtuais", yt("naGF7EIUFp0")], ["Exceções", yt("sJpNfZqLpoI")], ["Type hints", yt("yEighFc_bZM")], ["Introdução ao pytest", yt("MjQCvJmc31A")], ["Fixtures do pytest", yt("sidi9Z_IkLU")], ["pyproject.toml", yt("6p1HKaHrk0Y")]], p: "O conteúdo mais profundo de Python em português." },
     { id: "pytest-fcc", t: "video", n: "Pytest Tutorial: How to Test Python Code", a: "freeCodeCamp", l: "en", c: "grátis", h: 4, u: yt("cHYq1MRoyI0"), y: "cHYq1MRoyI0", f: "Escreva os testes junto com o vídeo e depois aplique em um projeto seu.", p: "Do primeiro teste até mocks, inclusive para código que chama IA." },
     { id: "pydantic", t: "leitura", n: "Pydantic: Models e Fields", a: "Documentação oficial", l: "en", c: "grátis", h: 3, u: "https://docs.pydantic.dev/latest/concepts/models/", f: "Leia e reescreva um projeto antigo usando modelos validados.", p: "É a peça que garante respostas no formato certo quando você trabalha com LLMs." }
   ],
@@ -132,7 +133,7 @@ window.ETAPAS = [
   passos: [
     { id: "ng-prompt", t: "curso", n: "Full AI Prompting Course", a: "Andrew Ng, DeepLearning.AI", l: "en", c: "grátis", h: 5, u: yt("8ib4Qnh2HFE"), y: "8ib4Qnh2HFE", f: "Curso inteiro no YouTube. Aplique cada técnica em um problema seu.", p: "A base para pedir bem, por quem mais ensinou IA no mundo.", q: ["Quase 1 milhão de visualizações em sete meses", yt("8ib4Qnh2HFE")] },
     { id: "sdd", t: "curso", n: "Spec-Driven Development with Coding Agents", a: "DeepLearning.AI e JetBrains", l: "en", c: "grátis", h: 4, u: yt("hy8UstR2NEg"), y: "hy8UstR2NEg", f: "Refaça um projeto pequeno começando pela especificação.", p: "O método que substituiu o pedido solto: escrever o que se quer antes de gerar código." },
-    { id: "cc-action", t: "curso", n: "Claude Code in Action", a: "Claude Academy, Anthropic", l: "en", c: "grátis", h: 4, u: "https://academy.claude.com/", y: "gv0WHhKelSE", f: "Faça com um repositório seu. Os conceitos valem para Codex, Cursor e Copilot.", p: "Curso oficial, curto, sobre contexto, revisão e automação com um agente." }
+    { id: "cc-action", t: "curso", n: "Claude Code in Action", a: "Claude Academy, Anthropic", l: "en", c: "grátis", h: 4, u: "https://academy.claude.com/courses/claude-code-in-action", y: "gv0WHhKelSE", f: "Faça com um repositório seu. Os conceitos valem para Codex, Cursor e Copilot.", p: "Curso oficial, curto, sobre contexto, revisão e automação com um agente." }
   ],
   opcoes: [
     { id: "lydia", t: "video", n: "Rethinking Claude Code Best Practices", a: "Lydia Hallie, Anthropic", l: "en", c: "grátis", h: .5, u: yt("vlfCjWuv4es"), y: "vlfCjWuv4es", p: "O que mudou nas práticas no fim de 2026, em 17 minutos." },
@@ -324,7 +325,7 @@ window.ETAPAS = [
   pronto: ["Sei dizer quando ajuste fino é a resposta errada.", "Comparei meu modelo com um bom prompt antes de comemorar."] },
 
 { id: "final", fase: 5, nome: "Projeto e contratação", titulo: "Mostre o que sabe e passe na entrevista",
-  porque: "Um projeto grande, contado bem, e preparo específico. Quem foi contratado repete o mesmo conselho: dois ou três projetos completos valem mais que dez cursos.",
+  porque: "Um projeto grande, contado bem, e preparo específico. O guia que reúne relatos de quem foi contratado recomenda dois ou três projetos bem acabados antes de se candidatar.",
   mercado: "O processo mediano tem quatro etapas. Um terço inclui teste para casa. Vagas de entrada são cerca de 1% do total, então comece também por estágio, back-end e dados.",
   passos: [
     { id: "field-guide", t: "leitura", n: "AI Engineering Field Guide", a: "Alexey Grigorev", l: "en", c: "grátis", h: 10, u: "https://github.com/alexeygrigorev/ai-engineering-field-guide", f: "Leia Interview, Portfolio e Take-homes. Faça um dos testes reais listados.", p: "Baseado em 9.760 vagas e em relatos de candidatos. É a fonte de boa parte dos números desta plataforma." },
@@ -358,10 +359,10 @@ window.TRILHAS = [
   pronto: ["Leio documentação sem traduzir palavra por palavra.", "Escrevo commits, issues e README em inglês.", "Conto um projeto em inglês por dois minutos."] },
 { id: "carreira", nome: "Carreira e LinkedIn", titulo: "Ser encontrado, entendido e lembrado", trilha: true,
   porque: "Projeto que ninguém vê não gera entrevista. Publique o que aprende desde a primeira etapa.",
-  mercado: "Relatos de contratação destacam contato direto e mostrar trabalho em público, mais que certificados.",
+  mercado: "Nos relatos reunidos no guia, indicação pesa mais que candidatura fria, e contato direto com quem contrata funciona.",
   passos: [
     { id: "viccari", t: "video", n: "Como montar um perfil poderoso no LinkedIn", a: "Jonny Viccari", l: "pt", c: "grátis", h: 1.5, u: yt("rH_k0HX1SHs"), y: "rH_k0HX1SHs", f: "Refaça título, resumo e destaques. Só escreva o que já é verdade.", p: "Passo a passo em português.", q: ["892 mil visualizações", yt("rH_k0HX1SHs")] },
-    { id: "kich", t: "video", n: "GitHub como portfólio", a: "Larissa Kich", l: "pt", c: "grátis", h: 1.5, u: yt("9ygf4hkLVnA"), y: "9ygf4hkLVnA", f: "Monte seu perfil e fixe os quatro melhores projetos.", p: "Transforma o GitHub em vitrine." },
+    { id: "kich", t: "video", n: "GitHub como portfólio", a: "Larissa Kich", l: "pt", c: "grátis", h: 1.5, u: yt("9ygf4hkLVnA"), y: "9ygf4hkLVnA", f: "Monte seu perfil. Quando ficarem prontos, fixe os três projetos de portfólio.", p: "Transforma o GitHub em vitrine." },
     { id: "swyx", t: "leitura", n: "Learn in Public", a: "Shawn Wang (swyx)", l: "en", c: "grátis", h: .5, u: "https://www.swyx.io/learn-in-public", f: "Leia e publique o primeiro post no mesmo dia.", p: "O texto que convenceu uma geração de desenvolvedores a compartilhar o que aprende." },
     { id: "ballerini", t: "video", n: "Soft skills mais procuradas em tecnologia", a: "Rafaella Ballerini", l: "pt", c: "grátis", h: .5, u: yt("TBTAQyPKK8Y"), y: "TBTAQyPKK8Y", f: "Escolha uma para praticar por mês.", p: "Exemplos práticos de comunicação e trabalho em equipe." }
   ],
@@ -397,4 +398,18 @@ window.LIVROS = {
   show: { n: "Mostre seu trabalho!", a: "Austin Kleon", l: "pt", c: "pago", u: "https://austinkleon.com/show-your-work/", d: "Compartilhar o que você faz." },
   inspired: { n: "Inspirado", a: "Marty Cagan", l: "pt", c: "pago", u: "https://www.svpg.com/books/inspired-how-to-create-tech-products-customers-love-2nd-edition/", d: "Produto digital que as pessoas querem." }
 };
+
+// Os três projetos que vão para a vitrine. Cada um cresce no mesmo repositório, parte por parte, ao longo das etapas.
+// Todo o resto de dados/projetos.md é exercício: ensina, mas não precisa aparecer no perfil.
+window.PORTFOLIO = [
+  { id: "api", n: "Uma API com dados públicos, no ar", d: "Você responde a uma pergunta da sua cidade, transforma a resposta em API, coloca na nuvem e dá uma interface a ela.",
+    p: "Que você é uma pessoa desenvolvedora: dados, testes, deploy e revisão de código feito com IA. Serve para vagas de estágio, back-end e dados, por onde muita gente entra.",
+    partes: ["dados/dados-publicos", "apis/api-publica", "nuvem/pacote", "dev-ia/com-agente"] },
+  { id: "rag", n: "Um RAG medido, atacado e em produção", d: "Um assistente sobre documentos públicos brasileiros que você mede, coloca no ar, opera por duas semanas e tenta quebrar.",
+    p: "Que você faz engenharia de IA, e não demonstração. RAG é o tema mais comum dos testes para casa, e 62% das vagas focadas em IA pedem avaliação ou monitoramento.",
+    partes: ["rag/rag-publico", "evals/eval-rag", "producao/no-ar", "seguranca/ataque"] },
+  { id: "final", n: "Um produto com usuários reais", d: "Você descobre um problema em conversas, constrói a solução e a mantém no ar para pelo menos 30 pessoas.",
+    p: "Que você sabe escolher o problema, decidir e entregar. É a história principal da sua entrevista.",
+    partes: ["produto/descoberta", "final/capstone"] }
+];
 }

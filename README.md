@@ -2,11 +2,12 @@
 
 Um roteiro do zero a engenheiro(a) de IA, em português: o que estudar, em que ordem e com o quê.
 
-**No ar:** https://gabriel-ribeiro-borba.github.io/Alar/
+**Endereço, quando o GitHub Pages estiver ativo:** https://gabriel-ribeiro-borba.github.io/Alar/
 
 - 19 etapas em ordem, com inglês e carreira em paralelo
 - 110 cursos, vídeos e práticas, quase todos gratuitos, e 22 livros
-- 44 projetos para o portfólio e 46 modelos de post para o LinkedIn
+- 3 projetos de portfólio, que crescem ao longo das etapas, e 34 exercícios
+- 46 modelos de post para o LinkedIn, todos com espaço para o seu caso real
 - Progresso, diário de estudo, busca e um tutor de IA
 
 O roteiro não dá aulas. Ele aponta para quem ensina melhor e diz o que fazer com cada material.
@@ -20,8 +21,8 @@ Preços, links e números foram vistos em dezembro de 2026 e podem mudar.
 
 ## Estrutura
 
-- `dados/etapas.js`: etapas, passos, opções, leituras e livros
-- `dados/projetos.md`: projetos e posts
+- `dados/etapas.js`: etapas, passos, opções, leituras, livros e a lista do portfólio
+- `dados/projetos.md`: projetos, exercícios e posts
 - `js/conteudo.js`: junta os dados e converte o Markdown
 - `js/estado.js`: progresso e sincronização
 - `js/tutor.js`: tutor de IA

@@ -15,6 +15,8 @@ Não reverta sem pedido explícito do dono do projeto.
 - **Sem aulas próprias.** Já existiram e foram removidas de propósito. A Alar indica cursos, livros, vídeos e práticas de terceiros e diz o que fazer com cada um.
 - **Poucos e bons.** Cada item entra por um motivo: indicação de profissional reconhecido, relato de quem foi contratado ou alcance real. Preferência por material gratuito.
 - **O mercado define o peso.** Software, busca, avaliação e agentes recebem mais horas. Ajuste fino é etapa opcional.
+- **Três projetos de portfólio.** Ficam em `PORTFOLIO` e crescem no mesmo repositório, parte por parte. O resto é exercício. Projeto novo entra como exercício, a não ser que substitua uma parte.
+- **Posts sem experiência inventada.** Todo post tem pelo menos um espaço `[ ]` para o caso real de quem publica.
 - **O nome é Alar.** Existiram versões com mapa de metrô e com asa em 3D. As duas foram descartadas por parecerem feitas por IA.
 - **Honestidade.** Nada de prometer emprego. Todo número precisa de fonte. Preço e gratuidade são ditos como são.
 
@@ -35,7 +37,7 @@ HTML, CSS e JavaScript puros. Sem framework, sem build, sem dependências. Todos
 
 | Arquivo | Papel |
 |---|---|
-| `dados/etapas.js` | `FASES`, `ETAPAS`, `TRILHAS` e `LIVROS`. O formato está no comentário do topo |
+| `dados/etapas.js` | `FASES`, `ETAPAS`, `TRILHAS`, `LIVROS` e `PORTFOLIO`. O formato está no comentário do topo |
 | `dados/projetos.md` | Projetos e posts. O formato está no topo |
 | `js/conteudo.js` | Junta os dados em `Z` e converte Markdown |
 | `js/estado.js` | `E` guarda o estado; `P` calcula o progresso em horas |
@@ -87,6 +89,7 @@ Diga o que testou e o que não testou.
 ## O que falta
 
 - [ ] Ativar o GitHub Pages em Settings, Pages, branch `main`, pasta `/ (root)`. Só o dono consegue.
+- [ ] LGPD: trocar o catálogo da ENAP pelo link direto do curso. O endereço `curso/153` não existe mais.
 - [ ] Testar o tutor respondendo dentro do claude.ai na versão atual.
 - [ ] Abrir os links abaixo, que ainda não foram conferidos, e corrigir os que falharem:
   - Tutorial oficial do Python: <https://docs.python.org/pt-br/3/tutorial/>

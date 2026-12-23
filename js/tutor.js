@@ -23,8 +23,8 @@ function porFora(el, pedido) {
 }
 
 const base = () => {
-  const p = P.atual(), t = P.soma();
-  return `Contexto: a pessoa estuda na plataforma Alar para ir do zero a engenheiro(a) de IA. Mora no Brasil e tem cerca de 1 ano de curso de Análise e Desenvolvimento de Sistemas. Etapa atual: ${p ? p.nome : "todas concluídas"} (${Math.round(t.feitas)} de ${t.total} horas do roteiro). Responda em português do Brasil, salvo no modo de inglês. Seja breve: até 180 palavras, a não ser que peçam mais. Formato: Markdown simples, sem títulos.`;
+  const p = P.atual(), t = P.soma(ETAPAS.filter(e => !e.opcional));
+  return `Contexto: a pessoa estuda na plataforma Alar para ir do zero a engenheiro(a) de IA. Mora no Brasil. Não suponha formação nem experiência: pergunte se precisar. Etapa atual: ${p ? p.nome : "todas concluídas"} (${Math.round(t.feitas)} de ${t.total} horas do roteiro). Responda em português do Brasil, salvo no modo de inglês. Seja breve: até 180 palavras, a não ser que peçam mais. Formato: Markdown simples, sem títulos.`;
 };
 
 function desenha() {

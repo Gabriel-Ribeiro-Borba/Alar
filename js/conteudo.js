@@ -91,6 +91,8 @@ window.Z = {
       for (const p of e.projetos) Z.projeto[p.id] = p;
       for (const p of e.posts) Z.post[p.id] = p;
     });
+    // Cada parte do portfólio sabe a qual projeto pertence e em que posição
+    PORTFOLIO.forEach((v, i) => { v.num = i + 1; v.itens = v.partes.map((id, k) => Object.assign(Z.projeto[id], { port: v, parte: k + 1 })); });
   }
 };
 }
