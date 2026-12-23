@@ -50,6 +50,14 @@ window.E = {
   },
   chaves: p => Object.keys(M).filter(k => k.startsWith(p) && M[k].v),
   ouvir: f => ouvintes.push(f),
+  // Cópia do progresso em texto, para levar de um endereço ou navegador a outro. Na volta, vence o registro mais novo.
+  exportar: () => JSON.stringify({ alar: 1, k: Object.fromEntries(Object.entries(M).filter(([k]) => k !== "cfg:sessao")) }),
+  importar(texto) {
+    const d = JSON.parse(texto); if (d?.alar !== 1 || typeof d.k !== "object") throw new Error("formato");
+    let n = 0;
+    for (const [k, x] of Object.entries(d.k)) if (/^(aula|quiz|lab|prova|proj|post|dia|cfg|carta|chat|txt|ses):/.test(k) && x && typeof x.t === "number" && x.t <= Date.now() + 864e5 && (!M[k] || x.t > M[k].t)) { M[k] = { v: x.v, t: x.t }; sujos.add(docDe(k)); n++; }
+    guardaLocal(); agenda(); avisa(false); return n;
+  },
   hoje: (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`,
   marcaDia() { const k = "dia:" + E.hoje(); E.gravar(k, (E.ler(k) || 0) + 1, true); },
   async ligar() {

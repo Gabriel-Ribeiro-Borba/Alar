@@ -27,3 +27,8 @@ Não mude o `id` de módulos, projetos e posts, nem a ordem das aulas: o progres
 
 A asa é o mapa: 17 nervuras (módulos técnicos) e duas longarinas (inglês e carreira). Cada furo da nervura é uma aula. Uma hora planejada vale 1 cm.
 Vermelho significa só "você está aqui". Zalando Sans Expanded na interface, Literata na leitura.
+
+## Rodar e publicar
+
+Não há build. Para abrir localmente: `python3 -m http.server` nesta pasta e acesse `http://localhost:8000`.
+Publicada fora do claude.ai, a página guarda o progresso no navegador, e o tutor abre a pergunta pronta em uma conversa do Claude.

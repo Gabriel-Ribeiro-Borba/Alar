@@ -14,7 +14,13 @@ const hist = () => E.ler("chat:" + modo, []);
 const erroMsg = e => e?.code === "rate_limited" ? "Muitos pedidos em pouco tempo. Espere um minuto e tente de novo."
   : e?.code === "not_granted" ? "O acesso ao Claude não foi permitido nesta página. Recarregue e aceite o pedido para usar o tutor."
   : "O tutor não respondeu. Tente de novo em instantes.";
-const SEM = "O tutor funciona quando você abre esta página pelo claude.ai, com sua conta.";
+// Fora do claude.ai não há acesso direto ao modelo: a pergunta vai pronta, com contexto, para uma conversa no Claude.
+function porFora(el, pedido) {
+  const curto = pedido.length > 5000 ? pedido.slice(0, 5000) + "\n[texto cortado]" : pedido;
+  el.innerHTML = '<p>Neste endereço o tutor responde em uma conversa do Claude. A pergunta já vai com o contexto do que você está estudando.</p><div class="acoes"><a class="botao pri" target="_blank" rel="noopener">Abrir no Claude</a><button type="button">Copiar pergunta</button></div>';
+  el.querySelector("a").href = "https://claude.ai/new?q=" + encodeURIComponent(curto);
+  const b = el.querySelector("button"); b.onclick = async () => { try { await navigator.clipboard.writeText(pedido); b.textContent = "Copiada"; } catch { b.textContent = "Não foi possível copiar"; } };
+}
 
 const base = () => {
   const p = P.atual(), km = Math.round(P.km());
@@ -52,7 +58,7 @@ async function envia(texto, ver) {
   const f = painel.querySelector(".falas"), b = balao("assistant", "Pensando…");
   f.append(b); f.scrollTop = f.scrollHeight;
   const s = await pega();
-  if (!s) { b.innerHTML = Z.md(SEM); return; }
+  if (!s) { porFora(b, `${MODOS[meu][2]}\n\n${base()}${ctx && meu === "tutor" ? `\n\nAula que estou lendo: ${ctx.titulo}\n${ctx.texto.slice(0, 2200)}` : ""}\n\nMinha mensagem:\n${texto}`); f.scrollTop = f.scrollHeight; return; }
   const ac = falando = new AbortController();
   painel.querySelector("[type=submit]").disabled = true;
   try {
@@ -81,7 +87,7 @@ window.Tutor = {
     botao.disabled = true; botao.textContent = "Lendo…"; saida.hidden = false; saida.innerHTML = "<p>Um momento…</p>";
     try {
       const s = await pega();
-      if (!s) { saida.innerHTML = Z.md(SEM); return null; }
+      if (!s) { porFora(saida, (opcoes.busca ? "" : base() + "\n\n") + pedido); return null; }
       const op = { cache: false, onText: ({ text }) => { saida.innerHTML = Z.md(text); } };
       if (opcoes.busca) {
         if (!(await s.limits()).webSearch) { saida.innerHTML = Z.md("A busca na web não está disponível nesta sessão."); return null; }
