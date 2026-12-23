@@ -1,37 +1,30 @@
-// Confere o conteúdo e executa os laboratórios: a solução deve passar e o código inicial deve falhar.
-import fs from "node:fs"; import vm from "node:vm"; import { spawn } from "node:child_process";
-const raiz = new URL("..", import.meta.url).pathname, py = process.env.PYTHON || "python3";
-const w = { }; w.window = w; vm.createContext(w);
-for (const f of ["js/estacoes.js", "js/conteudo.js"]) vm.runInContext(fs.readFileSync(raiz + f, "utf8"), w);
-const figs = [...fs.readFileSync(raiz + "js/figuras.js", "utf8").matchAll(/^  (\w+)\(el\)/gm)].map(m => m[1]);
-const erros = [], ids = new Set(), labs = [], T = { aulas: 0, quiz: 0, cartas: 0, recursos: 0, projetos: 0, posts: 0 }; let pos = [0, 0, 0];
-const exige = (c, m) => c || erros.push(m), unico = id => { exige(!ids.has(id), "id repetido: " + id); ids.add(id); };
-for (const s of w.ESTACOES) {
-  const e = w.Z.ler(s.id, fs.readFileSync(`${raiz}content/${s.id}.md`, "utf8"));
-  exige(e.plano.reduce((a, p) => a + p.h, 0) === s.horas, `${s.id}: plano soma ${e.plano.reduce((a, p) => a + p.h, 0)}, estação tem ${s.horas}`);
-  exige(e.aulas.length && e.recursos.length && e.posts.length && e.projetos.some(p => p.nivel === "essencial"), s.id + ": falta seção");
-  for (const k of ["aulas", "recursos", "projetos", "posts"]) T[k] += e[k].length;
-  for (const r of e.recursos) exige(/^https:\/\//.test(r.url) && r.nota && ["pt", "en"].includes(r.lang) && ["livro", "curso", "video", "leitura"].includes(r.tipo) && ["grátis", "pago"].includes(r.custo), `${s.id}: recurso ${r.titulo}`);
-  for (const p of [...e.projetos, ...e.posts]) { unico(p.id); exige(p.texto.length > 80, p.id + " curto"); }
-  for (const p of e.projetos) exige(["essencial", "extra"].includes(p.nivel) && p.horas > 0 && /Pronto quando/.test(p.texto), p.id);
-  for (const a of e.aulas) {
-    unico(a.id); exige(a.min > 0 && a.quiz.length && a.cartas.length, a.id + ": sem quiz ou cartas"); T.quiz += a.quiz.length; T.cartas += a.cartas.length;
-    for (const q of a.quiz) { exige(q.o.filter(o => o.ok).length === 1 && q.o.length >= 3 && q.x, q.id + " malformada"); pos[q.o.findIndex(o => o.ok)]++; }
-    for (const p of a.partes) { if (p.t === "fig") exige(figs.includes(p.v), "figura " + p.v); if (p.t === "lab") labs.push(p.v); if (p.t === "md") exige(!/undefined|:::/.test(w.Z.md(p.v)), a.id + ": markdown"); }
+// Confere os dados do roteiro: ids únicos, campos preenchidos, imagens presentes e projetos ligados a etapas que existem.
+import fs from "node:fs"; import vm from "node:vm";
+const raiz = new URL("..", import.meta.url).pathname, w = {}; w.window = w; vm.createContext(w);
+for (const f of ["dados/etapas.js", "js/conteudo.js"]) vm.runInContext(fs.readFileSync(raiz + f, "utf8"), w);
+const erros = [], exige = (c, m) => c || erros.push(m), lista = w.Z.ler(fs.readFileSync(raiz + "dados/projetos.md", "utf8"));
+const etapas = [...w.ETAPAS, ...w.TRILHAS], ids = new Set(), usadas = new Set(), usados = new Set(), unico = id => { exige(!ids.has(id), "id repetido: " + id); ids.add(id); };
+let itens = 0;
+for (const e of etapas) {
+  unico(e.id);
+  for (const k of ["nome", "titulo", "porque", "mercado"]) exige(e[k], `${e.id}: falta ${k}`);
+  exige(e.passos.length && e.pronto.length, e.id + ": sem passos ou sem critérios");
+  exige(e.trilha || w.FASES.some(f => f.id === e.fase), e.id + ": fase");
+  for (const p of [...e.passos, ...(e.opcoes || [])]) {
+    itens++; unico(`${e.id}/${p.id}`);
+    exige(["curso", "video", "pratica", "leitura"].includes(p.t) && p.n && p.a && p.p && ["pt", "en"].includes(p.l) && p.c && p.h > 0 && /^https:/.test(p.u), `${e.id}/${p.id}: campo inválido`);
+    if (e.passos.includes(p)) exige(p.f, `${e.id}/${p.id}: diga o que fazer`);
+    if (p.y) { usadas.add(p.y + ".webp"); exige(fs.existsSync(`${raiz}img/v/${p.y}.webp`), "sem imagem " + p.y); }
+    if (p.q) exige(/^https:/.test(p.q[1]), p.id + ": indicação sem link");
+    if (p.sub) exige(e.passos.some(x => x.id === p.sub) && p.f, p.id + ": substitui o quê?");
   }
+  for (const l of e.leituras || []) exige(l.n && l.a && l.p && /^https:/.test(l.u), `${e.id}: leitura ${l.id}`);
+  for (const l of e.livros) { const k = l.split(":")[0]; usados.add(k); exige(w.LIVROS[k], "livro " + k); }
+  const p = lista.filter(x => x.est === e.id);
+  exige(p.some(x => x.nivel === "essencial") && p.some(x => x.tipo === "post"), e.id + ": falta projeto essencial ou post");
 }
-const roda = (c, t) => new Promise(ok => { const p = spawn(py, ["-c", `import ast,sys,asyncio,inspect
-c,t=sys.stdin.read().split("\\x00")
-g={"__name__":"__main__"}
-async def m():
-    for s in (c,t):
-        r=eval(compile(s,"x","exec",flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT),g)
-        if inspect.iscoroutine(r): await r
-asyncio.run(m())`], { timeout: 60000, env: { ...process.env, OMP_NUM_THREADS: "1" } }); let e = ""; p.stderr.on("data", d => e += d); p.stdout.resume(); p.on("close", status => ok({ status, stderr: e })); p.stdin.end(c + "\0" + t); });
-const fila = [...labs];
-await Promise.all(Array.from({ length: 4 }, async () => { for (let l; l = fila.shift();) {
-  const s = await roda(l.sol, l.teste); exige(s.status === 0, `${l.id}: solução falha\n${s.stderr.trim().split("\n").slice(-3).join("\n")}`);
-  exige((await roda(l.ini, l.teste)).status !== 0, l.id + ": o código inicial já passa");
-} }));
-console.log(T, `labs: ${labs.length}`, "posição das certas:", pos, "horas:", w.ESTACOES.reduce((a, s) => a + s.horas, 0));
+for (const [k, l] of Object.entries(w.LIVROS)) { exige(usados.has(k), "livro sem uso: " + k); exige(l.sem || fs.existsSync(`${raiz}img/livros/${k}.webp`), "sem capa " + k); }
+for (const p of lista) { unico(p.tipo + p.id); exige(etapas.some(e => e.id === p.est), p.id + ": etapa " + p.est); exige(p.texto.length > 80, p.id + " curto"); if (p.tipo === "projeto") exige(["essencial", "extra"].includes(p.nivel) && p.horas > 0 && /Pronto quando/.test(p.texto), p.id); }
+for (const f of fs.readdirSync(raiz + "img/v")) exige(usadas.has(f), "imagem sem uso: " + f);
+console.log(`${w.ETAPAS.length} etapas, ${w.TRILHAS.length} trilhas, ${itens} cursos, vídeos e práticas, ${Object.keys(w.LIVROS).length} livros, ${lista.filter(p => p.tipo === "projeto").length} projetos, ${lista.filter(p => p.tipo === "post").length} posts`);
 console.log(erros.length ? erros.join("\n") : "Tudo certo."); process.exit(erros.length ? 1 : 0);

@@ -1,4 +1,4 @@
-// Lê content/<estacao>.md. Blocos começam com ":::tipo" (formato descrito em README.md).
+// Junta dados/etapas.js com dados/projetos.md e converte Markdown simples em HTML.
 {
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -70,79 +70,27 @@ const md = texto => {
   return out.join("");
 };
 
-const partes = s => s.split("|").map(x => x.trim());
-
-function ler(id, texto) {
-  const e = { aulas: [], plano: [], recursos: [], projetos: [], posts: [] };
-  const L = texto.replace(/\r/g, "").split("\n");
-  let atual = null, i = 0;
-  const bloco = fim => { const b = []; while (i < L.length && !fim(L[i])) b.push(L[i++]); return b; };
-  const topo = l => /^:::(aula|recursos|projeto|post|plano)\b/.test(l);
-  while (i < L.length) {
-    const m = L[i].match(/^:::(\w+)\s*(.*)$/);
-    if (!m) {
-      const b = bloco(l => l.startsWith(":::")).join("\n");
-      if (atual && b.trim()) atual.partes.push({ t: "md", v: b });
-      continue;
-    }
-    i++;
-    const [, tipo, resto] = m;
-    if (tipo === "aula") {
-      const [titulo, min] = partes(resto);
-      atual = { id: `${id}-${e.aulas.length + 1}`, est: id, n: e.aulas.length + 1, titulo, min: +min, partes: [], cartas: [], quiz: [] };
-      e.aulas.push(atual);
-    } else if (tipo === "plano") {
-      e.plano = bloco(topo).filter(l => l.trim()).map(l => { const [h, t] = partes(l); return { h: +h, t }; });
-      atual = null;
-    } else if (tipo === "recursos") {
-      e.recursos = bloco(topo).filter(l => l.trim()).map(l => { const [tipo, titulo, autor, lang, custo, url, nota] = partes(l); return { tipo, titulo, autor, lang, custo, url, nota, est: id }; });
-      atual = null;
-    } else if (tipo === "projeto") {
-      const [pid, titulo, nivel, horas] = partes(resto);
-      e.projetos.push({ id: `${id}/${pid}`, est: id, titulo, nivel, horas: +horas, texto: bloco(topo).join("\n").trim() });
-      atual = null;
-    } else if (tipo === "post") {
-      const [pid, titulo] = partes(resto);
-      e.posts.push({ id: `${id}/${pid}`, est: id, titulo, texto: bloco(topo).join("\n").trim() });
-      atual = null;
-    } else if (tipo === "fig") {
-      atual.partes.push({ t: "fig", v: resto.trim() });
-    } else if (tipo === "quiz") {
-      const b = bloco(l => l === ":::"); i++;
-      for (const l of b) {
-        const c = l[0], v = l.slice(2).trim();
-        if (c === "?") { const q = { id: `${atual.id}-q${atual.quiz.length + 1}`, p: v, o: [], x: "" }; atual.quiz.push(q); atual.partes.push({ t: "quiz", v: q }); }
-        else if (c === "+" || c === "-") atual.quiz.at(-1).o.push({ v, ok: c === "+" });
-        else if (c === "!") atual.quiz.at(-1).x = v;
-      }
-    } else if (tipo === "codigo") {
-      const b = bloco(l => l === ":::").join("\n"); i++;
-      const [ini, r] = b.split("\n---teste---\n"), [teste, sol] = r.split("\n---solucao---\n");
-      atual.partes.push({ t: "lab", v: { id: `${atual.id}-lab`, titulo: resto, ini: ini.replace(/\n+$/, ""), teste, sol } });
-    } else if (tipo === "cartas") {
-      const b = bloco(l => l === ":::"); i++;
-      for (const l of b) if (l.includes(" :: ")) { const [f, v] = l.split(" :: "); atual.cartas.push({ id: `${atual.id}-c${atual.cartas.length + 1}`, f, v, est: id }); }
-    }
+function ler(texto) {
+  const r = [];
+  for (const b of texto.replace(/\r/g, "").split(/^:::/m).slice(1)) {
+    const [cab, ...corpo] = b.split("\n"), [tipo, ...resto] = cab.split(" "), p = resto.join(" ").split("|").map(x => x.trim());
+    r.push(tipo === "projeto" ? { tipo, est: p[0], id: p[1], titulo: p[2], nivel: p[3], horas: +p[4], texto: corpo.join("\n").trim() } : { tipo, est: p[0], id: p[1], titulo: p[2], texto: corpo.join("\n").trim() });
   }
-  // Gira as opções de forma estável por pergunta, para a certa não cair sempre no mesmo lugar
-  for (const a of e.aulas) for (const q of a.quiz) { const k = [...q.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % q.o.length; q.o = [...q.o.slice(k), ...q.o.slice(0, k)]; }
-  return e;
+  return r;
 }
 
 window.Z = {
-  esc, md, linha, ler, porId: {}, aula: {}, projeto: {}, post: {}, carta: {},
+  esc, md, linha, ler, etapa: {}, item: {}, projeto: {}, post: {},
   async carregar() {
-    await Promise.all(ESTACOES.map(async (s, n) => {
-      const r = await fetch(`content/${s.id}.md`);
-      if (!r.ok) throw new Error(`content/${s.id}.md: ${r.status}`);
-      Object.assign(s, ler(s.id, await r.text()), { n });
-    }));
-    for (const s of ESTACOES) {
-      Z.porId[s.id] = s;
-      for (const a of s.aulas) { Z.aula[a.id] = a; for (const c of a.cartas) Z.carta[c.id] = Object.assign(c, { aula: a.id }); }
-      for (const p of s.projetos) Z.projeto[p.id] = p;
-      for (const p of s.posts) Z.post[p.id] = p;
-    }
+    const r = await fetch("dados/projetos.md"); if (!r.ok) throw new Error("dados/projetos.md: " + r.status);
+    const lista = ler(await r.text());
+    [...ETAPAS, ...TRILHAS].forEach((e, i) => {
+      Object.assign(e, { n: i + 1, projetos: lista.filter(p => p.tipo === "projeto" && p.est === e.id), posts: lista.filter(p => p.tipo === "post" && p.est === e.id) });
+      Z.etapa[e.id] = e;
+      for (const g of ["passos", "opcoes"]) for (const p of e[g] || []) { p.k = `${e.id}/${p.id}`; p.est = e.id; Z.item[p.k] = p; }
+      for (const p of e.projetos) Z.projeto[p.id] = p;
+      for (const p of e.posts) Z.post[p.id] = p;
+    });
   }
 };
 }

@@ -1,7 +1,7 @@
-// Tutor: conversa com o Claude, com o contexto da aula aberta. Também dá retornos dentro das páginas.
+// Tutor: conversa com o Claude, com o contexto da etapa aberta. Também dá retornos dentro das páginas.
 {
 const MODOS = {
-  tutor: ["Tutor", "Pergunte sobre a aula aberta ou qualquer dúvida de programação e IA.", "Você é um tutor paciente. Prefira perguntas e dicas a respostas prontas. Em exercícios, nunca entregue a solução inteira: dê o próximo passo. Use exemplos do cotidiano brasileiro. Depois de explicar, faça uma pergunta curta para verificar se a pessoa entendeu."],
+  tutor: ["Tutor", "Travou em um curso ou em um projeto? Descreva onde, ou cole o trecho que não entendeu.", "Você é um tutor paciente. A pessoa estuda por cursos, livros e vídeos externos indicados no roteiro; ajude a entender o que ela está vendo neles. Prefira perguntas e dicas a respostas prontas. Em exercícios, nunca entregue a solução inteira: dê o próximo passo. Use exemplos do cotidiano brasileiro. Depois de explicar, faça uma pergunta curta para verificar se a pessoa entendeu."],
   entrevista: ["Entrevistador", "Peça: \"me entreviste para uma vaga de engenheiro de IA júnior\".", "Você é um entrevistador técnico de uma vaga de engenharia de IA júnior no Brasil. Faça UMA pergunta por vez e espere a resposta. Aprofunde com \"por quê?\". Após cinco perguntas, ou se a pessoa pedir, dê um retorno honesto: o que foi bem, o que faltou e como melhorar a resposta mais fraca."],
   ingles: ["Conversa em inglês", "Write in English, any level. I'll help you.", "You are a friendly English conversation partner for a Brazilian developer learning English for tech work. Reply in simple English (level A2 to B1), two to four sentences, and end with one question. If the message has mistakes, add a last line starting with \"Correção:\" in Portuguese with at most two corrections and the reason."],
   revisor: ["Revisor de código", "Cole seu código e diga o que ele deveria fazer.", "Você é um revisor de código experiente e respeitoso. Aponte no máximo cinco problemas, do mais grave ao menos grave, explicando a consequência de cada um. Não reescreva o código inteiro: mostre no máximo trechos curtos. Termine com um ponto positivo específico."]
@@ -17,14 +17,14 @@ const erroMsg = e => e?.code === "rate_limited" ? "Muitos pedidos em pouco tempo
 // Fora do claude.ai não há acesso direto ao modelo: a pergunta vai pronta, com contexto, para uma conversa no Claude.
 function porFora(el, pedido) {
   const curto = pedido.length > 5000 ? pedido.slice(0, 5000) + "\n[texto cortado]" : pedido;
-  el.innerHTML = '<p>Neste endereço o tutor responde em uma conversa do Claude. A pergunta já vai com o contexto do que você está estudando.</p><div class="acoes"><a class="botao pri" target="_blank" rel="noopener">Abrir no Claude</a><button type="button">Copiar pergunta</button></div>';
+  el.innerHTML = '<p>Neste endereço o tutor responde em uma conversa do Claude. A pergunta já vai com o contexto do que você está estudando.</p><div class="acoes"><a class="botao cheio" target="_blank" rel="noopener">Abrir no Claude</a><button type="button">Copiar pergunta</button></div>';
   el.querySelector("a").href = "https://claude.ai/new?q=" + encodeURIComponent(curto);
   const b = el.querySelector("button"); b.onclick = async () => { try { await navigator.clipboard.writeText(pedido); b.textContent = "Copiada"; } catch { b.textContent = "Não foi possível copiar"; } };
 }
 
 const base = () => {
-  const p = P.atual(), km = Math.round(P.km());
-  return `Contexto: a pessoa estuda na plataforma Alar para ir do zero a engenheiro(a) de IA. Mora no Brasil e tem cerca de 1 ano de curso de Análise e Desenvolvimento de Sistemas. Módulo atual: ${p ? p.titulo : "todos concluídos"} (${km} de ${P.total()} horas planejadas). Responda em português do Brasil, salvo no modo de inglês. Seja breve: até 180 palavras, a não ser que peçam mais. Formato: Markdown simples, sem títulos.`;
+  const p = P.atual(), t = P.soma();
+  return `Contexto: a pessoa estuda na plataforma Alar para ir do zero a engenheiro(a) de IA. Mora no Brasil e tem cerca de 1 ano de curso de Análise e Desenvolvimento de Sistemas. Etapa atual: ${p ? p.nome : "todas concluídas"} (${Math.round(t.feitas)} de ${t.total} horas do roteiro). Responda em português do Brasil, salvo no modo de inglês. Seja breve: até 180 palavras, a não ser que peçam mais. Formato: Markdown simples, sem títulos.`;
 };
 
 function desenha() {
@@ -32,11 +32,11 @@ function desenha() {
   painel.innerHTML = `<header><h2>Tutor</h2><button data-x aria-label="Fechar tutor">Fechar</button></header>
     <div class="modos"><label for="t-modo">Modo</label><select id="t-modo">${Object.entries(MODOS).map(([k, m]) => `<option value="${k}" ${k === modo ? "selected" : ""}>${m[0]}</option>`).join("")}</select>${h.length ? "<button data-limpa>Limpar</button>" : ""}</div>
     <div class="falas" aria-live="polite"></div>
-    <form><div class="ideias"></div><textarea id="t-texto" rows="3" placeholder="${Z.esc(modo === "ingles" ? "Write here…" : "Escreva sua dúvida…")}" aria-label="Mensagem para o tutor"></textarea><button class="pri" type="submit">Enviar</button></form>`;
+    <form><div class="ideias"></div><textarea id="t-texto" rows="3" placeholder="${Z.esc(modo === "ingles" ? "Write here…" : "Escreva sua dúvida…")}" aria-label="Mensagem para o tutor"></textarea><button class="cheio" type="submit">Enviar</button></form>`;
   const f = painel.querySelector(".falas");
   if (!h.length) f.innerHTML = `<p class="vazio">${Z.esc(dica)}</p>`;
   for (const m of h) f.append(balao(m.role, m.ver || m.content));
-  const ideias = modo !== "tutor" ? [] : ctx ? ["Explique com outra comparação", "Me faça três perguntas sobre esta aula", "Onde isso é usado no trabalho?", "Crie um exercício novo"] : ["O que devo estudar hoje?", "Me ajude a montar minha semana"];
+  const ideias = modo !== "tutor" ? [] : ctx ? ["Por que esta etapa vem agora?", "Me faça cinco perguntas para ver se posso avançar", "Onde isso é usado no trabalho?", "Crie um exercício para praticar"] : ["O que devo estudar hoje?", "Me ajude a montar minha semana"];
   painel.querySelector(".ideias").innerHTML = ideias.map(i => `<button type="button">${i}</button>`).join("");
   painel.querySelectorAll(".ideias button").forEach(b => b.onclick = () => envia(b.textContent));
   painel.querySelector("[data-x]").onclick = fechar;
@@ -58,11 +58,11 @@ async function envia(texto, ver) {
   const f = painel.querySelector(".falas"), b = balao("assistant", "Pensando…");
   f.append(b); f.scrollTop = f.scrollHeight;
   const s = await pega();
-  if (!s) { porFora(b, `${MODOS[meu][2]}\n\n${base()}${ctx && meu === "tutor" ? `\n\nAula que estou lendo: ${ctx.titulo}\n${ctx.texto.slice(0, 2200)}` : ""}\n\nMinha mensagem:\n${texto}`); f.scrollTop = f.scrollHeight; return; }
+  if (!s) { porFora(b, `${MODOS[meu][2]}\n\n${base()}${ctx && meu === "tutor" ? `\n\nEtapa em que estou: ${ctx.titulo}\n${ctx.texto.slice(0, 2200)}` : ""}\n\nMinha mensagem:\n${texto}`); f.scrollTop = f.scrollHeight; return; }
   const ac = falando = new AbortController();
   painel.querySelector("[type=submit]").disabled = true;
   try {
-    const sistema = `${MODOS[meu][2]}\n\n${base()}${ctx && meu === "tutor" ? `\n\nAula aberta: ${ctx.titulo}\n<aula>\n${ctx.texto.slice(0, 7000)}\n</aula>` : ""}`;
+    const sistema = `${MODOS[meu][2]}\n\n${base()}${ctx && meu === "tutor" ? `\n\nEtapa aberta: ${ctx.titulo}\n<etapa>\n${ctx.texto.slice(0, 7000)}\n</etapa>` : ""}`;
     const msgs = h.slice(-13).map(m => ({ role: m.role, content: m.content }));
     while (msgs[0].role !== "user") msgs.shift();
     msgs[0] = { role: "user", content: sistema + "\n\nMensagem da pessoa:\n" + msgs[0].content };

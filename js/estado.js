@@ -1,5 +1,5 @@
 // Estado = mapa plano { chave: {v, t} }. Em conflito entre aparelhos, vence o t mais novo.
-// Chaves: aula: quiz: lab: prova: proj: post: dia: cfg: carta: chat: txt:<estacao>/...
+// Chaves: passo: pronto: proj: post: dia: ses: cfg: chat: txt:<etapa>/... (aula:, carta: e outras são da versão antiga e ficam guardadas)
 {
 const LOCAL = "linha-zero-v1", M = {}, sujos = new Set(), ouvintes = [];
 let col = null, pronto = false, ocupado = false, relogio = 0, modo = "local";
@@ -55,7 +55,7 @@ window.E = {
   importar(texto) {
     const d = JSON.parse(texto); if (d?.alar !== 1 || typeof d.k !== "object") throw new Error("formato");
     let n = 0;
-    for (const [k, x] of Object.entries(d.k)) if (/^(aula|quiz|lab|prova|proj|post|dia|cfg|carta|chat|txt|ses):/.test(k) && x && typeof x.t === "number" && x.t <= Date.now() + 864e5 && (!M[k] || x.t > M[k].t)) { M[k] = { v: x.v, t: x.t }; sujos.add(docDe(k)); n++; }
+    for (const [k, x] of Object.entries(d.k)) if (/^(passo|pronto|aula|quiz|lab|prova|proj|post|dia|cfg|carta|chat|txt|ses):/.test(k) && x && typeof x.t === "number" && x.t <= Date.now() + 864e5 && (!M[k] || x.t > M[k].t)) { M[k] = { v: x.v, t: x.t }; sujos.add(docDe(k)); n++; }
     guardaLocal(); agenda(); avisa(false); return n;
   },
   hoje: (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`,
@@ -86,41 +86,27 @@ window.E = {
   }
 };
 
-// ---- progresso: 1 "km" = 1 hora planejada = 1 cm de envergadura ----
-const PESO = { aulas: .4, prova: .15, projeto: .35, post: .1 };
+// ---- progresso, medido em horas de esforço ----
 window.P = {
-  situacao(s) {
-    const aulas = s.aulas.filter(a => E.ler("aula:" + a.id)).length;
-    const ess = s.projetos.filter(p => p.nivel === "essencial");
-    const proj = ess.filter(p => E.ler("proj:" + p.id) === "pronto").length;
-    const prova = E.ler("prova:" + s.id, 0), post = s.posts.some(p => E.ler("post:" + p.id) === "publicado");
-    const f = PESO.aulas * aulas / s.aulas.length + PESO.prova * (prova >= 80) + PESO.projeto * proj / ess.length + PESO.post * post;
-    const ok = { aulas: aulas === s.aulas.length, prova: prova >= 80, projeto: proj === ess.length, post };
-    return { aulas, totalAulas: s.aulas.length, proj, totalProj: ess.length, prova, post, f, km: f * s.horas, ok, completa: Object.values(ok).every(Boolean), iniciada: f > 0 };
+  feito: p => !!E.ler("passo:" + p.k),
+  // Passos na ordem em que aparecem. Com "priorizar português", a alternativa brasileira assume o lugar do passo original.
+  passos(e) {
+    const pt = E.ler("cfg:pt");
+    return e.passos.map(p => { const alt = e.opcoes?.find(o => o.sub === p.id); if (!alt) return { p }; const usaAlt = P.feito(alt) || (pt && !P.feito(p)); return usaAlt ? { p: alt, no: p } : { p, no: alt }; });
   },
-  km: () => ESTACOES.reduce((a, s) => a + P.situacao(s).km, 0),
-  total: () => ESTACOES.reduce((a, s) => a + s.horas, 0),
-  atual: () => ESTACOES.find(s => s.linha === "t" && !P.situacao(s).completa),
-  proximaAula() {
-    for (const s of ESTACOES.filter(s => s.linha === "t")) { const a = s.aulas.find(a => !E.ler("aula:" + a.id)); if (a) return a; }
-    return null;
+  situacao(e) {
+    const ps = P.passos(e), ess = e.projetos.filter(p => p.nivel === "essencial"), fp = p => E.ler("proj:" + p.id) === "pronto";
+    const total = ps.reduce((a, x) => a + x.p.h, 0) + ess.reduce((a, p) => a + p.horas, 0);
+    const feitas = ps.reduce((a, x) => a + (P.feito(x.p) ? x.p.h : 0), 0) + ess.reduce((a, p) => a + (fp(p) ? p.horas : 0), 0);
+    return { total: Math.round(total), feitas, f: total ? feitas / total : 0, itens: ps.length + ess.length, prontos: ps.filter(x => P.feito(x.p)).length + ess.filter(fp).length, completa: feitas >= total - .01 };
   },
-  sequencia() {
-    let n = 0; const d = new Date();
-    if (!E.ler("dia:" + E.hoje(d))) d.setDate(d.getDate() - 1);
-    while (E.ler("dia:" + E.hoje(d))) { n++; d.setDate(d.getDate() - 1); }
-    return n;
-  },
-  // Revisão espaçada: intervalos em dias por caixa
-  CAIXAS: [0, 1, 3, 7, 16, 35, 90],
-  cartas() {
-    const agora = E.hoje();
-    return Object.values(Z.carta).filter(c => E.ler("aula:" + c.aula) && (E.ler("carta:" + c.id)?.d || "0") <= agora);
-  },
-  responde(c, nota) { // 0 errei, 1 difícil, 2 lembrei
-    const cx = E.ler("carta:" + c.id)?.c || 0, n = nota === 0 ? 1 : nota === 1 ? Math.max(1, cx) : Math.min(P.CAIXAS.length - 1, cx + 1);
-    const d = new Date(); d.setDate(d.getDate() + P.CAIXAS[n]);
-    E.gravar("carta:" + c.id, { c: n, d: E.hoje(d) }, true); E.marcaDia();
+  soma(lista = ETAPAS) { return lista.reduce((a, e) => { const s = P.situacao(e); return { total: a.total + s.total, feitas: a.feitas + s.feitas }; }, { total: 0, feitas: 0 }); },
+  atual: () => ETAPAS.find(e => !e.opcional && !P.situacao(e).completa) || ETAPAS.find(e => !P.situacao(e).completa),
+  // Próxima coisa a fazer dentro de uma etapa: primeiro os passos, depois os projetos essenciais
+  proximo(e) {
+    if (!e) return null;
+    const x = P.passos(e).find(x => !P.feito(x.p)); if (x) return { tipo: "passo", x: x.p };
+    const p = e.projetos.find(p => p.nivel === "essencial" && E.ler("proj:" + p.id) !== "pronto"); return p ? { tipo: "projeto", x: p } : null;
   }
 };
 }
