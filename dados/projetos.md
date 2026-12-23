@@ -102,7 +102,9 @@ O que eu mudei no meu estudo depois disso: [ex.: tento por 15 minutos antes de p
 
 **Por que agora.** É uma amostra da profissão antes dos meses de base. Você vai ver com os próprios olhos onde o modelo ajuda e onde ele erra. O assunto volta com calma na etapa LLMs por API.
 
-**Antes de começar.** Instale o [Ollama](https://ollama.com/download), que roda modelos no seu computador, de graça e sem chave. Baixe um modelo pequeno do [catálogo](https://ollama.com/library) e siga o exemplo da [biblioteca para Python](https://pypi.org/project/ollama/).
+**Antes de começar.** Instale o [Ollama](https://ollama.com/download), que roda modelos no seu computador, de graça e sem chave. Comece pelo [llama3.2:3b](https://ollama.com/library/llama3.2:3b), que ocupa 2 GB, e siga o exemplo da [biblioteca para Python](https://pypi.org/project/ollama/). Modelo pequeno erra mais, e aqui isso ajuda a aprender.
+
+Se o computador não aguentar, use o [llama3.2:1b](https://ollama.com/library/llama3.2:1b), de 1,3 GB, ou a [API do Gemini](https://ai.google.dev/gemini-api/docs/quickstart?hl=pt-br), que tem nível gratuito em parte dos modelos. Nela, confira os [limites](https://ai.google.dev/gemini-api/docs/pricing?hl=pt-br), guarde a chave em uma variável de ambiente e não envie dados pessoais: no nível gratuito, o Google pode usar o que você manda para melhorar os produtos dele.
 
 **Passos**
 1. Faça o modelo responder a uma pergunta qualquer dentro de um programa seu.
