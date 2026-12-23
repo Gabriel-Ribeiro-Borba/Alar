@@ -116,7 +116,7 @@ window.ETAPAS = [
   mercado: "CI/CD aparece em 37% das vagas, AWS em 39%, Docker em 24%. No Brasil, 63% dos profissionais de IA que responderam usam AWS.",
   passos: [
     { id: "nana-docker", t: "video", n: "Docker Crash Course for Absolute Beginners", a: "TechWorld with Nana", l: "en", c: "grátis", h: 3, u: yt("pg19Z8LL06w"), y: "pg19Z8LL06w", f: "Assista e empacote a sua API da etapa anterior.", p: "A explicação mais clara do que é um contêiner e por que ele existe.", q: ["3,2 milhões de visualizações", yt("pg19Z8LL06w")] },
-    { id: "devops-docker", t: "curso", n: "DevOps with Docker", a: "Universidade de Helsinque", l: "en", c: "grátis", h: 25, u: "https://courses.mooc.fi/", f: "Procure DevOps with Docker na lista de cursos. Faça as três partes: contêineres, Compose e segurança.", p: "Curso universitário baseado em exercícios, atualizado todo ano." },
+    { id: "devops-docker", t: "curso", n: "DevOps with Docker", a: "Universidade de Helsinque", l: "en", c: "grátis", h: 25, u: "https://devopswithdocker.com/", f: "Faça as três partes: contêineres, Compose e segurança. O link leva à edição atual.", p: "Curso universitário baseado em exercícios, atualizado todo ano." },
     { id: "gh-actions", t: "video", n: "GitHub Actions: CI/CD com Docker", a: "TechWorld with Nana", l: "en", c: "grátis", h: 2, u: yt("R8_veQiYBjI"), y: "R8_veQiYBjI", f: "Faça os testes da sua API rodarem a cada push.", p: "Trinta minutos que automatizam o resto da sua carreira." },
     { id: "aws-pt", t: "curso", n: "AWS Cloud Practitioner completo", a: "Adriano Torres", l: "pt", c: "grátis", h: 18, u: yt("", "PLVBRdF4xJ2gs"), y: "bMOlwW_MQCs", f: "Aprenda os serviços e conceitos. A prova é paga e opcional.", p: "O vocabulário de nuvem que aparece em entrevistas, em português." }
   ],
@@ -295,7 +295,7 @@ window.ETAPAS = [
   passos: [
     { id: "portswigger", t: "pratica", n: "Web LLM Attacks", a: "PortSwigger Web Security Academy", l: "en", c: "grátis", h: 6, u: "https://portswigger.net/web-security/llm-attacks", y: "WGZFlvObRvk", f: "Leia e resolva os laboratórios. Você ataca aplicações de verdade, feitas para isso.", p: "Nada ensina defesa tão rápido quanto atacar em um ambiente permitido." },
     { id: "owasp", t: "leitura", n: "OWASP Top 10 para aplicações com LLM", a: "OWASP", l: "en", c: "grátis", h: 4, u: "https://genai.owasp.org/llm-top-10/", f: "Para cada item, escreva se o seu projeto está exposto.", p: "A lista que o mercado usa como referência.", q: LAB },
-    { id: "enap-lgpd", t: "curso", n: "Proteção de dados pessoais (LGPD)", a: "Escola Virtual de Governo, ENAP", l: "pt", c: "grátis", h: 15, u: "https://www.escolavirtual.gov.br/catalogo", f: "Busque por LGPD no catálogo e faça um curso introdutório. Tem certificado.", p: "Oficial, gratuito e em português." }
+    { id: "enap-lgpd", t: "curso", n: "Fundamentos da Lei Geral de Proteção de Dados (LGPD)", a: "Escola Virtual de Governo, ENAP", l: "pt", c: "grátis", h: 15, u: "https://www.escolavirtual.gov.br/cursos/fundamentos-da-lei-geral-de-protecao-de-dados-lgpd", f: "Faça o curso inteiro e anote o que se aplica ao seu projeto. Tem certificado.", p: "Oficial, gratuito e em português." }
   ],
   opcoes: [
     { id: "cs50-cyber", t: "curso", n: "CS50’s Introduction to Cybersecurity", a: "David Malan, Harvard", l: "en", c: "grátis", h: 25, u: "https://cs50.harvard.edu/cybersecurity/", y: "9HOpanT0GRs", g: "fundo", p: "Base geral de segurança, muito bem explicada." },

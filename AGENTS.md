@@ -89,7 +89,6 @@ Diga o que testou e o que não testou.
 ## O que falta
 
 - [ ] Ativar o GitHub Pages em Settings, Pages, branch `main`, pasta `/ (root)`. Só o dono consegue.
-- [ ] LGPD: trocar o catálogo da ENAP pelo link direto do curso. O endereço `curso/153` não existe mais.
 - [ ] Testar o tutor respondendo dentro do claude.ai na versão atual.
 - [ ] Abrir os links abaixo, que ainda não foram conferidos, e corrigir os que falharem:
   - Tutorial oficial do Python: <https://docs.python.org/pt-br/3/tutorial/>
@@ -100,7 +99,7 @@ Diga o que testou e o que não testou.
   - Tutorial oficial do FastAPI: <https://fastapi.tiangolo.com/pt/tutorial/>
   - Full Stack Open: <https://fullstackopen.com/en/>
   - BrasilAPI: <https://brasilapi.com.br/docs>
-  - DevOps with Docker: <https://courses.mooc.fi/>
+  - DevOps with Docker: <https://devopswithdocker.com/>
   - Pesquisa com desenvolvedores, seção de IA: <https://survey.stackoverflow.co/2026/ai>
   - Neural Networks: Zero to Hero: <https://karpathy.ai/zero-to-hero.html>
   - Prompt Engineering Guide: <https://www.promptingguide.ai/pt>
