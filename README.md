@@ -1,6 +1,16 @@
 # Alar
 
-Plataforma de estudos: do zero a engenheiro(a) de IA. HTML, CSS e JavaScript puros, sem etapa de build.
+Do zero a engenheiro(a) de IA, em português. O progresso é uma asa de planador em 3D, revestida conforme você estuda.
+
+**No ar:** https://gabriel-ribeiro-borba.github.io/Alar/
+
+- 25 módulos e 79 aulas, com inglês e carreira em paralelo
+- 38 exercícios de Python que rodam e são corrigidos no navegador
+- Provas, revisão espaçada, projetos para portfólio e diário de estudo
+
+HTML, CSS e JavaScript puros, sem etapa de build. Construída com um agente de IA (Claude Code).
+
+## Estrutura
 
 - `js/estacoes.js`: os 25 módulos, com horas e ordem
 - `content/<id>.md`: aulas, exercícios, cartões, recursos, projetos e posts de cada módulo
