@@ -14,7 +14,7 @@ js/app.js, js/areas.js     telas, com rotas por #
 js/tutor.js                tutor, opcional
 ```
 
-O motor de competências, o treino, o portfólio e a comparação com vaga estão em construção, em arquivos próprios de `js/`. Os formatos dos dados estão em [`DATABASE.md`](DATABASE.md).
+As regras de competência, evidência, pré-requisito e diagnóstico ficam em `js/dominio.js`. As telas estão em `js/treino.js`, `js/portfolio.js`, `js/carreira.js` e `js/confianca.js`. Os formatos dos dados estão em [`DATABASE.md`](DATABASE.md).
 
 | Assunto | Decisão |
 |---|---|
@@ -23,7 +23,7 @@ O motor de competências, o treino, o portfólio e a comparação com vaga estã
 | Tutor | No site público, abre uma conversa no Claude quando a pessoa clica. No claude.ai, responde na página |
 | Conteúdo | Muda por pull request. O histórico é o do Git |
 | Automação | Testes em cada envio e links toda segunda. Gera fila, não muda conteúdo |
-| Pedidos externos | A fonte vem do Google Fonts. É o único pedido a terceiros ao abrir a página, e o ideal é servi-la do próprio repositório. A conferência de repositório, em construção, só consulta o GitHub quando a pessoa pede |
+| Pedidos externos | Nenhum ao abrir a página: a fonte vem do próprio repositório. A conferência de repositório consulta a API pública do GitHub só quando a pessoa clica. |
 
 ## Por que ainda não há servidor
 

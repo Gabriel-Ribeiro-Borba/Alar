@@ -259,7 +259,7 @@ Imagem: Print da notificação na tela bloqueada, com horário visível.
 **Pronto quando**
 - Há um link que qualquer pessoa abre.
 - Saiu pelo menos uma atualização depois de um retorno.
-- Você sabe quantas pessoas instalaram. A conta de desenvolvedor é paga: se não puder agora, distribua o arquivo em teste.
+- Você sabe quantas pessoas instalaram. A conta de desenvolvedor é paga: se não puder agora, distribua o arquivo em teste. O Android passou a verificar quem distribui aplicativos: leia a regra atual em [verificação de desenvolvedor](https://developer.android.com/developer-verification).
 
 :::post loja | loja/post | Meu app está no ar
 Gancho: [Nome do app] está disponível. Demorou mais que programar.

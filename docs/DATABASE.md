@@ -105,11 +105,12 @@ Mapa plano `{ chave: { v, t } }` em `localStorage["linha-zero-v1"]`. Em conflito
 | Prefixo | Conteúdo |
 |---|---|
 | `passo:` | recurso visto (consumo, não prova domínio) |
-| `proj:` | `fazendo`, `feito` (implementado), `revisao`, `pronto` (apresentável), `arquivado` |
+| `proj:` | `fazendo` ou `pronto` (critérios cumpridos e link). Os estados mostrados na tela saem daqui e da rubrica, em `D.estado` |
 | `check:` | passos, critérios e lista de publicação de um projeto |
-| `rub:` | nota da rubrica: `rub:<projeto>` guarda `{ dimensão: 0, 1 ou 2 }` e a revisão de outra pessoa |
-| `treino:` | histórico curto por competência: acertos, tentativas e lacunas |
-| `rec:` | etapa reconhecida por diagnóstico |
+| `rub:` | avaliação do projeto: `n` (0, 1 ou 2 por dimensão), `c` (competências do projeto final) e `q` (revisão de outra pessoa) |
+| `arq:` | projeto arquivado |
+| `treino:` | por competência, a última resposta a cada pergunta: `r[id] = [acertou, quando, assunto]`, e `pula` |
+| `rec:` | etapa reconhecida por diagnóstico: `{ a: acertos, de: perguntas }` |
 | `pronto:` | critérios, explicação, conclusão e revisões |
 | `cfg:` `ses:` `dia:` `cand:` `cert:` `post:` `txt:` `chat:` | preferências, sessões, dias, candidaturas, certificados, posts, textos e conversas |
 

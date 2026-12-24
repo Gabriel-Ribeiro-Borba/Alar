@@ -17,13 +17,13 @@ async function roda({ ids, quantas, titulo, volta, etapa }) {
   let i = 0; const res = [];
   const passo = () => {
     const q = Q[i]; tela().innerHTML = `<div class="pagina estreita treino"><p class="onde"><a href="${volta[1]}">${esc(volta[0])}</a></p><p class="meta" id="tr-n">Pergunta ${i + 1} de ${Q.length}${ids.length > 1 ? `, ${esc(D.comp(q.comp).nome || D.comp(q.comp).n)}` : ""}</p><div class="faixa-prog fina" aria-hidden="true">${Q.map((_, k) => `<i class="${k < i ? "on" : ""}"></i>`).join("")}</div>
-      <h1 class="enunciado linhas" tabindex="-1">${linha(q.q)}</h1><ol class="opcoes">${q.o.map((o, k) => `<li><button data-o="${k}"><b aria-hidden="true">${"ABCD"[k]}</b><span>${linha(o)}</span></button></li>`).join("")}</ol><div class="depois-r" aria-live="polite"></div></div>`;
+      <h1 class="enunciado linhas" tabindex="-1">${linha(q.q)}</h1><ol class="opcoes">${q.o.map((o, k) => `<li><button data-o="${k}"><b aria-hidden="true">${"ABCD"[k]}</b><span>${linha(o)}</span></button></li>`).join("")}</ol><div class="depois-r" tabindex="-1"></div></div>`;
     scrollTo(0, 0); $(".enunciado").focus({ preventScroll: true });
     $$("[data-o]").forEach(b => b.onclick = () => {
-      const k = +b.dataset.o, ok = k === q.c; res.push([q, ok]); D.responde(q, ok); E.marcaDia();
+      const k = +b.dataset.o, ok = k === q.c; res.push([q, ok]); D.responde(q, ok, !!etapa); E.marcaDia();
       $$("[data-o]").forEach((x, j) => { x.disabled = true; x.classList.toggle("certa", j === q.c); x.classList.toggle("minha", j === k); if (j === q.c || j === k) x.insertAdjacentHTML("beforeend", `<em>${j === q.c ? "Resposta certa" : "Sua resposta"}</em>`); });
       $(".depois-r").innerHTML = `${ok ? "" : `<p><b>Por que não:</b> ${linha(q.e[k])}</p>`}<p><b>${ok ? "Certo." : "O caminho:"}</b> ${linha(q.e[q.c])}</p><div class="acoes"><button class="cheio" data-segue>${i + 1 < Q.length ? "Próxima pergunta" : "Ver o resultado"}</button></div>`;
-      $("[data-segue]").onclick = () => { i++; i < Q.length ? passo() : fim(); }; $("[data-segue]").focus({ preventScroll: true }); $(".depois-r").scrollIntoView({ block: "nearest" });
+      $("[data-segue]").onclick = () => { i++; i < Q.length ? passo() : fim(); }; $(".depois-r").focus({ preventScroll: true }); $(".depois-r").scrollIntoView({ block: "nearest" });
     });
   };
   const fim = () => etapa ? fimEtapa(etapa, res) : fimTreino(ids, res, volta);
@@ -60,7 +60,7 @@ async function fimEtapa(e, res) {
       : `<p class="lide">Você já tem parte do caminho. Para pular a etapa, são necessárias ${Math.ceil(res.length * .8)} certas. ${lac.length ? `Ao estudar, preste atenção em: ${lac.map(esc).join(", ")}.` : ""}</p><div class="acoes"><a class="botao cheio" href="#e-${e.id}">Ir para a etapa</a><a class="botao" href="#c-${pior}">Treinar ${esc(D.comp(pior).n)}</a></div>`}</div>`;
   scrollTo(0, 0); $("h1", tela()).focus({ preventScroll: true });
   $("#fiz")?.addEventListener("change", ev => $("[data-rec]").disabled = !ev.target.checked);
-  $("[data-rec]")?.addEventListener("click", () => { D.reconhece(e, ok, res.length); const p = e.projetos.find(p => p.nivel === "essencial" && E.ler("proj:" + p.id) !== "pronto"); UI.ir("e-" + e.id, p ? "projetos" : null); UI.aviso(p ? "Cursos dispensados. Agora o projeto, que é o que você mostra." : "Etapa reconhecida."); });
+  $("[data-rec]")?.addEventListener("click", () => { D.reconhece(e, ok, res.length); UI.ir("nivelar"); UI.aviso(`Cursos de ${e.nome} dispensados. O projeto fica esperando na trilha.`); });
 }
 
 // ---------- mapa de competências ----------
@@ -94,17 +94,17 @@ function vComecar() {
   tela().innerHTML = `<div class="pagina estreita comecar"><p class="onde">${esc(Z.area.nome)}</p><h1>Quatro perguntas para ajustar o caminho</h1><p class="lide">Leva um minuto. Dá para mudar tudo depois, em Ajustes.</p><form>
     <fieldset><legend>De onde você parte?</legend>${op("xp", XP, p.xp)}</fieldset>
     <fieldset><legend>Quantas horas por semana cabem na sua vida, de verdade?</legend>${op("h", [["4", "Até 4 horas"], ["8", "Umas 8 horas"], ["12", "Umas 12 horas"], ["20", "20 ou mais"]], String(R.horas()))}</fieldset>
-    <fieldset><legend>Com o que você vai estudar?</legend>${op("disp", DISP, p.disp)}</fieldset>
+    <fieldset><legend>Com o que você vai estudar?</legend>${op("disp", DISP, p.disp)}<p class="meta dica-cel">Dá para começar no celular, e as capas ficam desligadas para gastar menos dados. Para a maioria dos projetos, você vai precisar de um computador, mesmo emprestado.</p></fieldset>
     <fieldset><legend>Para que você quer aprender?</legend>${op("obj", [["vaga", "Conseguir a primeira vaga"], ["mudar", "Mudar de área"], ["crescer", "Crescer onde já estou"], ["curio", "Descobrir se gosto"]], p.obj)}</fieldset>
     <div class="acoes"><button class="cheio">Montar meu caminho</button><button type="button" class="simples" data-pula>Pular</button></div></form></div>`;
   $("[data-pula]").onclick = () => { E.gravar("cfg:perfil", { ...p, visto: 1 }, true); UI.ir("inicio"); };
   $("form", tela()).onsubmit = ev => { ev.preventDefault(); const f = new FormData(ev.target), v = { xp: f.get("xp") || "", disp: f.get("disp") || "", obj: f.get("obj") || "", visto: 1 };
-    E.gravar("cfg:perfil", v, true); if (f.get("h")) E.gravar("cfg:horas", +f.get("h"), true); if (v.disp === "cel") E.gravar("cfg:leveza", 1, true); UI.leveza(); v.xp === "parte" || v.xp === "pouco" ? UI.ir("nivelar") : UI.ir("inicio"); };
+    E.gravar("cfg:perfil", v, true); if (f.get("h")) E.gravar("cfg:horas", +f.get("h"), true); if (v.disp === "cel") E.gravar("cfg:leveza", 1, true); UI.leveza(); v.xp === "parte" ? UI.ir("nivelar") : UI.ir("inicio"); };
 }
 // Quem já sabe parte marca o que conhece e prova só essas etapas
 function vNivelar() {
   const L = ETAPAS.filter(e => !e.opcional && !["chegada", "final"].includes(e.id));
-  tela().innerHTML = `<div class="pagina estreita"><p class="onde">${esc(Z.area.nome)}</p><h1>O que você já sabe fazer?</h1><p class="lide">Teste só as etapas em que você se sente seguro. As outras ficam na trilha, esperando.</p><ul class="lista-n">${L.map(e => { const s = P.situacao(e), r = E.ler("rec:" + e.id); return `<li><div><h3>${esc(e.nome)}</h3><p>${Object.keys(LIGA[e.id].c).map(c => esc(D.comp(c).d)).slice(0, 1)}</p></div>${s.completa ? '<span class="meta">Concluída</span>' : r ? `<span class="meta">Reconhecida</span><button class="texto-b" data-desfaz="${e.id}">Desfazer</button>` : `<a class="botao" href="#d-${e.id}">Testar</a>`}</li>`; }).join("")}</ul><div class="acoes"><a class="botao cheio" href="#inicio">Ir para a minha trilha</a></div></div>`;
+  tela().innerHTML = `<div class="pagina estreita"><p class="onde">${esc(Z.area.nome)}</p><h1>O que você já sabe fazer?</h1><p class="lide">Teste só as etapas em que você se sente seguro. As outras ficam na trilha, esperando.</p><ul class="lista-n">${L.map(e => { const s = P.situacao(e), r = E.ler("rec:" + e.id); return `<li><div><h3>${esc(e.nome)}</h3><p>${Object.keys(LIGA[e.id].c).map(c => esc(D.comp(c).d)).slice(0, 1)}</p></div>${s.completa ? '<span class="meta">Concluída</span>' : r ? `<span class="meta">Reconhecida</span><button class="texto-b" data-desfaz="${e.id}">Desfazer</button>` : `<a class="botao" href="#d-${e.id}" aria-label="Testar ${esc(e.nome)}">Testar</a>`}</li>`; }).join("")}</ul><div class="acoes"><a class="botao cheio" href="#inicio">Ir para a minha trilha</a></div></div>`;
   $$("[data-desfaz]").forEach(b => b.onclick = () => { E.gravar("rec:" + b.dataset.desfaz, 0, true); vNivelar(); UI.aviso("A etapa voltou inteira para a trilha."); });
 }
 window.Treino = { vTreino, vDiagnostico, vCompetencias, vCompetencia, vComecar, vNivelar, perfil, traços, nome, SIT };

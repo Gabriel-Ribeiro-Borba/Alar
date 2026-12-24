@@ -2,7 +2,7 @@
 // Chaves: passo: pronto: proj: check: rub: treino: rec: arq: post: dia: ses: cand: cert: cfg: chat: txt:<etapa>/... (aula:, carta: e outras são da versão antiga e ficam guardadas)
 {
 const LOCAL = "linha-zero-v1", M = {}, sujos = new Set(), ouvintes = [];
-let col = null, pronto = false, ocupado = false, relogio = 0, modo = "local";
+let col = null, para = null, pronto = false, ocupado = false, relogio = 0, modo = "local";
 
 const docDe = k => {
   const [p, r] = [k.slice(0, k.indexOf(":")), k.slice(k.indexOf(":") + 1)];
@@ -14,6 +14,24 @@ const docDe = k => {
 };
 const guardaLocal = () => { try { localStorage.setItem(LOCAL, JSON.stringify(M)); } catch { /* sem armazenamento local: segue em memória */ } };
 try { Object.assign(M, JSON.parse(localStorage.getItem(LOCAL) || "{}")); } catch { /* começa vazio */ }
+
+// Progresso colado vem de fora: cada chave só entra com o formato que a Alar escreve. O resto é ignorado.
+const num = v => typeof v === "number" && isFinite(v), txt = (v, n = 20000) => typeof v === "string" && v.length <= n, marca = v => v === null || typeof v === "boolean" || num(v), dia = v => txt(v, 10) && /^\d{4}-\d\d-\d\d$/.test(v), url = v => v === "" || txt(v, 600) && /^https?:\/\//.test(v), obj = v => !!v && typeof v === "object" && !Array.isArray(v), lista = (v, f, n = 400) => Array.isArray(v) && v.length <= n && v.every(f);
+const ID = /^[\w-]+(\/[\w-]+)*$/, CFG = {
+  horas: v => num(v) && v >= 1 && v <= 60, hc: num, sessao: num, pt: marca, leveza: marca, en: v => [0, 1, 2, 3, 4].includes(v), dias: v => lista(v, d => [0, 1, 2, 3, 4, 5, 6].includes(d), 7) && v.length > 0, meta: v => v === 0 || dia(v), pausa: v => v === 0 || dia(v), leve: v => v === 0 || dia(v),
+  tema: v => ["", "light", "dark"].includes(v), area: v => txt(v, 20) && /^\w+$/.test(v), perfil: v => obj(v) && Object.values(v).every(x => marca(x) || txt(x, 20)), nome: txt, titulo: txt, links: txt, sobre: txt };
+const FORMA = {
+  passo: marca, pronto: v => marca(v) || obj(v) && num(v.n) && num(v.de), proj: v => ["fazer", "fazendo", "pronto", 0].includes(v), check: marca, arq: marca, dia: marca, post: v => ["publicado", "pulado", 0].includes(v), rec: v => v === 0 || obj(v) && num(v.a) && num(v.de),
+  rub: v => obj(v) && (!v.n || lista(v.n, x => [-1, 0, 1, 2].includes(x), 10)) && (!v.c || lista(v.c, x => txt(x, 30), 80)) && (!v.q || obj(v.q) && txt(v.q.quem, 200) && txt(v.q.nota, 1000) && num(v.q.t)),
+  treino: v => obj(v) && obj(v.r) && Object.values(v.r).every(x => lista(x, y => marca(y) || txt(y, 200), 3) && x.length === 3 && num(x[1]) && txt(x[2], 200)), txt, chat: v => lista(v, m => obj(m) && ["user", "assistant"].includes(m.role) && txt(m.content, 60000) && (m.ver === undefined || txt(m.ver, 60000))),
+  ses: v => v === 0 || obj(v) && num(v.i) && num(v.m) && (!v.n || txt(v.n)) && (!v.f || lista(v.f, x => txt(x, 400))), cand: v => v === 0 || obj(v) && txt(v.e, 200) && txt(v.v, 200) && url(v.u || "") && dia(v.d) && txt(v.s, 20), cert: v => v === 0 || obj(v) && txt(v.n, 300) && txt(v.i, 200) && num(v.h) && dia(v.d) && url(v.u || "") };
+const aceita = (k, v) => { const i = k.indexOf(":"), p = k.slice(0, i), r = k.slice(i + 1); if (p === "cfg") return Object.hasOwn(CFG, r) && CFG[r](v); if (!Object.hasOwn(FORMA, p)) return false; if (/^(ses|cand|cert)$/.test(p) ? !/^\d+$/.test(r) : p === "dia" ? !dia(r) : !ID.test(r)) return false; return FORMA[p](v); };
+// Fica o registro mais novo. No treino, junta pergunta por pergunta, para dois aparelhos não apagarem o esforço um do outro.
+function recebe(k, x) {
+  const m = M[k], junto = k.startsWith("treino:") && m?.v?.r && x.v?.r;
+  if (junto) { const r = { ...m.v.r }; for (const [q, y] of Object.entries(x.v.r)) if (!r[q] || y[1] > r[q][1]) r[q] = y; const igual = a => JSON.stringify(Object.entries(a).sort()) === JSON.stringify(Object.entries(r).sort()); if (igual(m.v.r) && x.t <= m.t) { if (!igual(x.v.r)) sujos.add(docDe(k)); return false; } M[k] = { v: { ...(x.t > m.t ? x.v : m.v), r }, t: Math.max(x.t, m.t) + (igual(x.v.r) ? 0 : 1) }; if (!igual(x.v.r)) sujos.add(docDe(k)); return true; }
+  if (m && x.t <= m.t) return false; M[k] = { v: x.v, t: x.t }; return true;
+}
 
 const espera = ms => new Promise(r => setTimeout(r, ms));
 async function envia() {
@@ -55,11 +73,15 @@ window.E = {
   importar(texto) {
     const d = JSON.parse(texto); if (d?.alar !== 1 || typeof d.k !== "object") throw new Error("formato");
     let n = 0;
-    for (const [k, x] of Object.entries(d.k)) if (/^(passo|pronto|aula|quiz|lab|prova|proj|post|dia|cfg|carta|chat|txt|ses|cand|cert|check|rub|treino|rec|arq):/.test(k) && x && typeof x.t === "number" && x.t <= Date.now() + 864e5 && (!M[k] || x.t > M[k].t)) { M[k] = { v: x.v, t: x.t }; sujos.add(docDe(k)); n++; }
+    for (const [k, x] of Object.entries(d.k)) if (x && num(x.t) && x.t <= Date.now() + 864e5 && aceita(k, x.v) && recebe(k, x)) { sujos.add(docDe(k)); n++; }
     guardaLocal(); agenda(); avisa(false); return n;
   },
   // Apaga tudo o que a pessoa guardou, aqui e na conta, sem volta
-  async apagarTudo() { for (const k in M) delete M[k]; sujos.clear(); clearTimeout(relogio); try { localStorage.removeItem(LOCAL); } catch { /* nada guardado */ } if (col) { const s = await col.get(); for (const d of s.docs) await col.doc(d.id).delete(); } avisa(false); },
+  async apagarTudo() {
+    const c = col, limpa = () => { for (const k in M) delete M[k]; sujos.clear(); clearTimeout(relogio); try { localStorage.removeItem(LOCAL); } catch { /* nada guardado */ } };
+    para?.(); col = null; pronto = false; limpa(); // para de ouvir antes, senão a conta devolve o que ainda não foi apagado
+    if (c) { const s = await c.get(); for (const d of s.docs) await c.doc(d.id).delete(); } limpa();
+  },
   quantos: () => Object.keys(M).length,
   hoje: (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`,
   marcaDia() { const k = "dia:" + E.hoje(); E.gravar(k, (E.ler(k) || 0) + 1, true); },
@@ -70,15 +92,15 @@ window.E = {
     const id = await user?.id?.();
     if (!db || !id) return;
     col = db.collection("data/users/" + id);
-    col.onSnapshot(s => {
+    para = col.onSnapshot(s => {
       let mudou = false;
       const visto = {};
       for (const d of s.docs) for (const [k, x] of Object.entries(d.data()?.k || {})) {
         if (!x || typeof x.t !== "number") continue;
         visto[k] = x.t;
-        if (!M[k] || x.t > M[k].t) { M[k] = { v: x.v, t: x.t }; mudou = true; }
+        if (recebe(k, x)) mudou = true;
       }
-      if (mudou) guardaLocal();
+      if (mudou) guardaLocal(); if (pronto && sujos.size) agenda();
       if (!s.metadata.fromCache && !pronto) {
         pronto = true; modo = "nuvem"; mudou = true;
         for (const k in M) if (!(visto[k] >= M[k].t)) sujos.add(docDe(k));
@@ -99,7 +121,13 @@ window.P = {
   // Passos na ordem em que aparecem. Com "priorizar português", a alternativa brasileira assume o lugar do passo original.
   passos(e) {
     const pt = E.ler("cfg:pt", 1);
-    return e.passos.map(p => { const A = (e.opcoes || []).filter(o => o.sub === p.id), alt = A.find(P.feito) || A[0]; if (!alt) return { p }; const usaAlt = P.feito(alt) || (pt && !P.feito(p)); return usaAlt ? { p: alt, no: p } : { p, no: alt }; });
+    return e.passos.filter(p => !P.dispensado(p, e)).map(p => { const A = (e.opcoes || []).filter(o => o.sub === p.id), alt = A.find(P.feito) || A[0]; if (!alt) return { p }; const usaAlt = P.feito(alt) || (pt && !P.feito(p)); return usaAlt ? { p: alt, no: p } : { p, no: alt }; });
+  },
+  // Passo que entrou depois (desde) não reabre a etapa de quem já tinha terminado
+  dispensado(p, e) {
+    if (!p.desde || P.feito(p)) return false; const t = Date.parse(p.desde), ok = `pronto:${e.id}/ok`; if (E.ler(ok) && E.quando(ok) < t) return true;
+    const L = [...e.passos.filter(x => !x.desde).map(x => ["passo:" + x.k, ...e.opcoes.filter(o => o.sub === x.id).map(o => "passo:" + o.k)]), ...e.projetos.filter(x => x.nivel === "essencial").map(x => ["proj:" + x.id])];
+    return L.every(K => K.some(k => E.ler(k) && E.ler(k) !== "fazendo" && E.quando(k) < REGRA));
   },
   situacao(e) {
     const rec = E.ler("rec:" + e.id), ps = P.passos(e).filter(x => !rec || P.feito(x.p)), ess = e.projetos.filter(p => p.nivel === "essencial"), fp = p => E.ler("proj:" + p.id) === "pronto";
@@ -163,7 +191,7 @@ window.R = {
   ingles: () => R.dias().filter(d => d > 0 && d < 6).length * INGLES,
   item(txt) {
     const L = txt.split("|").map(t => { const i = t.indexOf(":"), proj = t.startsWith("proj"), x = proj ? Z.projeto[t.slice(5)] : Z.item[t.slice(i + 1)];
-      return { tipo: proj ? "projeto" : "passo", x, e: Z.etapa[x.est], n: proj ? "Projeto: " + x.titulo : x.n, h: proj ? x.horas : x.h, k: proj ? "i-proj-" + x.id : x.id, feito: proj ? E.ler("proj:" + x.id) === "pronto" : !!(E.ler("passo:" + x.k) || E.ler("rec:" + x.est)) }; });
+      return { tipo: proj ? "projeto" : "passo", x, e: Z.etapa[x.est], n: proj ? "Projeto: " + x.titulo : x.n, h: proj ? x.horas : x.h, k: proj ? "i-proj-" + x.id : x.id, feito: proj ? E.ler("proj:" + x.id) === "pronto" : !!(E.ler("passo:" + x.k) || E.ler("rec:" + x.est) || P.dispensado(x, Z.etapa[x.est])) }; });
     return L.find(x => x.feito) || L[0];
   },
   blocos: () => ROTA.map(b => ({ ...b, itens: b.itens.map(R.item) })),

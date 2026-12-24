@@ -1,43 +1,13 @@
 {
  "data": "2026-12-24",
- "total": 335,
- "ok": 281,
+ "total": 382,
+ "ok": 310,
  "problemas": [
-  {
-   "chave": "agentes/effective-agents",
-   "url": "https://www.anthropic.com/engineering/building-effective-agents",
-   "estado": "mudou",
-   "detalhe": "leitura: agora abre em https://www.anthropic.com/research/building-effective-agents"
-  },
-  {
-   "chave": "agentes/tools-agents",
-   "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
-   "estado": "mudou",
-   "detalhe": "leitura: agora abre em https://www.anthropic.com/research/writing-tools-for-agents"
-  },
-  {
-   "chave": "evals/demystify",
-   "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
-   "estado": "mudou",
-   "detalhe": "leitura: agora abre em https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
-  },
-  {
-   "chave": "llm/context-eng",
-   "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
-   "estado": "mudou",
-   "detalhe": "leitura: agora abre em https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
-  },
   {
    "chave": "nuvem/devops-docker",
    "url": "https://devopswithdocker.com/",
    "estado": "mudou",
    "detalhe": "agora abre em https://courses.mooc.fi/org/uh-cs/courses/devops-with-docker-spring-2026"
-  },
-  {
-   "chave": "rag/contextual",
-   "url": "https://www.anthropic.com/engineering/contextual-retrieval",
-   "estado": "mudou",
-   "detalhe": "leitura: agora abre em https://www.anthropic.com/research/contextual-retrieval"
   },
   {
    "chave": "abertos/unsloth",
@@ -62,6 +32,162 @@
    "url": "https://github.com/donnemartin/system-design-primer",
    "estado": "incerto",
    "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:analise",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/data/data-analyst",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:back",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/software-development/software-developer",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:ciencia",
+   "url": "https://github.com/madetech/handbook/blob/main/roles/senior_data_scientist.md",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:ciencia",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/data/data-scientist",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:cloud",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/it-operations/infrastructure-engineer",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:devops",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/software-development/development-operations-engineer",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:embarcados",
+   "url": "https://github.com/m3y54m/Embedded-Engineering-Roadmap",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:engdados",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/data/data-engineer",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:front",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/software-development/frontend-developer",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:full",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/software-development/software-developer",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:ia",
+   "url": "https://github.com/madetech/handbook/blob/main/roles/senior_data_scientist.md",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:infra",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/it-operations/end-user-computing-engineer",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:infra",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/it-operations/infrastructure-operations-engineer",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:infra",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/it-operations/service-desk-manager",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:jogos",
+   "url": "https://github.com/jiwoo7158/game-career-map/blob/master/content/roles/balance-designer.md",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:jogos",
+   "url": "https://github.com/jiwoo7158/game-career-map/blob/master/content/roles/gameplay-programmer.md",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:jogos",
+   "url": "https://github.com/jiwoo7158/game-career-map/blob/master/content/roles/optimization-platform-programmer.md",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:ml",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/data/machine-learning-engineer",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:mobile",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/software-development/software-developer",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:produto",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/product-and-delivery/product-manager",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:qa",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/quality-assurance-testing/quality-assurance-test-analyst",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:qa",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/quality-assurance-testing/test-engineer",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:seg",
+   "url": "https://github.com/madetech/handbook/blob/main/roles/lead_security_engineer.md",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:seg",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/architecture/security-architect",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:ux",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/user-centred-design/interaction-designer",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira:ux",
+   "url": "https://github.com/uk-gdad/uk-gdad/tree/main/uk-gdad-pcf-role-summaries/locales/en-gb/roles/user-centred-design/user-researcher",
+   "estado": "incerto",
+   "detalhe": "fonte: resposta 403, o site ou esta rede recusou o acesso automático"
   },
   {
    "chave": "carreira/swyx",

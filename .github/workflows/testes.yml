@@ -17,3 +17,16 @@ jobs:
         with:
           node-version: 22
       - run: node testes/verifica.mjs
+      - run: node testes/regras.mjs
+  navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
+      - run: node testes/navegador.mjs

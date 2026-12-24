@@ -28,7 +28,7 @@ window.EXTRA = [
   porque: "É a única linguagem que roda em todos os navegadores e serve também para servidor e aplicativo.",
   passos: [
     { id: "js-cev", t: "curso", n: "Curso de JavaScript", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 12, u: "https://www.youtube.com/playlist?list=PLHz_AreHm4dlsK3Nr9GVvXCbpQyHQl1o1", f: "Todas as aulas e exercícios.", p: "A base da linguagem, sem pressa.", y: "BXqUH86F-kA" },
-    { id: "mdn-fetch", t: "leitura", n: "Usando Fetch", a: "MDN Web Docs", l: "pt", c: "grátis", h: 1, u: "https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API/Using_Fetch", f: "Leia os primeiros exemplos e busque um dado de uma API pública na sua página.", p: "O curso não ensina a buscar dados, e o projeto precisa disso." }
+    { id: "mdn-fetch", desde: "2026-12-25", t: "leitura", n: "Usando Fetch", a: "MDN Web Docs", l: "pt", c: "grátis", h: 1, u: "https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API/Using_Fetch", f: "Leia os primeiros exemplos e busque um dado de uma API pública na sua página.", p: "O curso não ensina a buscar dados, e o projeto precisa disso." }
   ],
   opcoes: [
     { id: "js-fcc", t: "curso", n: "Fundamentos de programação com JavaScript", a: "freeCodeCamp em Português", l: "pt", c: "grátis", h: 16, u: "https://www.youtube.com/watch?v=aA31cVca_hI", f: "Use para fixar: pause e resolva antes.", g: "fundo", p: "Mais de oito horas, com muitos exercícios.", y: "aA31cVca_hI" },
@@ -83,7 +83,7 @@ window.EXTRA = [
   porque: "Bancos, varejo e governo rodam em Java. É um caminho sólido para back-end no Brasil.",
   passos: [
     { id: "java-cev", t: "curso", n: "Curso de Java para iniciantes", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 16, u: "https://www.youtube.com/playlist?list=PLHz_AreHm4dkI2ZdjTwZA4mPMxWTfNSpR", f: "Todas as aulas. Depois faça os exercícios com a versão atual do Java.", p: "A base da linguagem, em português.", y: "sTX0UEplF54" },
-    { id: "java-stack", t: "video", n: "Java do zero ao avançado", a: "Stack Mobile", l: "pt", c: "grátis", h: 6, u: "https://www.youtube.com/watch?v=mxDMTtCEPAY", f: "Veja só classes, listas e exceções. O curso anterior não chega lá.", p: "Mais recente, cobre o que mudou.", y: "mxDMTtCEPAY" }
+    { id: "java-stack", desde: "2026-12-25", t: "video", n: "Java do zero ao avançado", a: "Stack Mobile", l: "pt", c: "grátis", h: 6, u: "https://www.youtube.com/watch?v=mxDMTtCEPAY", f: "Veja só classes, listas e exceções. O curso anterior não chega lá.", p: "Mais recente, cobre o que mudou.", y: "mxDMTtCEPAY" }
   ],
   opcoes: [
     { id: "devjava", t: "leitura", n: "Learn Java", a: "dev.java, Oracle", l: "en", c: "grátis", h: 10, u: "https://dev.java/learn/", f: "Leia Records, Streams e Exceptions.", p: "O material oficial e atual." }

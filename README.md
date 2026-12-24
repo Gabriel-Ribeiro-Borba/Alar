@@ -4,13 +4,15 @@ Trilhas de estudo em português para 20 áreas de tecnologia: o que aprender, em
 
 **No ar:** https://gabriel-ribeiro-borba.github.io/Alar/
 
-- A pessoa escolhe entre 20 áreas, e a plataforma inteira se organiza em volta dela
-- Cada etapa tem três partes: **estude** (poucos cursos, livros e vídeos), **construa** (um projeto) e **conte** (uma ideia de post no momento certo)
-- Níveis curtos, com um resultado em cada um. O primeiro leva de 17 a 48 horas
-- 134 projetos e exercícios, cada um com página própria: passos, critérios, README inicial, ideias para variar e revisão do tutor
-- 147 ideias de post, liberadas quando a pessoa já tem o que contar, com sugestão de imagem e criador de imagem
+- 20 áreas, com tarefas do dia a dia, limites, fontes e uma prova de 30 minutos para experimentar antes de escolher
+- **O progresso é competência demonstrada.** Assistir não conta: conta responder, construir, explicar e ser revisado
+- Cada etapa segue quatro partes: **estude** (poucos cursos), **treine** (cinco minutos de perguntas), **construa** (um projeto) e **conte** (uma ideia de post, quando há o que dizer)
+- Quem já sabe testa e pula os cursos
+- 134 projetos com situação, requisitos, decisões e rubrica, do exercício ao pronto para mostrar
+- Portfólio e currículo montados a partir do que a pessoa fez
+- Comparação do texto de uma vaga com as evidências, e treino de entrevista
 - Plano até a primeira vaga, inglês em degraus, horas complementares e diário
-- Trocar de área não apaga nada: as etapas em comum continuam feitas
+- Sem cadastro, sem rastreador e sem anúncio. Dá para copiar e apagar tudo
 
 As trilhas não dão aulas. Elas apontam para quem ensina bem e dizem o que fazer com cada material.
 

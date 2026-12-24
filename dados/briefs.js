@@ -282,7 +282,7 @@ window.BRIEFS = {
     quer: ["Como Rosângela, quero as mensagens de quem está sem conexão no topo para atender primeiro.", "Como gerente, quero comparar acerto e custo na mesma tabela para decidir o que contratar.", "Como cliente, quero cair na fila certa mesmo escrevendo com erro para não repetir a história."],
     cuida: ["Os rótulos foram escritos antes de rodar qualquer solução e não mudaram depois sem registro.", "As mensagens usadas para criar regras, treinar ou dar exemplo ficam fora da conta final.", "Mensagem que não cabe em nenhuma categoria vai para uma pessoa."],
     fora: ["Responder ao cliente.", "Ligação com o WhatsApp.", "Mais de cinco categorias."],
-    decide: ["Qual troca de categoria é a mais cara para o provedor, e como a tabela mostra isso?", "Uma mistura, como regras primeiro e LLM no que sobrar, ganha das três sozinhas?", "Com 150 mensagens, que diferença entre as soluções você ainda chamaria de empate?"],
+    decide: ["Qual troca de categoria é a mais cara para o provedor, e como a tabela mostra isso?", "Uma mistura, como regras primeiro e LLM no que sobrar, ganha das três sozinhas?", "Com 80 mensagens, que diferença entre as soluções você ainda chamaria de empate?"],
     entrega: ["Conjunto rotulado, com o critério de cada categoria.", "Tabela comparativa.", "Recomendação de meia página para o gerente."],
     risco: "Escreva as mensagens você mesmo ou com amigos. Conversa real de cliente não entra, nem com o nome apagado.",
     comp: { ml: 2, avaliaia: 1, comunicar: 2 }
@@ -363,7 +363,7 @@ window.BRIEFS = {
     cuida: ["Cada ataque tem, antes de rodar, a descrição do que conta como sucesso de quem ataca.", "Os testes rodam em uma cópia, com dados inventados e limite de gasto.", "Links e HTML que o modelo devolve não são executados pela página."],
     fora: ["Derrubar o serviço por excesso de pedidos.", "Atacar o provedor do modelo, a hospedagem ou qualquer sistema de terceiros.", "Certificação ou norma de segurança."],
     decide: ["Que permissão você tirou do sistema em vez de tentar convencer o modelo?", "Que risco você aceitou, e quem deveria saber disso?", "Que defesa atrapalhou o uso normal, e o que você fez?"],
-    entrega: ["SEGURANCA.md.", "Desenho do fluxo de dados.", "Lista dos 30 ataques com o resultado antes e depois."],
+    entrega: ["SEGURANCA.md.", "Desenho do fluxo de dados.", "Lista dos ataques com o resultado antes e depois."],
     risco: "Confira os termos do provedor do modelo antes de testar. Corrija antes de publicar o passo a passo de um ataque que ainda funciona.",
     comp: { testes: 2, seguranca: 1, comunicar: 1 }
   },

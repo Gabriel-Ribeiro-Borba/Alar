@@ -121,9 +121,9 @@ Object.assign(window.BRIEFS ||= {}, {
   tipo: "codigo",
   cena: "Raimunda compra açaí de produtores nas ilhas perto de Abaetetuba, no Pará. Ela anota peso e preço em um caderno que molha, e o sinal só volta no porto. À noite, passa tudo a limpo e às vezes a conta não fecha.",
   quer: ["Como quem trabalha sem sinal, quero registrar na hora para não depender da memória.", "Como quem trabalha sem sinal, quero ver o que ainda não foi enviado para ter confiança.", "Como quem errou, quero corrigir um registro antes ou depois do envio para a conta fechar."],
-  cuida: ["Fechar o app no meio do preenchimento não apaga o que já foi salvo.", "Enviar duas vezes o mesmo registro não cria cópia no servidor.", "A tela mostra quantos registros estão pendentes.", "Com a letra grande do sistema ligada, os botões continuam inteiros."],
+  cuida: ["Fechar o app no meio do preenchimento não apaga o que já foi salvo.", "Enviar ou exportar duas vezes o mesmo registro não cria uma cópia dele.", "A tela mostra quantos registros estão pendentes.", "Com a letra grande do sistema ligada, os botões continuam inteiros."],
   fora: ["Login.", "Publicação na loja.", "Várias pessoas editando o mesmo registro."],
-  decide: ["Quando o app tenta enviar: ao abrir, ao voltar o sinal ou quando a pessoa toca?", "Se o mesmo registro mudou no aparelho e no servidor, qual vale?", "Que permissão você deixou de pedir, e por quê?"],
+  decide: ["Quando o app tenta enviar: ao abrir, ao voltar o sinal ou quando a pessoa toca?", "Se o mesmo registro foi corrigido depois de enviado, qual versão vale?", "Que permissão você deixou de pedir, e por quê?"],
   entrega: ["Repositório com vídeo do uso em modo avião.", "Um jeito de instalar ou abrir o app.", "Anotações das três pessoas, sem nomes."],
   risco: "Não colete localização nem contatos se o app não precisar. Avise às pessoas o que é enviado."
 },

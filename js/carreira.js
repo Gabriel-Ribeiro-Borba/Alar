@@ -10,14 +10,17 @@ const acha = (txt, termos) => termos.find(t => new RegExp(`(^|[^a-z0-9+#.])${t.r
 // ---------- comparar com uma vaga ----------
 function lê(texto) {
   const t = " " + semA(texto).replace(/\s+/g, " ") + " ";
-  const c = Object.entries(TERMOS).map(([id, L]) => ({ id, termo: acha(t, L) })).filter(x => x.termo && D.comp(x.id)), f = OUTROS_TERMOS.map(([n, L, perto]) => ({ n, perto, termo: acha(t, L) })).filter(x => x.termo);
-  const anos = [...t.matchAll(/(\d{1,2})\s*(?:\+|ou mais)?\s*anos? (?:de |com )?(?:experiencia|atuacao|vivencia)/g)].map(m => +m[1]), nivel = /\bestagi/.test(t) ? "estágio" : /\b(junior|jr|trainee)\b/.test(t) ? "júnior" : /\b(senior|sr|especialista)\b/.test(t) ? "sênior" : /\bpleno\b/.test(t) ? "pleno" : "";
+  const semR = t.replace(/redes (sociais|neurais)/g, " "), c = Object.entries(TERMOS).map(([id, L]) => ({ id, termo: acha(t, L) || id === "redes" && acha(semR, ["redes"]) })).filter(x => x.termo && D.comp(x.id)), f = OUTROS_TERMOS.map(([n, L, perto]) => ({ n, perto, termo: acha(t, L) })).filter(x => x.termo);
+  // Tempo pedido em português ou inglês. "Empresa com 20 anos de experiência" fala da empresa, e não da vaga.
+  const anos = [/(\d{1,2})\s*(?:\+|ou mais)?\s*(?:anos?|years?)(?: ou mais)? (?:de |com |of )?(?:\w+ )?(?:experien\w+|atuacao|vivencia)/g, /experien\w+ (?:\w+ ){0,3}(?:de |minima de |of )?(\d{1,2})\s*\+?\s*(?:anos?|years?)/g].flatMap(r => [...t.matchAll(r)]).filter(m => !/(empresa|consultoria|somos|mercado|company|historia)[^.;:]{0,40}$/.test(t.slice(Math.max(0, m.index - 60), m.index)) && +m[1] <= 15).map(m => +m[1]);
+  // O nível aparece no título. "Orienta estagiários" não faz da vaga um estágio.
+  const cedo = t.slice(0, 160), qual = x => /\b(senior|sr|especialista|lead|staff)\b/.test(x) ? "sênior" : /\b(pleno|mid level|mid-level)\b/.test(x) ? "pleno" : /\b(junior|jr|trainee|entry level|entry-level)\b/.test(x) ? "júnior" : /\b(estagio|estagiari[oa]|internship|intern)\b/.test(x) ? "estágio" : "", nivel = qual(cedo) || qual(t);
   return { c, f, anos: Math.max(0, ...anos), nivel, formacao: /(ensino superior|graduacao|cursando|bacharel|tecnologo)/.test(t) };
 }
 function vComparar() {
   const salvo = E.ler("txt:carreira/anuncio", "");
   TELA().innerHTML = `<div class="pagina estreita">${abas("comparar")}<h1>O que esta vaga pede e o que você já mostra</h1><p class="lide">Cole o texto de um anúncio real. A comparação é com as suas evidências, e não com o que você assistiu.</p>
-    <label for="an">Texto da vaga</label><textarea id="an" rows="8" maxlength="12000" placeholder="Cole aqui os requisitos e as atividades">${esc(salvo)}</textarea><div class="acoes"><button class="cheio" data-compara>Comparar</button></div><p class="meta">O texto fica no seu aparelho. Nada é enviado.</p><div id="res-v" aria-live="polite"></div></div>`;
+    <label for="an">Texto da vaga</label><textarea id="an" rows="8" maxlength="12000" placeholder="Cole aqui os requisitos e as atividades">${esc(salvo)}</textarea><div class="acoes"><button class="cheio" data-compara>Comparar</button></div><p class="meta">${E.modo === "nuvem" ? "O texto fica guardado na sua conta do Claude, só para você." : "O texto fica no seu aparelho. Nada é enviado."}</p><div id="res-v" aria-live="polite"></div></div>`;
   const mostra = () => {
     const txt = $("#an").value.trim(); E.gravar("txt:carreira/anuncio", txt.slice(0, 12000), true); if (txt.length < 80) return UI.aviso("Cole um pouco mais do anúncio, com os requisitos.");
     const r = lê(txt), L = r.c.map(x => { const n = D.nivel(x.id), s = D.situa(n, 2); return { ...x, ...n, s, c: D.comp(x.id), ac: D.acao(x.id, n.n) }; }).sort((a, b) => ["falta", "parcial", "demonstrada"].indexOf(b.s) - ["falta", "parcial", "demonstrada"].indexOf(a.s)), k = s => L.filter(x => x.s === s);

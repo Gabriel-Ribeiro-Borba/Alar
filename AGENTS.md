@@ -8,6 +8,18 @@ Trilhas em português do Brasil para 20 áreas de tecnologia. A pessoa pesquisa 
 
 Público: brasileiros no começo da carreira. Texto claro, frases curtas, sem jargão sem explicação.
 
+## Quem cuida de quê
+
+Os papéis estão em `.claude/agents/`: `pedagogia`, `curadoria`, `projetos`, `carreira`, `confianca`, `engenharia`, `experiencia` e `qualidade`. Leia o do seu trabalho. Quem escreve não aprova sozinho. O fluxo está em `docs/GOVERNANCA.md`, e a comparação com o blueprint, em `docs/ANALISE_BLUEPRINT.md`.
+
+## Como o progresso funciona
+
+- As regras estão em `js/dominio.js` e são testadas em `testes/regras.mjs`. A IA nunca decide o estado de ninguém.
+- Ver um material não sobe nível. Nível 1: 5 de 6 no treino, etapa explicada ou diagnóstico. Nível 2: projeto pronto. Nível 3: projeto de vitrine apresentável, com rubrica sem ponto inicial e lista de publicação completa. Nível 4: revisão de outra pessoa. O 5 não se concede.
+- O diagnóstico dispensa os cursos, e nunca o projeto.
+- Projeto `pronto` quer dizer que funciona. Apresentável, em revisão e revisado são calculados.
+- Uma ação principal por tela. O dono já rejeitou excesso de carga e de informação.
+
 ## Como as áreas funcionam
 
 - Uma área (`dados/areas.js`) é só uma ordem de etapas. As etapas são compartilhadas, e o progresso é da pessoa, não da área.
@@ -15,7 +27,7 @@ Público: brasileiros no começo da carreira. Texto claro, frases curtas, sem ja
 - `{ ref: "etapa/id" }` reaproveita um item de outra etapa. Não duplique um curso que já existe.
 - A área `ia` é a trilha original e usa os dados de `etapas.js`. Quem tinha progresso antes das áreas cai nela.
 - A área é o contexto de tudo, e não uma aba. Sem área escolhida, só aparece a escolha. Texto, projeto ou post de etapa compartilhada não pode supor uma área: o que for só de IA vai em `SO_IA`.
-- Ciclo de cada etapa: estude, construa, conte. `P.proximo` segue essa ordem. O post tem `Quando: estudo` ou projeto, e só aparece quando a pessoa já tem o que contar.
+- Ciclo de cada etapa: estude, treine, construa, conte. `P.proximo` segue essa ordem. O post tem `Quando: estudo` ou projeto, e só aparece quando a pessoa já tem o que contar.
 - **Carga curta.** Trilha de até 330 horas e nível de até 75, conferidos no teste. Curso longo vira opção "para ir mais fundo", e `f` diz qual parte ver. Não esconda horas: corte.
 - Todo projeto essencial precisa de uma linha em `dados/mais.js`.
 - Post: ideia (gancho, o que contar e imagem), e não texto pronto.
@@ -65,7 +77,14 @@ HTML, CSS e JavaScript puros. Sem framework, sem build, sem dependências. Todos
 | `dados/projetos.md` | Projetos e posts. O formato está no topo |
 | `js/conteudo.js` | Junta os dados em `Z` e converte Markdown |
 | `js/estado.js` | `E` guarda o estado; `P` calcula o progresso em horas |
-| `js/tutor.js` | Tutor de IA |
+| `dados/competencias.js`, `dados/treino/` | Competências, grafo de pré-requisitos, níveis e perguntas. Formatos em `docs/DATABASE.md` |
+| `dados/briefs*.js`, `dados/fichas*.js` | Situação e rubrica dos projetos; ficha de cada material |
+| `dados/carreiras.js`, `entrevistas.js`, `termos.js` | Fichas de carreira, perguntas de entrevista e palavras de anúncio de vaga |
+| `js/dominio.js` | `D`: regras de competência, evidência e diagnóstico |
+| `js/treino.js`, `portfolio.js`, `carreira.js`, `confianca.js` | Telas de treino, portfólio, vaga e transparência |
+| `ferramentas/links.mjs` | Confere os links e grava `dados/links.json` |
+| `sw.js` | Uso sem internet, sempre com a rede primeiro |
+| `js/tutor.js` | Tutor de IA. Só indica o que está no catálogo |
 | `js/app.js` | Telas, rotas por `#`, sessões de estudo, busca |
 | `css/app.css` | Todo o estilo |
 | `img/v/<id do YouTube>.webp` | Capa de vídeo, 640x360 |
@@ -95,9 +114,11 @@ A mesma base roda em dois lugares:
 
 ```bash
 node testes/verifica.mjs
+node testes/regras.mjs
+node testes/navegador.mjs 360 820 1280
 ```
 
-O teste confere só os dados. No navegador (`python3 -m http.server`), confira também:
+O último precisa do Playwright. Além dele, no navegador (`python3 -m http.server`), confira também:
 
 - larguras de 360, 700, 1081 e 1400 px, sem rolagem lateral, nos temas claro e escuro;
 - marcar um passo, recarregar e ver que continua marcado;

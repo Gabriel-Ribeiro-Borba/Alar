@@ -59,5 +59,5 @@ async function vEditorial() {
   const q = d?.problemas.filter(x => x.estado === "quebrado") || [], x = d?.problemas.filter(x => x.estado !== "quebrado") || [];
   o.innerHTML = d ? `<p>Em ${dataF(d.data.slice(0, 10))}, ${d.ok} de ${d.total} endereços abriram. ${q.length ? `${q.length} ${q.length === 1 ? "está quebrado" : "estão quebrados"}.` : "Nenhum quebrado."}</p>${q.length ? `<ul class="simples-l">${q.map(l => `<li>${fora(l.url, l.chave)} <span class="meta">${esc(l.detalhe || "")}</span></li>`).join("")}</ul>` : ""}${x.length ? `<details><summary>${x.length} para olhar à mão</summary><ul class="simples-l">${x.map(l => `<li>${fora(l.url, l.chave)} <span class="meta">${esc(l.estado)}${l.detalhe ? ", " + esc(l.detalhe) : ""}</span></li>`).join("")}</ul></details>` : ""}` : "<p class='nota'>Não consegui carregar a última conferência.</p>";
 }
-window.Confianca = { vSobre, vAjustes, vEditorial, fichaHTML, issue, saude, vence };
+window.Confianca = { rapido: e => RAPIDO.test(e.id), vSobre, vAjustes, vEditorial, fichaHTML, issue, saude, vence };
 }

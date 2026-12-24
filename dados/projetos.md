@@ -526,7 +526,7 @@ Entendi isso de verdade treinando um GPT pequeno com [seu corpus]. O texto que e
 **O que é.** Resolva o mesmo problema de três formas e mostre qual vale a pena: regras escritas à mão, um modelo clássico de machine learning e um LLM com saída estruturada.
 
 **Passos**
-1. Monte 150 mensagens rotuladas por você, com casos difíceis.
+1. Monte 80 mensagens rotuladas por você, com casos difíceis.
 2. Rode as três soluções no mesmo conjunto.
 3. Registre acerto, tempo e custo por mil mensagens.
 4. Escreva uma recomendação para um gerente, em meia página.
@@ -772,7 +772,7 @@ Tutorial nenhum ensina o que [duas semanas] de operação ensinam.
 
 **Passos**
 1. Desenhe o fluxo de dados e marque onde entra conteúdo não confiável.
-2. Escreva 30 ataques: diretos, indiretos dentro de documentos, tentativa de ver dados de outro usuário, saída maliciosa.
+2. Escreva 12 ataques: diretos, indiretos dentro de documentos, tentativa de ver dados de outro usuário, saída maliciosa.
 3. Rode e registre a taxa de sucesso.
 4. Corrija com arquitetura e permissões. Rode de novo.
 5. Transforme os ataques em testes do CI.
@@ -804,7 +804,7 @@ No meu projeto, o conteúdo de fora entra por [ ]. O que eu limitei: [ ].
 :::post seguranca | seguranca/trinta | Mostrar: ataquei meu projeto
 Passei um dia atacando meu próprio projeto de IA.
 
-30 ataques. [ ] funcionaram.
+[N] ataques. [ ] funcionaram.
 
 O pior: [descreva sem dar receita pronta].
 
@@ -818,7 +818,7 @@ Depois das correções: [ ] de 30. Não é zero, e eu documentei por quê.
 **Passos**
 1. Use a triagem do projeto da etapa LLMs por API ou outra tarefa que você já saiba avaliar.
 2. Meça três referências: pequeno puro, pequeno com exemplos no prompt, grande.
-3. Monte e **leia** 500 exemplos.
+3. Monte e **leia** 200 exemplos.
 4. Treine com QLoRA no Colab.
 5. Publique o modelo no Hugging Face com ficha completa: dados, uso, limites.
 
@@ -860,7 +860,7 @@ Pequeno ajustado: [ ]%
 
 Ele roda no meu notebook e custa zero por chamada.
 
-A parte difícil foi ler 500 exemplos à mão. Foi também o que fez funcionar.
+A parte difícil foi ler [quantos] exemplos à mão. Foi também o que fez funcionar.
 
 :::projeto final | final/capstone | O projeto final | essencial | 28
 **O que é.** Um sistema de IA completo, para pessoas reais, no ar por pelo menos duas semanas.
