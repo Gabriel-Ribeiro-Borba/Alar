@@ -376,10 +376,10 @@ function ir(h, sec, noLugar) { if (sec?.startsWith("i-proj-")) { h = "p-" + sec.
 // ---------- voltar ----------
 // Cada tela aberta guarda no histórico do navegador a sua posição. Assim o botão sabe se existe uma tela anterior dentro da Alar, e nunca sai do site.
 // visto: como a pessoa deixou cada tela (endereço, altura e o que estava aberto), para voltar ao mesmo ponto.
-let pos = -1, voltando = 0; const visto = {}; history.scrollRestoration = "manual";
+let pos = -1, voltando = 0, clicou = 0; const visto = {}; history.scrollRestoration = "manual";
 const fixa = (h, p = pos) => history.replaceState({ alar: p }, "", "#" + h);
 const guardaTela = h => visto[pos] = { h, y: scrollY, d: $$("details", tela).map(x => x.open) };
-function situa() { const s = history.state?.alar, antes = pos; if (Number.isInteger(s)) { pos = s; return s === antes ? null : visto[s]; } delete visto[++pos]; history.replaceState({ alar: pos }, ""); return null; }
+function situa() { const s = history.state?.alar, antes = pos; if (s !== pos) { clearTimeout(voltando); voltando = 0; } if (Number.isInteger(s)) { pos = s; return s === antes ? null : visto[s]; } delete visto[++pos]; history.replaceState({ alar: pos }, ""); return null; }
 // Quem abriu um link direto não tem tela anterior: sobe para a tela que contém esta. No começo, não há para onde voltar.
 function acima(h) {
   const id = Areas.escolhida(), casa = id ? "inicio" : "areas", t = h.slice(2);
@@ -387,7 +387,8 @@ function acima(h) {
   return /^k-/.test(h) ? "competencias" : /^[acx]-/.test(h) || h === "experimente" ? "areas" : PAI[h] || casa;
 }
 $("#voltar").onclick = () => {
-  if (voltando) return; const h = location.hash.slice(1) || "inicio", de = pos; if (de < 1) return ir(acima(h) || "inicio", null, true);
+  if (voltando || Date.now() - clicou < 350) return; clicou = Date.now(); // clique duplo volta uma tela só
+  const h = location.hash.slice(1) || "inicio", de = pos; if (de < 1) return ir(acima(h) || "inicio", null, true);
   // Se o navegador não deixar usar o histórico, abre a tela anterior por conta própria
   voltando = setTimeout(() => { voltando = 0; if (pos !== de) return; const v = visto[de - 1]?.h || acima(h) || "inicio"; guardaTela(h); fixa(v, de - 1); troca(() => rota()); }, 700); history.back();
 };
@@ -436,7 +437,7 @@ function rota(manter) {
   if (antes) { const L = $$("details", tela); if (L.length === antes.d.length) L.forEach((x, i) => x.open = antes.d[i]); }
   scrollTo(0, antes?.y || 0);
 }
-addEventListener("hashchange", ev => { clearTimeout(voltando); voltando = 0; guardaTela(new URL(ev.oldURL).hash.slice(1) || "inicio"); const d = $("#dialogo"); if (d.open) d.close("volta"); troca(() => rota()); tela.focus({ preventScroll: true }); });
+addEventListener("hashchange", ev => { clearTimeout(voltando); guardaTela(new URL(ev.oldURL).hash.slice(1) || "inicio"); const d = $("#dialogo"); if (d.open) d.close("volta"); troca(() => rota()); tela.focus({ preventScroll: true }); });
 document.addEventListener("click", async e => {
   const a = e.target.closest?.("[data-ir]"); if (a) { e.preventDefault(); ir(a.getAttribute("href").slice(1), a.dataset.ir); return; }
   const c = e.target.closest?.("[data-copia]"); if (c) { try { await navigator.clipboard.writeText(c.parentElement.querySelector("code").textContent); c.textContent = "Copiado"; } catch { c.textContent = "Selecione e copie"; } setTimeout(() => c.textContent = "Copiar", 1800); }

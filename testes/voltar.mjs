@@ -8,7 +8,7 @@ const V = v => ({ v, t: 1 }), espera = 250;
 for (const [w, reduz] of [[360, "reduce"], [1280, "no-preference"]]) {
   const nova = async (h, estado = {}) => { const c = await b.newContext({ viewport: { width: w, height: 800 }, reducedMotion: reduz }), p = await c.newPage(); p.setDefaultTimeout(5000); p.on("pageerror", e => erros.push(`${w}: ${e.message}`)); await c.addInitScript(s => { if (!localStorage.getItem("linha-zero-v1")) localStorage.setItem("linha-zero-v1", s); }, JSON.stringify(estado)); await p.goto(U + "#" + h); await p.waitForSelector("main h1"); await p.waitForTimeout(espera); return p; };
   const onde = p => p.evaluate(() => location.hash.slice(1)), igual = async (p, quer, caso) => { const h = await onde(p); if (h !== quer) erros.push(`${w} ${caso}: esperava ${quer}, está em ${h}`); };
-  const vai = async (p, h) => { await p.evaluate(x => UI.ir(x), h); await p.waitForTimeout(espera); }, volta = async p => { await p.click("#voltar"); await p.waitForTimeout(espera); }, visivel = p => p.isVisible("#voltar");
+  const vai = async (p, h) => { await p.evaluate(x => UI.ir(x), h); await p.waitForTimeout(espera); }, volta = async p => { await p.click("#voltar"); await p.waitForTimeout(400); }, visivel = p => p.isVisible("#voltar");
   const F = { "cfg:area": V("front"), "cfg:perfil": V({ visto: 1 }) };
 
   // Volta por onde veio, tela por tela, e o botão some quando não há mais para onde ir
@@ -18,7 +18,7 @@ for (const [w, reduz] of [[360, "reduce"], [1280, "no-preference"]]) {
   // Recarregar não perde o caminho. E o avançar do navegador continua valendo
   await vai(p, "projetos"); await vai(p, "linkedin"); await p.reload(); await p.waitForSelector("main h1"); await p.waitForTimeout(espera); await volta(p); await igual(p, "projetos", "depois de recarregar"); await p.goForward(); await p.waitForTimeout(espera); await igual(p, "linkedin", "avançar"); await volta(p); await igual(p, "projetos", "avançar e voltar");
   // Dois cliques rápidos voltam uma tela só
-  await vai(p, "diario"); await p.evaluate(() => { const v = document.querySelector("#voltar"); v.click(); v.click(); }); await p.waitForTimeout(900); await igual(p, "projetos", "dois cliques");
+  await vai(p, "diario"); await p.evaluate(() => { const v = document.querySelector("#voltar"); v.click(); setTimeout(() => v.click(), 10); setTimeout(() => v.click(), 200); }); await p.waitForTimeout(900); await igual(p, "projetos", "dois cliques");
   // Volta ao mesmo ponto da página, com o nível que estava aberto
   await vai(p, "a-ia"); await p.evaluate(() => { document.querySelectorAll("details.nivel")[1].open = true; document.querySelectorAll("details.nivel")[1].scrollIntoView(); }); const y = await p.evaluate(() => scrollY); await vai(p, "e-git"); await volta(p);
   const r = await p.evaluate(() => [scrollY, document.querySelectorAll("details.nivel")[1].open]); if (!r[1] || Math.abs(r[0] - y) > 4) erros.push(`${w}: não voltou ao mesmo ponto (${y} e ${r})`);
@@ -39,6 +39,7 @@ for (const [w, reduz] of [[360, "reduce"], [1280, "no-preference"]]) {
   await p.click("[data-refaz]"); await p.waitForTimeout(espera); await igual(p, "x-A", "refazer"); const dep = await p.evaluate(() => { const x = JSON.parse(localStorage.getItem("linha-zero-v1")); delete x["cfg:exp"]; return [JSON.stringify(x), Exp.feitos().length, E.ler("cfg:area")]; });
   if (dep[0] !== antes || dep[1] || dep[2] !== "front") erros.push(`${w}: refazer mexeu em mais do que o teste, ou não apagou as respostas`);
   await p.click("#aviso button"); await p.waitForTimeout(espera); if (await p.evaluate(() => Exp.feitos().length) !== 3) erros.push(`${w}: desfazer não devolveu as respostas`);
+  await vai(p, "x-fim"); await p.click("[data-refaz]"); await p.waitForTimeout(espera); await vai(p, "projetos"); await p.click("#aviso button"); await p.waitForTimeout(espera); await igual(p, "projetos", "desfazer de outra tela");
   for (const h of ["areas", "ajustes"]) { await vai(p, h); if (!await p.isVisible("[data-refaz]")) erros.push(`${w}: ${h} sem Refazer o teste`); } await p.click("[data-refaz]"); await p.waitForTimeout(espera); await igual(p, "x-A", "refazer pelos ajustes"); await volta(p); await igual(p, "ajustes", "voltar depois de refazer"); await p.context().close();
 }
 console.log(erros.length ? [...new Set(erros)].join("\n") : "Voltar: leva à tela anterior, e refazer apaga só o teste."); await b.close(); srv.close(); process.exit(erros.length ? 1 : 0);

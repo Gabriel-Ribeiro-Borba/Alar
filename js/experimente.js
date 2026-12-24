@@ -143,7 +143,7 @@ function montar(el, id, { seguir, rotulo = "Próximo desafio", sobre = "" } = {}
 let agora = null, verRes = false;
 const abre = id => { if (location.hash === "#experimente") UI.fixa(verRes ? "x-fim" : "x-" + agora); UI.ir("x-" + id); };
 // Apaga só as respostas do teste. A área e o progresso ficam como estão.
-function refazer() { const est = E.ler("cfg:exp"), h = location.hash.slice(1); E.gravar("cfg:exp", 0, true); agora = null; UI.ir("x-" + ORDEM[0], null, h === "experimente" || h === "x-fim"); UI.aviso("Respostas do teste apagadas. Seu progresso continua igual.", () => { E.gravar("cfg:exp", est, true); UI.ir("experimente", null, true); }); }
+function refazer() { const est = E.ler("cfg:exp"), h = location.hash.slice(1); E.gravar("cfg:exp", 0, true); agora = null; UI.ir("x-" + ORDEM[0], null, h === "experimente" || h === "x-fim"); UI.aviso("Respostas do teste apagadas. Seu progresso continua igual.", () => { E.gravar("cfg:exp", est, true); const t = location.hash.slice(1); if (/^x-|^experimente$/.test(t)) UI.ir("experimente", null, true); else if (/^(areas|ajustes)$/.test(t)) UI.ir(t); }); }
 const trilho = () => { const g = guardado().r; return `<ol class="trilho" aria-label="Desafios">${ORDEM.map((id, i) => `<li><button type="button" data-vai="${id}" class="${g[id] ? "feito" : ""}" ${id === agora ? 'aria-current="step"' : ""} aria-label="Desafio ${i + 1}: ${esc(D(id).nome)}${g[id] ? ", feito" : ""}">${i + 1}</button></li>`).join("")}</ol>`; };
 const liga = () => $$("[data-vai]").forEach(b => b.onclick = () => abre(b.dataset.vai));
 const segue = () => { const falta = ORDEM.filter(id => !guardado().r[id]); abre(falta.find(id => ORDEM.indexOf(id) > ORDEM.indexOf(agora)) || falta[0] || "fim"); };
