@@ -4,12 +4,12 @@ Revisto em 24/12/2026. Prioridade considera a chance e o estrago.
 
 | Prioridade | Risco | Sinal de alerta | O que já existe | O que falta |
 |---|---|---|---|---|
-| alta | Expansão rasa: 20 áreas sem revisor humano | Projetos parecidos, dúvida técnica sem resposta | Limite de horas, teste de dados, revisão por agente | Profissional por família e piloto em uma área |
+| alta | Expansão rasa: 20 áreas sem revisor humano | Projetos parecidos, dúvida técnica sem resposta | Limite de horas, teste de dados, revisão por agente | Profissional por família |
 | alta | Conteúdo escrito com IA e errado | Explicação errada, fato sem fonte | Regra de não inventar e revisão separada | Amostra conferida por profissional em cada grupo |
 | alta | Perda de progresso | Relato de navegador limpo ou aparelho trocado | Copiar e importar, ids que não mudam, lembrete para guardar uma cópia | Teste com progresso antigo em mais aparelhos |
 | alta | Falta de manutenção | Fila parada por mais de um mês, fichas vencidas | Conferência semanal de links | Responsável por família e tempo reservado |
 | média | Catálogo desatualizado | Link quebrado, curso que virou pago | Links automáticos e formulário | Fichas com data. A automação não percebe conteúdo velho em página que abre |
-| média | Sobrecarga e abandono | A pessoa para sempre na mesma etapa | Trilha curta, plano que recalcula, sem punição | Observar no piloto |
+| média | Sobrecarga e abandono | A pessoa para sempre na mesma etapa | Trilha curta, plano que recalcula, sem punição | Ler os relatos nas issues |
 | média | A pessoa achar que a Alar ensina ou garante | Reclamação de que faltou conteúdo | Sobre a Alar diz o que ela não faz; não há aula, prova nem nota | Conferir textos novos em cada revisão |
 | média | Dependência de IA | Entrega que a pessoa não sabe defender | Tutor pergunta antes de responder | Perguntas de decisão em cada projeto |
 | média | Promessa exagerada | Texto que sugere vaga garantida | Regra de honestidade em `AGENTS.md` | Conferir textos novos em cada revisão |
