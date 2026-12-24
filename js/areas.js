@@ -19,7 +19,15 @@ const imagens = a => [...a.etapas].sort((x, y) => raro(x) - raro(y)).flatMap(e =
 const vizinhas = a => AREAS.filter(b => b !== a).map(b => ({ b, n: b.etapas.filter(e => a.etapas.includes(e) && e.id !== "chegada" && e.id !== "git").length })).sort((x, y) => y.n - x.n).slice(0, 3);
 const fora = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 
-function seguir(id) { E.gravar("cfg:area", id, true); Z.usar(id); UI.ir(Treino.perfil().visto || E.chaves("passo:").length ? "inicio" : "comecar"); UI.aviso(`Sua área agora é ${Z.area.nome}.`); }
+// Área que a pessoa está conhecendo sem ter escolhido. Vale só para esta aba.
+let vista = ""; try { vista = sessionStorage.getItem("alar-visita") || ""; } catch { /* sem armazenamento: vale até recarregar */ }
+const visita = () => AREAS.some(a => a.id === vista) ? vista : null;
+const visitar = id => { vista = id; try { sessionStorage.setItem("alar-visita", id); } catch { /* idem */ } };
+let destino = ""; // tela pedida antes de existir uma área
+const adota = id => { E.gravar("cfg:area", id, true); visitar(""); Z.usar(id); UI.aviso(`Sua área agora é ${Z.area.nome}.`); };
+function seguir(id) { const d = destino; destino = ""; adota(id); UI.ir(d || (Treino.perfil().visto || E.chaves("passo:").length ? "inicio" : "comecar")); }
+// Escolhe a área sem sair da página em que a pessoa está
+function adotar(id) { adota(id); UI.ir(location.hash.slice(1)); }
 
 // ---------- lista de áreas ----------
 let q = "", fam = "";
@@ -33,9 +41,10 @@ function lista() {
   const o = FAMILIAS.filter(f => pal.length || !fam || f.id === fam).flatMap(f => f.outras).filter(x => !pal.length || pal.every(p => semA(x[0] + " " + x[1]).includes(p))), el = $("#o-areas");
   el.hidden = !o.length || !pal.length && !fam; el.innerHTML = el.hidden ? "" : `<h2>Ainda sem trilha própria</h2><p>Existem no mercado, e a Alar ainda não tem um caminho completo para elas. O começo costuma ser o mesmo destas áreas.</p><ul class="lista-v">${o.map(([n, d, i]) => `<li><div><h3>${esc(n)}</h3><p>${esc(d)}</p></div><a href="#a-${i}">Começar por ${esc(AREAS.find(a => a.id === i).nome)}</a></li>`).join("")}</ul>`;
 }
-function vAreas() {
+function vAreas(pedida = "") {
+  destino = pedida;
   const at = escolhida(), feitas = proximas().map(a => [a, conta(a).f]);
-  $("#tela").innerHTML = `<div class="pagina areas"><section class="abre"><h1>O que você quer aprender?</h1><p class="lide">Escolha uma área de tecnologia. A plataforma inteira se organiza em volta dela: a trilha, os projetos, os posts e o plano até a vaga.</p>
+  $("#tela").innerHTML = `<div class="pagina areas"><section class="abre"><h1>${pedida ? "Primeiro, escolha uma área" : "O que você quer aprender?"}</h1><p class="lide">Escolha uma área de tecnologia. A plataforma inteira se organiza em volta dela: a trilha, os projetos, os posts e o plano até a vaga.</p>
     <div class="procura"><label class="so-leitor" for="q-area">Pesquisar área</label><input id="q-area" type="search" autocomplete="off" placeholder="Pesquise uma área, ferramenta ou assunto" value="${esc(q)}"><a class="botao" href="#experimente">Experimentar</a><button data-comparar>Comparar duas</button></div>
     ${feitas.length ? `<div class="continua"><p class="meta">${at ? "Continue" : "Você já começou"}</p>${feitas.map(([a, f]) => `<button data-vai="${a.id}">${esc(a.nome)}${f >= .05 ? ` <span>${Math.round(f * 100)}%</span>` : ""}</button>`).join("")}</div>` : ""}</section>
     <section id="exp-entrada"></section>
@@ -54,7 +63,7 @@ const salario = a => { const c = a.cf, s = a.sod;
   return "<p>Não encontrei uma pesquisa brasileira aberta com amostra boa para esta área, então prefiro não dar um número. Olhe vagas reais da sua região.</p>"; };
 function vArea(id) {
   const a = AREAS.find(x => x.id === id); if (!a) return UI.ir("areas");
-  const c = conta(a), minha = escolhida() === a.id, k = CARREIRAS[a.id], li = L => `<ul class="simples-l">${L.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  visitar(escolhida() === a.id ? "" : a.id); const c = conta(a), minha = escolhida() === a.id, k = CARREIRAS[a.id], li = L => `<ul class="simples-l">${L.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
   const trilha = com(a, () => { let n = 0; return FASES.map((f, i) => `<details class="nivel" ${i ? "" : "open"}><summary><div><span class="meta">Nível ${i + 1} de ${FASES.length}</span><h3>${esc(f.nome)}</h3><p>${esc(f.texto)}</p></div><span class="quanto">${br(c.niveis[i])} h<small>${UI.semanas(Math.max(1, c.niveis[i]))}</small></span></summary><ol>${ETAPAS.filter(e => e.fase === f.id).map(e => UI.linhaEtapa(e, null, ++n)).join("")}</ol></details>`).join(""); });
   const port = com(a, () => PORTFOLIO.map(v => `<li><b>${esc(v.n)}.</b> ${esc(v.d)}</li>`).join(""));
   $("#tela").innerHTML = `<div class="pagina area"><p class="onde"><a href="#areas">Todas as áreas</a></p><h1>${esc(a.nome)}</h1><p class="lide">${esc(a.resumo)}</p>
@@ -126,5 +135,5 @@ function imagem(p) {
   };
   tela(); if (!d.open) d.showModal();
 }
-window.Areas = { escolhida, seguir, vAreas, vArea, vComparar, imagem, inicial, conta, comparar };
+window.Areas = { escolhida, visita, adotar, seguir, vAreas, vArea, vComparar, imagem, inicial, conta, comparar };
 }

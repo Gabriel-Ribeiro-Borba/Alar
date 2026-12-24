@@ -29,7 +29,7 @@ Os papéis estão em `.claude/agents/`: `pedagogia`, `curadoria`, `projetos`, `c
 - `Z.usar(id)` troca as listas globais `ETAPAS`, `FASES`, `PORTFOLIO`, `MARCO` e `ROTA`. `TODAS` tem todas as etapas.
 - `{ ref: "etapa/id" }` reaproveita um item de outra etapa. Não duplique um curso que já existe.
 - A área `ia` é a trilha original e usa os dados de `etapas.js`. Quem tinha progresso antes das áreas cai nela.
-- A área é o contexto de tudo, e não uma aba. Sem área escolhida, só aparece a escolha. Texto, projeto ou post de etapa compartilhada não pode supor uma área: o que for só de IA vai em `SO_IA`.
+- A área é o contexto de tudo, e não uma aba. Quem ainda não escolheu abre qualquer etapa, projeto ou competência, no contexto da área que estava olhando (`contexto`, em `js/app.js`). Nenhum clique pode devolver a pessoa ao começo sem ela pedir. Texto, projeto ou post de etapa compartilhada não pode supor uma área: o que for só de IA vai em `SO_IA`.
 - Ciclo de cada etapa: estude, treine, construa, conte. `P.proximo` segue essa ordem. O post tem `Quando: estudo` ou projeto, e só aparece quando a pessoa já tem o que contar.
 - **Carga curta.** Trilha de até 330 horas e nível de até 75, conferidos no teste. Curso longo vira opção "para ir mais fundo", e `f` diz qual parte ver. Não esconda horas: corte.
 - **Etapa compartilhada muda por área em `AJUSTES`** (`dados/areas.js`): promover, tirar ou mover um passo, dizer que a área não entrega código, por onde se entra (`ponte`) e o ensaio de entrevista (`treino`). O teste barra pandas antes do Python e LeetCode para quem não programa.
@@ -128,6 +128,7 @@ A mesma base roda em dois lugares:
 node testes/verifica.mjs
 node testes/regras.mjs
 node testes/navegador.mjs 360 820 1280
+node testes/caminhos.mjs
 ```
 
 O último precisa do Playwright. Além dele, no navegador (`python3 -m http.server`), confira também:

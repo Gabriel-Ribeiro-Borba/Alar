@@ -304,10 +304,10 @@ function vLinkedin() {
 }
 
 // ---------- biblioteca ----------
-let bus = { q: "", t: "", pt: false, a: "minha" };
+let bus = { q: "", t: "", pt: false, a: null };
 function vBiblioteca() {
-  const R = Object.values(Z.item);
-  tela.innerHTML = `<div class="pagina"><h1>Biblioteca</h1><p class="lide">Tudo o que as ${AREAS.length} trilhas usam: ${R.length} cursos, vídeos e práticas, e ${Object.keys(LIVROS).length} livros.</p><div class="filtros"><input id="b-q" type="search" placeholder="Buscar por assunto, autor ou nome" aria-label="Buscar" value="${esc(bus.q)}"><select id="b-a" aria-label="Área"><option value="minha">Minha área</option><option value="">Todas as áreas</option>${AREAS.map(a => `<option value="${a.id}" ${bus.a === a.id ? "selected" : ""}>${esc(a.nome)}</option>`).join("")}</select><select id="b-t" aria-label="Tipo">${[["", "Todos os tipos"], ["curso", "Cursos"], ["video", "Vídeos"], ["pratica", "Prática"], ["leitura", "Leituras"]].map(([k, v]) => `<option value="${k}" ${bus.t === k ? "selected" : ""}>${v}</option>`).join("")}</select><label class="liga"><input id="b-pt" type="checkbox" ${bus.pt ? "checked" : ""}><span>Em português</span></label></div><div id="b-r"></div></div>`;
+  const R = Object.values(Z.item); if (bus.a === null || bus.a === "minha" && !Areas.escolhida()) bus.a = Areas.escolhida() ? "minha" : Areas.visita() || "";
+  tela.innerHTML = `<div class="pagina"><h1>Biblioteca</h1><p class="lide">Tudo o que as ${AREAS.length} trilhas usam: ${R.length} cursos, vídeos e práticas, e ${Object.keys(LIVROS).length} livros.</p><div class="filtros"><input id="b-q" type="search" placeholder="Buscar por assunto, autor ou nome" aria-label="Buscar" value="${esc(bus.q)}"><select id="b-a" aria-label="Área">${Areas.escolhida() ? '<option value="minha">Minha área</option>' : ""}<option value="" ${bus.a === "" ? "selected" : ""}>Todas as áreas</option>${AREAS.map(a => `<option value="${a.id}" ${bus.a === a.id ? "selected" : ""}>${esc(a.nome)}</option>`).join("")}</select><select id="b-t" aria-label="Tipo">${[["", "Todos os tipos"], ["curso", "Cursos"], ["video", "Vídeos"], ["pratica", "Prática"], ["leitura", "Leituras"]].map(([k, v]) => `<option value="${k}" ${bus.t === k ? "selected" : ""}>${v}</option>`).join("")}</select><label class="liga"><input id="b-pt" type="checkbox" ${bus.pt ? "checked" : ""}><span>Em português</span></label></div><div id="b-r"></div></div>`;
   const lista = () => {
     bus = { a: $("#b-a").value, q: $("#b-q").value, t: $("#b-t").value, pt: $("#b-pt").checked }; const q = semA(bus.q.trim()), bate = s => !q || semA(s).includes(q);
     const a = bus.a === "minha" ? Z.area : AREAS.find(x => x.id === bus.a), et = a && [...a.etapas, ...TRILHAS], ks = et && new Set(et.flatMap(e => [...e.passos, ...e.opcoes].map(p => p.k))), lv = et && new Set(et.flatMap(e => e.livros.map(l => l.split(":")[0])));
@@ -408,7 +408,7 @@ function vHoras() {
 // ---------- rotas ----------
 let irPara = null;
 window.UI = { aviso, foto, ir, linhaEtapa, hs, semanas, leveza, abas: seg, abasDiario: abas };
-const V = { areas: Areas.vAreas, inicio: () => Areas.escolhida() ? vInicio() : Areas.vAreas(), vaga: vVaga, horas: vHoras, projetos: vProjetos, linkedin: vLinkedin, biblioteca: vBiblioteca, mercado: vMercado, diario: vDiario, competencias: Treino.vCompetencias, comecar: Treino.vComecar, nivelar: Treino.vNivelar, portfolio: Portfolio.vPortfolio, comparar: Carreira.vComparar, entrevista: Carreira.vEntrevista, curriculo: Carreira.vCurriculo, sobre: Confianca.vSobre, ajustes: Confianca.vAjustes, editorial: Confianca.vEditorial };
+const V = { areas: () => Areas.vAreas(), inicio: vInicio, vaga: vVaga, horas: vHoras, projetos: vProjetos, linkedin: vLinkedin, biblioteca: vBiblioteca, mercado: vMercado, diario: vDiario, competencias: Treino.vCompetencias, comecar: Treino.vComecar, nivelar: Treino.vNivelar, portfolio: Portfolio.vPortfolio, comparar: Carreira.vComparar, entrevista: Carreira.vEntrevista, curriculo: Carreira.vCurriculo, sobre: Confianca.vSobre, ajustes: Confianca.vAjustes, editorial: Confianca.vEditorial };
 const PAI = { horas: "diario", ajustes: "diario", portfolio: "projetos", comparar: "vaga", entrevista: "vaga", curriculo: "vaga" }, TIT = { inicio: "Trilha", areas: "Áreas", comecar: "Ponto de partida", nivelar: "O que você já sabe", portfolio: "Meu portfólio", comparar: "Comparar com uma vaga", entrevista: "Entrevista", curriculo: "Currículo", sobre: "Sobre", ajustes: "Ajustes", editorial: "Painel editorial", horas: "Horas complementares", mercado: "Mercado" };
 function ir(h, sec) { if (sec?.startsWith("i-proj-")) { h = "p-" + sec.slice(7); sec = null; } irPara = sec || null; if (location.hash === "#" + h) troca(() => rota()); else location.hash = h; }
 // Troca de tela com transição suave, onde o navegador permite
@@ -420,13 +420,31 @@ function troca(f, mantem) {
   nomeia(); const t = document.startViewTransition(() => { g(); nomeia(); });
   t.ready.catch(() => {}); t.finished.finally(() => $$("img", tela).forEach(i => i.style.viewTransitionName = ""));
 }
+// Qual área dá o contexto da tela. Quem ainda não escolheu pode abrir tudo: vale a área que estava olhando ou uma que tenha aquele conteúdo.
+// Só as telas que dependem de uma escolha, como a lista de projetos, pedem a área antes.
+const PEDE = ["projetos", "competencias", "linkedin", "vaga", "comparar", "entrevista", "curriculo", "nivelar", "comecar"];
+function contexto(h) {
+  const id = Areas.escolhida(), vis = Areas.visita(), t = h.slice(2), area = x => AREAS.find(a => a.id === x);
+  const e = /^[ed]-/.test(h) ? Z.etapa[t] : /^p-/.test(h) ? Z.etapa[Z.projeto[t]?.est] : null, tem = x => x && area(x).etapas.includes(e), dona = f => AREAS.find(f)?.id;
+  if (e && !e.trilha) return { id: tem(id) ? id : tem(vis) ? vis : id || dona(a => a.etapas.includes(e)), e };
+  if (/^[kt]-/.test(h)) return { id: id || vis || dona(a => a.etapas.some(x => LIGA[x.id]?.c[t])) || "ia", e: null };
+  return { id: id || vis || "ia", e: null };
+}
+// Diz onde a pessoa está quando o conteúdo não é da área dela, com o caminho de volta
+function ondeEstou(c, h) {
+  const id = Areas.escolhida(), vis = Areas.visita(), a = AREAS.find(x => x.id === c.id), conteudo = /^[epkdt]-/.test(h) || PEDE.includes(h);
+  if (!conteudo || h === "comecar" || id === c.id || /^[et]-?/.test(h) && Z.etapa[h.slice(2)]?.trilha && id) return "";
+  if (!id && vis !== c.id) return `<p class="visita"><span>${c.e ? `${esc(c.e.nome)} faz parte de ${AREAS.filter(x => x.etapas.includes(c.e)).length} trilhas.` : "Você ainda não escolheu uma área."} O que você fizer aqui fica guardado.</span><a class="botao" href="#areas">Escolher minha área</a></p>`;
+  return `<p class="visita"><span>${id ? `Você está vendo <a href="#a-${a.id}">${esc(a.nome)}</a>. A sua área continua ${esc(AREAS.find(x => x.id === id).nome)}.` : `Você está conhecendo <a href="#a-${a.id}">${esc(a.nome)}</a>. O que você fizer aqui fica guardado.`}</span><button data-adota="${a.id}">${id ? "Mudar para esta" : "Começar esta trilha"}</button></p>`;
+}
 function rota(manter) {
   const h = location.hash.slice(1) || "inicio", y = scrollY; Tutor.contexto(null);
   const id = Areas.escolhida(), et = h.startsWith("e-"), ar = h.startsWith("a-"), pr = h.startsWith("p-"), co = h.startsWith("k-"), cp = h.startsWith("c-"), ex = h === "experimente" || h.startsWith("x-"), tr = h.startsWith("t-"), di = h.startsWith("d-"), livre = ar || cp || ex || ["areas", "mercado", "sobre", "editorial"].includes(h) || h === "ajustes" && !id, base = livre || h === "comecar" || h === "nivelar" ? "" : PAI[h] || (pr ? "projetos" : co || tr ? "competencias" : V[h] ? h : "inicio");
-  if (Z.area?.id !== (id || "ia")) Z.usar(id || "ia");
+  const ctx = contexto(h); if (Z.area?.id !== ctx.id) Z.usar(ctx.id); const falta = !id && !Areas.visita() && PEDE.includes(h);
   $("#nav").innerHTML = NAV.map(([k, v]) => `<a href="#${k}" ${k === base ? 'aria-current="page"' : ""}>${v}</a>`).join(""); { const n = $("#nav"), a = $("[aria-current]", n); n.scrollLeft = a ? a.offsetLeft - n.offsetLeft - 60 : 0; }
-  const at = $("#area"); at.hidden = $("#nav").hidden = !id; if (id) at.textContent = Z.area.nome; document.body.classList.toggle("sem-area", !id);
-  if (!id && !livre) Areas.vAreas(); else if (et) vEtapa(h.slice(2)); else if (pr) vProjeto(h.slice(2)); else if (ar) Areas.vArea(h.slice(2)); else if (cp) Areas.vComparar(h.slice(2)); else if (ex) Exp.vExperimente(h.startsWith("x-") ? h.slice(2) : null); else if (co) Treino.vCompetencia(h.slice(2)); else if (tr) Treino.vTreino(h.slice(2)); else if (di) Treino.vDiagnostico(h.slice(2)); else (V[h] || V.inicio)();
+  const at = $("#area"); at.hidden = $("#nav").hidden = !id; if (id) at.textContent = AREAS.find(a => a.id === id).nome; document.body.classList.toggle("sem-area", !id);
+  if (falta || !id && h === "inicio") Areas.vAreas(falta ? h : ""); else if (et) vEtapa(h.slice(2)); else if (pr) vProjeto(h.slice(2)); else if (ar) Areas.vArea(h.slice(2)); else if (cp) Areas.vComparar(h.slice(2)); else if (ex) Exp.vExperimente(h.startsWith("x-") ? h.slice(2) : null); else if (co) Treino.vCompetencia(h.slice(2)); else if (tr) Treino.vTreino(h.slice(2)); else if (di) Treino.vDiagnostico(h.slice(2)); else (V[h] || V.inicio)();
+  if (!falta) { const o = ondeEstou(ctx, h); if (o) { tela.insertAdjacentHTML("afterbegin", o); const b = $("[data-adota]", tela); if (b) b.onclick = () => Areas.adotar(b.dataset.adota); } }
   if (E.modo === "erro") tela.insertAdjacentHTML("afterbegin", '<p class="alerta">Não consegui salvar na sua conta. Seu progresso está guardado neste navegador e será enviado quando você recarregar a página.</p>');
   relogio(); document.title = `${et ? Z.etapa[h.slice(2)]?.nome || "Trilha" : pr ? Z.projeto[h.slice(2)]?.titulo || "Projetos" : ar ? AREAS.find(a => a.id === h.slice(2))?.nome || "Áreas" : cp ? "Comparar áreas" : ex ? "Experimente" : co || tr ? D.comp(h.slice(2))?.n || "Competências" : di ? "Já sei isto" : TIT[h] || NAV.find(x => x[0] === h)?.[1] || "Trilha"} | Alar`;
   if (manter === true) return scrollTo(0, y);
@@ -438,7 +456,7 @@ document.addEventListener("click", async e => {
   const a = e.target.closest?.("[data-ir]"); if (a) { e.preventDefault(); ir(a.getAttribute("href").slice(1), a.dataset.ir); return; }
   const c = e.target.closest?.("[data-copia]"); if (c) { try { await navigator.clipboard.writeText(c.parentElement.querySelector("code").textContent); c.textContent = "Copiado"; } catch { c.textContent = "Selecione e copie"; } setTimeout(() => c.textContent = "Copiar", 1800); }
 });
-E.ouvir(remoto => { if (!remoto || !Z.etapa.partida) return; const f = document.activeElement, ocupado = f && /TEXTAREA|INPUT|SELECT/.test(f.tagName) && tela.contains(f) || $("#dialogo").open || $(".exp[data-on]"); leveza(); if ((Areas.escolhida() || "ia") !== Z.area?.id) return rota(); if (!ocupado && !/^#[td]-/.test(location.hash) && !$(".retorno:not([hidden]), details[open]")) rota(true); });
+E.ouvir(remoto => { if (!remoto || !Z.etapa.partida) return; const f = document.activeElement, ocupado = f && /TEXTAREA|INPUT|SELECT/.test(f.tagName) && tela.contains(f) || $("#dialogo").open || $(".exp[data-on]"); leveza(); if (contexto(location.hash.slice(1) || "inicio").id !== Z.area?.id) return rota(); if (!ocupado && !/^#[td]-/.test(location.hash) && !$(".retorno:not([hidden]), details[open]")) rota(true); });
 // Fora do claude.ai, guarda o que já abriu para a Alar funcionar sem internet
 if ("serviceWorker" in navigator && location.protocol === "https:" && !window.claude) navigator.serviceWorker.register("sw.js").catch(() => {});
 Z.carregar().then(() => { leveza(); rota(); E.ligar().catch(() => {}); }).catch(e => { tela.innerHTML = `<div class="pagina estreita"><h1>O roteiro não carregou</h1><p>Recarregue a página para tentar de novo.</p><p class="meta">${esc(e.message)}</p></div>`; });
