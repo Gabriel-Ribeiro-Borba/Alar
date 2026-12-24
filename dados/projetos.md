@@ -183,7 +183,7 @@ Mais para frente vou usar agentes para programar. Quero saber conferir o que ele
 **Passos**
 1. Escreva quem você é em duas frases, o que está estudando e o que já construiu.
 2. Liste seus projetos com uma linha cada: problema e resultado.
-3. Suba o controle de gastos e o gerador de texto, cada um com README.
+3. Suba o controle de gastos e outro projeto seu, cada um com README.
 4. Fixe os melhores no perfil.
 
 **Pronto quando**

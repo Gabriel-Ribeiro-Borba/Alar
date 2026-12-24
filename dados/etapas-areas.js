@@ -27,7 +27,8 @@ window.EXTRA = [
 { id: "js", nome: "JavaScript", titulo: "Dê vida à página",
   porque: "É a única linguagem que roda em todos os navegadores e serve também para servidor e aplicativo.",
   passos: [
-    { id: "js-cev", t: "curso", n: "Curso de JavaScript", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 12, u: "https://www.youtube.com/playlist?list=PLHz_AreHm4dlsK3Nr9GVvXCbpQyHQl1o1", f: "Todas as aulas e exercícios.", p: "A base da linguagem, sem pressa.", y: "BXqUH86F-kA" }
+    { id: "js-cev", t: "curso", n: "Curso de JavaScript", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 12, u: "https://www.youtube.com/playlist?list=PLHz_AreHm4dlsK3Nr9GVvXCbpQyHQl1o1", f: "Todas as aulas e exercícios.", p: "A base da linguagem, sem pressa.", y: "BXqUH86F-kA" },
+    { id: "mdn-fetch", t: "leitura", n: "Usando Fetch", a: "MDN Web Docs", l: "pt", c: "grátis", h: 1, u: "https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API/Using_Fetch", f: "Leia os primeiros exemplos e busque um dado de uma API pública na sua página.", p: "O curso não ensina a buscar dados, e o projeto precisa disso." }
   ],
   opcoes: [
     { id: "js-fcc", t: "curso", n: "Fundamentos de programação com JavaScript", a: "freeCodeCamp em Português", l: "pt", c: "grátis", h: 16, u: "https://www.youtube.com/watch?v=aA31cVca_hI", f: "Use para fixar: pause e resolva antes.", g: "fundo", p: "Mais de oito horas, com muitos exercícios.", y: "aA31cVca_hI" },
@@ -81,10 +82,10 @@ window.EXTRA = [
 { id: "java", nome: "Java", titulo: "A linguagem dos bancos e das grandes empresas",
   porque: "Bancos, varejo e governo rodam em Java. É um caminho sólido para back-end no Brasil.",
   passos: [
-    { id: "java-cev", t: "curso", n: "Curso de Java para iniciantes", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 16, u: "https://www.youtube.com/playlist?list=PLHz_AreHm4dkI2ZdjTwZA4mPMxWTfNSpR", f: "Todas as aulas. Depois faça os exercícios com a versão atual do Java.", p: "A base da linguagem, em português.", y: "sTX0UEplF54" }
+    { id: "java-cev", t: "curso", n: "Curso de Java para iniciantes", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 16, u: "https://www.youtube.com/playlist?list=PLHz_AreHm4dkI2ZdjTwZA4mPMxWTfNSpR", f: "Todas as aulas. Depois faça os exercícios com a versão atual do Java.", p: "A base da linguagem, em português.", y: "sTX0UEplF54" },
+    { id: "java-stack", t: "video", n: "Java do zero ao avançado", a: "Stack Mobile", l: "pt", c: "grátis", h: 6, u: "https://www.youtube.com/watch?v=mxDMTtCEPAY", f: "Veja só classes, listas e exceções. O curso anterior não chega lá.", p: "Mais recente, cobre o que mudou.", y: "mxDMTtCEPAY" }
   ],
   opcoes: [
-    { id: "java-stack", t: "video", n: "Java do zero ao avançado", a: "Stack Mobile", l: "pt", c: "grátis", h: 6, u: "https://www.youtube.com/watch?v=mxDMTtCEPAY", f: "Use para revisar classes, listas e exceções.", g: "fundo", p: "Mais recente, cobre o que mudou.", y: "mxDMTtCEPAY" },
     { id: "devjava", t: "leitura", n: "Learn Java", a: "dev.java, Oracle", l: "en", c: "grátis", h: 10, u: "https://dev.java/learn/", f: "Leia Records, Streams e Exceptions.", p: "O material oficial e atual." }
   ],
   livros: ["javaef:Só depois de alguns meses de prática."],
@@ -127,7 +128,7 @@ window.EXTRA = [
 { id: "rnative", nome: "React Native", titulo: "Um código, dois celulares",
   porque: "Com o que você já sabe de React, faz aplicativo para Android e iPhone.",
   passos: [
-    { id: "rocket-rn", t: "video", n: "React Native em 2026: guia do zero", a: "Rocketseat", l: "pt", c: "grátis", h: 4, u: "https://www.youtube.com/watch?v=7uGjAMhI8G4", f: "Faça junto, testando no seu celular.", p: "Atual e em português.", y: "7uGjAMhI8G4" },
+    { id: "rocket-rn", t: "video", n: "React Native em 2026: guia do zero", a: "Rodrigo Gonçalves", l: "pt", c: "grátis", h: 4, u: "https://www.youtube.com/watch?v=7uGjAMhI8G4", f: "Faça junto, testando no seu celular.", p: "Atual e em português.", y: "7uGjAMhI8G4" },
     { id: "expo-doc", t: "leitura", n: "Expo tutorial", a: "Expo", l: "en", c: "grátis", h: 3, u: "https://docs.expo.dev/tutorial/introduction/", f: "Siga o tutorial até o fim.", p: "O caminho oficial para começar." }
   ],
   opcoes: [
@@ -142,7 +143,7 @@ window.EXTRA = [
     { id: "motta-android", t: "video", n: "App moderno com Compose, MVVM e Hilt", a: "Douglas Motta", l: "pt", c: "grátis", h: 4, u: "https://www.youtube.com/watch?v=x1MDC_W84V8", f: "Siga até a parte do banco de dados.", p: "A arquitetura usada em empresas.", y: "x1MDC_W84V8" }
   ],
   opcoes: [
-    { id: "android-basics", t: "curso", n: "Android Basics with Compose", a: "Google", l: "en", c: "grátis", h: 50, u: "https://developer.android.com/courses/android-basics-compose/course", f: "Faça as unidades na ordem. Parte do material tem tradução.", g: "fundo", p: "O curso oficial e gratuito, com projetos." }
+    { id: "android-basics", t: "curso", n: "Android Basics with Compose", a: "Google", l: "en", c: "grátis", h: 100, u: "https://developer.android.com/courses/android-basics-compose/course", f: "As unidades somam cerca de 100 horas. Comece pelas duas primeiras. Parte do material tem tradução.", g: "fundo", p: "O curso oficial e gratuito, com projetos." }
   ],
   livros: [],
   pronto: ["Faço um app com navegação e banco local.", "Entendo o ciclo de vida da tela.", "Testo em mais de um aparelho."] },
@@ -173,7 +174,7 @@ window.EXTRA = [
     { ref: "matematica/teo-stats" }
   ],
   opcoes: [
-    { id: "enap-estat", t: "curso", n: "Estatística para Análise de Dados", a: "ENAP, Escola Virtual de Governo", l: "pt", c: "grátis", h: 25, u: "https://www.escolavirtual.gov.br/curso/930", f: "Faça os exercícios com uma base sua.", g: "fundo", p: "Gratuito e com certificado de 25 horas." },
+    { id: "enap-estat", t: "curso", n: "Estatística para Análise de Dados", a: "ENAP, Escola Virtual de Governo", l: "pt", c: "grátis", h: 25, u: "https://www.escolavirtual.gov.br/curso/930", f: "Faça os exercícios com uma base sua. O curso usa a linguagem R.", g: "fundo", p: "Gratuito e com certificado de 25 horas." },
     { ref: "matematica/statquest-stats" }
   ],
   livros: ["isl:Para aprofundar depois."],
@@ -280,7 +281,7 @@ window.EXTRA = [
     { ref: "nuvem/aws-pt" }
   ],
   opcoes: [
-    { id: "ms-az900", t: "curso", n: "Fundamentos do Azure", a: "Microsoft Learn", l: "pt", c: "grátis", h: 10, u: "https://learn.microsoft.com/pt-br/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/", f: "Faça para comparar os dois provedores.", g: "fundo", p: "Trilha oficial, gratuita e em português." },
+    { id: "ms-az900", t: "curso", n: "Fundamentos do Azure", a: "Microsoft Learn", l: "pt", c: "grátis", h: 1, u: "https://learn.microsoft.com/pt-br/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/", f: "É a primeira de quatro partes. Faça para comparar os dois provedores.", g: "fundo", p: "Trilha oficial, gratuita e em português." },
     { id: "andrade-az", t: "video", n: "AZ-900 em português", a: "Raphael Andrade", l: "pt", c: "grátis", h: 9, u: "https://www.youtube.com/watch?v=TT-gJh8j-vc", f: "Se for fazer a prova, veja inteiro. Confira o conteúdo atual do exame.", p: "Oito horas de aula.", y: "TT-gJh8j-vc" },
     { id: "aws-builder", t: "curso", n: "AWS Skill Builder", a: "Amazon Web Services", l: "pt", c: "grátis", h: 10, u: "https://skillbuilder.aws/", f: "Filtre por português e gratuito.", p: "Os cursos oficiais da AWS." }
   ],
@@ -456,7 +457,7 @@ window.EXTRA = [
 { id: "suporte", nome: "Suporte e atendimento", titulo: "Resolva e deixe a pessoa tranquila",
   porque: "Suporte é onde muita carreira de infraestrutura começa. Educação e registro contam tanto quanto técnica.",
   passos: [
-    { id: "ms-entra", t: "curso", n: "Introdução à administração do Microsoft 365 e do Entra", a: "Microsoft Learn", l: "pt", c: "grátis", h: 4, u: "https://learn.microsoft.com/pt-br/training/browse/?roles=administrator&levels=beginner", f: "Escolha as trilhas de usuários e grupos.", p: "Contas e acessos são o pedido mais comum." },
+    { id: "ms-entra", t: "curso", n: "Tarefas básicas de identidade e acesso no Microsoft Entra", a: "Microsoft Learn", l: "pt", c: "grátis", h: 4, u: "https://learn.microsoft.com/pt-br/training/paths/perform-basic-identity-access-tasks/", f: "Faça os módulos de usuários, grupos e licenças.", p: "Contas e acessos são o pedido mais comum." },
     { id: "rota-suporte", t: "video", n: "Guia de suporte técnico para iniciantes", a: "ROTA CLOUD", l: "pt", c: "grátis", h: 1, u: "https://www.youtube.com/watch?v=XfpRhLY2L1M", f: "Anote os termos que não conhece.", p: "Hardware, manutenção e atendimento em um lugar.", y: "XfpRhLY2L1M" }
   ],
   opcoes: [],

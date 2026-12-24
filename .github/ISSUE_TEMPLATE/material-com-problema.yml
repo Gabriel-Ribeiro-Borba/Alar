@@ -1,0 +1,40 @@
+name: Material com problema
+description: Link quebrado, preço diferente, conteúdo antigo ou errado.
+title: "Material: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Esta issue é pública e fica na internet. Não escreva nome completo, e-mail, telefone, currículo nem outro dado pessoal, seu ou de outra pessoa.
+  - type: input
+    id: chave
+    attributes:
+      label: Chave do material
+      description: O código do material. Se veio pelo botão da Alar, já está preenchido. Se não souber, escreva o nome do material e da etapa.
+      placeholder: python/cs50p
+    validations:
+      required: true
+  - type: dropdown
+    id: problema
+    attributes:
+      label: O que aconteceu
+      options:
+        - O link não abre
+        - Agora é pago ou pede algo que a Alar não avisa
+        - O conteúdo está desatualizado
+        - A informação na Alar está errada
+        - Outro
+    validations:
+      required: true
+  - type: textarea
+    id: detalhe
+    attributes:
+      label: Conte o que você viu
+      description: Se souber de um material melhor, deixe o link aqui.
+  - type: checkboxes
+    id: publico
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Li que esta issue é pública e não coloquei dado pessoal.
+          required: true

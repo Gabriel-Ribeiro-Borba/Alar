@@ -1,0 +1,38 @@
+name: Erro no site
+description: Algo não funciona, aparece errado ou é difícil de usar.
+title: "Erro: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Esta issue é pública e fica na internet. Não escreva nome completo, e-mail, telefone, currículo nem outro dado pessoal, seu ou de outra pessoa.
+  - type: textarea
+    id: passos
+    attributes:
+      label: O que você fez e o que aconteceu
+      description: Conte passo a passo. Se for enviar imagem, esconda dados pessoais.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava
+  - type: input
+    id: aparelho
+    attributes:
+      label: Aparelho e navegador
+      placeholder: Celular Android, Chrome
+  - type: checkboxes
+    id: efeito
+    attributes:
+      label: Efeito
+      options:
+        - label: Perdi progresso ou anotações
+        - label: Uso leitor de tela, teclado ou zoom, e isso atrapalhou
+  - type: checkboxes
+    id: publico
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Li que esta issue é pública e não coloquei dado pessoal.
+          required: true

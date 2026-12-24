@@ -1,0 +1,1952 @@
+{
+ "html": {
+  "niveis": [
+   "Monta uma página com títulos, textos, imagens e links usando a marcação certa para cada parte, seguindo um modelo.",
+   "Constrói uma página a partir de uma imagem, escolhe entre flex e grid e corrige o que estoura na tela do celular.",
+   "Entrega um site completo, publicado, que funciona do celular ao monitor e pelo teclado, e explica as escolhas de layout.",
+   "Define a estrutura de páginas de um projeto aberto e ajusta o código depois da revisão de outra pessoa."
+  ],
+  "perguntas": [
+   {
+    "id": "html-1",
+    "n": 1,
+    "q": "O campo de e-mail só tem a dica \"Seu e-mail\" dentro dele, feita com placeholder. Ao digitar, a dica some, e algumas pessoas esquecem o que era para preencher. O que resolve?",
+    "o": [
+     "Deixar o placeholder mais escuro e com a letra maior",
+     "Escrever \"Seu e-mail\" em um parágrafo acima do campo",
+     "Pôr um label visível, com o for igual ao id do campo",
+     "Preencher o campo com value=\"Seu e-mail\" ao abrir"
+    ],
+    "c": 2,
+    "e": [
+     "Fica mais legível, mas some do mesmo jeito quando a pessoa digita.",
+     "Quem enxerga lê, mas nada liga o parágrafo ao campo. O leitor de tela pode anunciar um campo sem nome.",
+     "O label continua na tela, é lido junto com o campo pelo leitor de tela e ainda aumenta a área de toque.",
+     "Isso vira conteúdo de verdade: a pessoa precisa apagar, e o texto pode ser enviado no formulário."
+    ],
+    "t": "rótulo de campo"
+   },
+   {
+    "id": "html-2",
+    "n": 1,
+    "q": "Um colega usou h4 logo abaixo do h1 porque queria uma letra menor no subtítulo. Qual é o ajuste certo?",
+    "o": [
+     "Trocar por h2 e diminuir a letra no CSS",
+     "Manter o h4, porque o visual ficou como ele queria",
+     "Trocar por um p em negrito com letra menor",
+     "Trocar o h1 por h3 para ficar mais perto do h4"
+    ],
+    "c": 0,
+    "e": [
+     "O nível do título diz a posição na estrutura da página. O tamanho é aparência, e aparência fica no CSS.",
+     "O visual está bom, mas quem navega por títulos com leitor de tela encontra um salto e procura partes que não existem.",
+     "O texto deixa de ser título. Some do sumário que leitores de tela usam para pular entre as partes.",
+     "A página perde o título principal só para acomodar o tamanho da letra."
+    ],
+    "t": "ordem dos títulos"
+   },
+   {
+    "id": "html-3",
+    "n": 1,
+    "q": "O menu do site abre com uma div que tem um evento de clique. Com o mouse funciona, mas pela tecla Tab ninguém chega até ela. Qual é a troca mais simples?",
+    "o": [
+     "Usar um span no lugar da div",
+     "Pôr cursor: pointer na div",
+     "Usar um a sem href no lugar da div",
+     "Usar um button no lugar da div"
+    ],
+    "c": 3,
+    "e": [
+     "O span também não recebe foco nem tem função. O problema continua igual.",
+     "Muda só o desenho do ponteiro do mouse. Para o teclado, nada acontece.",
+     "Sem href, o a não entra na ordem do Tab. E link serve para ir a outro lugar, não para abrir um menu.",
+     "O button já recebe foco, responde a Enter e a espaço e se apresenta como botão ao leitor de tela."
+    ],
+    "t": "elemento de ação"
+   },
+   {
+    "id": "html-4",
+    "n": 2,
+    "q": "Você precisa de uma galeria de cartões alinhados em linhas e colunas, com quantas colunas couberem na tela. Qual caminho pede menos código?",
+    "o": [
+     "flex com três cartões fixos de 33% em cada linha",
+     "grid com repeat(auto-fit, minmax(220px, 1fr))",
+     "float em cada cartão, com uma largura para cada tela",
+     "position: absolute, com left e top em cada cartão"
+    ],
+    "c": 1,
+    "e": [
+     "No celular continuam três colunas espremidas. Você teria de escrever uma regra para cada largura.",
+     "O navegador calcula quantas colunas de pelo menos 220px cabem e divide a sobra entre elas, sem media query.",
+     "Era o jeito antigo. Cartões de alturas diferentes se encaixam mal, e cada tela exige uma regra.",
+     "Os cartões saem do fluxo. Qualquer texto maior ou tela diferente faz um cair em cima do outro."
+    ],
+    "t": "grid em galerias"
+   },
+   {
+    "id": "html-5",
+    "n": 2,
+    "q": "Em uma loja, a foto de um tênis azul é a única coisa dentro do link que leva à página do produto. Qual alt ajuda quem usa leitor de tela?",
+    "o": [
+     "alt=\"\", porque a foto é decoração",
+     "alt=\"Imagem de um produto da loja\"",
+     "alt=\"tenis-azul-0231.jpg\"",
+     "alt=\"Tênis de corrida azul\""
+    ],
+    "c": 3,
+    "e": [
+     "O alt vazio serve para enfeite. Aqui a foto é o único conteúdo, e o link ficaria sem nome.",
+     "É lido, mas em uma lista com vinte produtos todos os links ficariam iguais.",
+     "Nome de arquivo é escrito para a máquina. A pessoa ouviria números e extensão sem sentido.",
+     "A foto faz o papel do texto do link. O alt precisa dizer para onde a pessoa vai."
+    ],
+    "t": "texto alternativo em link"
+   },
+   {
+    "id": "html-6",
+    "n": 2,
+    "q": "Um cartão com width: 100% e padding: 20px passa da borda da tela no celular e cria rolagem para o lado. O que corrige a causa?",
+    "o": [
+     "Usar overflow-x: hidden no body",
+     "Trocar width: 100% por width: 360px",
+     "Usar box-sizing: border-box no cartão",
+     "Tirar o padding e pôr espaços com br"
+    ],
+    "c": 2,
+    "e": [
+     "A rolagem some, mas o cartão continua largo demais e parte do conteúdo fica cortada.",
+     "Funciona só no aparelho em que você testou. Em telas menores volta a estourar.",
+     "No modo padrão, o padding soma à largura: 100% mais 40px. Com border-box, ele entra na conta dos 100%.",
+     "O br quebra linha, não cria espaço nas laterais. O texto fica colado na borda."
+    ],
+    "t": "box-sizing"
+   }
+  ],
+  "reforco": {
+   "ideia": "O HTML é a planta da casa: diz o que é porta, janela e parede. O CSS é a pintura. Quem chega pelo teclado ou pelo leitor de tela anda pela planta. Se a porta foi desenhada como parede pintada, essa pessoa não entra, por mais bonita que esteja.",
+   "exemplo": "Parede pintada de porta: <div onclick=\"abrir()\">Menu</div>. Porta de verdade: <button type=\"button\" onclick=\"abrir()\">Menu</button>. Na tela podem ficar iguais com CSS. Só a segunda funciona com Tab e Enter sem código extra.",
+   "exercicio": "Abra uma página sua e solte o mouse. Use só Tab, Enter e espaço para chegar a cada link, botão e campo. Depois reduza a janela até 320 pixels de largura. Anote o que falhou e corrija dois itens.",
+   "confere": "Você consegue fazer tudo o que a página oferece sem o mouse, sempre vendo onde está, e não aparece rolagem para o lado em 320 pixels."
+  }
+ },
+ "js": {
+  "niveis": [
+   "Explica o que um trecho com variáveis, funções e eventos faz e altera um exemplo pronto para a página reagir a um clique.",
+   "Busca dados de uma API, mostra na tela, trata falha e lista vazia e acha a linha do erro pelo console.",
+   "Constrói uma página com várias interações, separa dados de tela e explica por que organizou assim.",
+   "Resolve um problema sem roteiro em JavaScript e melhora o código depois da revisão de outra pessoa."
+  ],
+  "perguntas": [
+   {
+    "id": "js-1",
+    "n": 1,
+    "q": "A pessoa digita 10 em um campo. O código faz campo.value + 5 e mostra 105. Por quê?",
+    "o": [
+     "O JavaScript soma da direita para a esquerda",
+     "O value é texto, e o + juntou os dois",
+     "Faltou declarar a variável do resultado com let",
+     "O campo precisava ter type=\"number\" para somar"
+    ],
+    "c": 1,
+    "e": [
+     "A ordem não muda nada aqui. O que decide é o tipo dos valores: com um texto no meio, o + junta.",
+     "Todo value de input chega como texto. Com Number(campo.value) + 5, o resultado é 15.",
+     "A declaração muda onde a variável vale, não a conta. O resultado seguiria 105.",
+     "O type muda o teclado e a validação, mas o value continua sendo texto."
+    ],
+    "t": "texto e número"
+   },
+   {
+    "id": "js-2",
+    "n": 1,
+    "q": "O que acontece ao rodar const carrinho = []; carrinho.push(\"livro\"); ?",
+    "o": [
+     "Dá erro, porque const não deixa mudar a lista",
+     "Não dá erro, mas a lista continua vazia",
+     "Cria uma lista nova, e a antiga fica guardada",
+     "Funciona, e o carrinho passa a ter um item"
+    ],
+    "c": 3,
+    "e": [
+     "É o engano mais comum. O erro só viria com carrinho = [\"livro\"], que troca o valor inteiro.",
+     "O push altera a própria lista. Ele não é ignorado por causa do const.",
+     "O push não cria cópia. Quem cria uma lista nova é [...carrinho, \"livro\"].",
+     "O const impede apontar o nome para outro valor. O conteúdo da lista pode mudar."
+    ],
+    "t": "const e conteúdo"
+   },
+   {
+    "id": "js-3",
+    "n": 1,
+    "q": "O console mostra: Cannot read properties of null (reading 'addEventListener'). O botão existe, o id está certo, e a tag script está no head, sem defer. O que houve?",
+    "o": [
+     "O script rodou antes de o botão existir na página",
+     "O botão precisa de um onclick para aceitar eventos",
+     "O addEventListener não funciona em elementos button",
+     "O navegador bloqueou o script por segurança"
+    ],
+    "c": 0,
+    "e": [
+     "O navegador lê de cima para baixo. Com defer, o script espera a página ser montada.",
+     "São dois jeitos separados de ouvir o clique. Um não depende do outro.",
+     "Funciona em qualquer elemento. A mensagem diz que o elemento veio null, ou seja, não foi encontrado.",
+     "Se fosse bloqueio, o script nem rodaria, e a mensagem falaria disso."
+    ],
+    "t": "ordem de carregamento"
+   },
+   {
+    "id": "js-4",
+    "n": 2,
+    "q": "Seu código usa fetch dentro de try/catch. A API responde 404, mas o catch não roda, e a tela quebra depois. O que faltou?",
+    "o": [
+     "Pôr um segundo try/catch em volta do primeiro",
+     "Trocar o async/await por .then e .catch",
+     "Conferir resposta.ok antes de usar os dados",
+     "Aumentar o tempo de espera do pedido"
+    ],
+    "c": 2,
+    "e": [
+     "O problema não é a quantidade de catch. Nenhum erro foi lançado para ele pegar.",
+     "É outra escrita para a mesma promessa. O 404 também não cairia no .catch.",
+     "O fetch só falha quando não há resposta, como em queda de rede. Um 404 é resposta, e cabe a você conferir.",
+     "O servidor já respondeu, e a resposta foi 404. Esperar mais não muda isso."
+    ],
+    "t": "erro HTTP no fetch"
+   },
+   {
+    "id": "js-5",
+    "n": 2,
+    "q": "ids.forEach(async id => { total += await preco(id); }); console.log(total); mostra 0. Qual mudança faz o total sair certo?",
+    "o": [
+     "Pôr await na frente do ids.forEach",
+     "Usar for...of com await, em função async",
+     "Trocar o forEach por map e manter o resto",
+     "Declarar total com var no lugar de let"
+    ],
+    "c": 1,
+    "e": [
+     "O forEach devolve undefined. Esperar por undefined não espera os preços.",
+     "O for...of espera cada preço antes de seguir. O forEach ignora as promessas, e o console.log roda antes delas.",
+     "O map devolve a lista de promessas, mas ninguém espera por ela. Faltaria um await Promise.all.",
+     "O alcance da variável não é o problema. O que falta é esperar as respostas."
+    ],
+    "t": "espera em repetições"
+   },
+   {
+    "id": "js-6",
+    "n": 2,
+    "q": "A tela mostra os produtos na ordem de cadastro. Depois de const baratos = produtos.sort((a, b) => a.preco - b.preco), a lista original também mudou de ordem. Como evitar?",
+    "o": [
+     "Declarar produtos com const no lugar de let",
+     "Guardar antes com const original = produtos",
+     "Inverter a conta: b.preco - a.preco",
+     "Ordenar uma cópia: [...produtos].sort(...)"
+    ],
+    "c": 3,
+    "e": [
+     "O const só impede trocar o valor da variável. O sort mexe no conteúdo, e isso continua permitido.",
+     "As duas variáveis apontam para a mesma lista. Ordenar por uma muda o que se vê pela outra.",
+     "Isso ordena do mais caro para o mais barato, e a lista original continua sendo alterada.",
+     "O sort reorganiza a própria lista e devolve a mesma. Copiando antes, a original fica como estava."
+    ],
+    "t": "alteração do original"
+   }
+  ],
+  "reforco": {
+   "ideia": "Uma chamada à rede é como um pedido no balcão: você recebe uma senha e segue a vida. A senha é a promessa. O await é ficar no balcão até chamarem. Se você sai sem esperar, chega à mesa de mãos vazias. E, quando chamam, ainda vale conferir se o pedido veio certo.",
+   "exemplo": "async function buscar(url) { const r = await fetch(url); if (!r.ok) throw new Error(\"Falhou: \" + r.status); return r.json(); } Aqui há três cuidados: esperar a resposta, conferir se deu certo e só então ler os dados.",
+   "exercicio": "Em uma página sua, busque um CEP na BrasilAPI. Mostre \"carregando\", depois a cidade. Teste três casos: um CEP que existe, um inventado e o modo sem rede do navegador. Cada caso deve ter a sua mensagem.",
+   "confere": "Nos três casos a tela diz algo que a pessoa entende, e o console não mostra erro sem tratamento."
+  }
+ },
+ "ts": {
+  "niveis": [
+   "Lê uma mensagem do compilador, diz qual tipo era esperado e corrige funções simples com tipos declarados.",
+   "Descreve os dados de um projeto com tipos, trata campos que podem faltar e evita any.",
+   "Modela os estados de uma tela ou serviço com tipos, valida o que vem de fora e explica onde os tipos não protegem.",
+   "Define os tipos de um projeto que outras pessoas usam e ajusta depois da revisão delas."
+  ],
+  "perguntas": [
+   {
+    "id": "ts-1",
+    "n": 1,
+    "q": "Em const idade: number = campo.value, o compilador diz: Type 'string' is not assignable to type 'number'. O que você faz?",
+    "o": [
+     "Declara idade como any para o erro sair",
+     "Declara idade como string e segue",
+     "Escreve campo.value as unknown as number",
+     "Converte antes: Number(campo.value)"
+    ],
+    "c": 3,
+    "e": [
+     "O aviso some, mas idade continua sendo texto, e idade + 1 vira \"301\".",
+     "O erro muda de lugar: qualquer conta com idade passa a falhar ou a juntar textos.",
+     "Isso só manda o compilador acreditar em você. Nada é convertido quando o programa roda.",
+     "O erro avisou que chega texto onde se espera número. Converter resolve de verdade. Depois, confira se o resultado não é NaN."
+    ],
+    "t": "leitura do erro"
+   },
+   {
+    "id": "ts-2",
+    "n": 1,
+    "q": "type Cliente = { nome: string; telefone?: string }. O compilador reclama de cliente.telefone.length. O que ele quer dizer?",
+    "o": [
+     "Textos não têm length no TypeScript, só listas",
+     "O telefone pode faltar, e você não tratou esse caso",
+     "O campo opcional precisa vir antes dos outros",
+     "Faltou preencher o telefone ao criar o cliente"
+    ],
+    "c": 1,
+    "e": [
+     "Texto tem length, sim. O problema é que pode não haver texto nenhum.",
+     "O ? diz que o campo pode ser undefined. Confira antes ou use cliente.telefone?.length.",
+     "A ordem dos campos em um tipo de objeto não importa.",
+     "Deixar vazio é permitido pelo ?. O aviso é sobre usar o campo sem conferir."
+    ],
+    "t": "campo opcional"
+   },
+   {
+    "id": "ts-3",
+    "n": 1,
+    "q": "O status de um pedido só pode ser pago, pendente ou cancelado. Alguém escreveu \"pgo\" e nada avisou. Qual tipo pega esse erro?",
+    "o": [
+     "string, com um comentário listando os valores",
+     "string[], com os três valores permitidos dentro",
+     "\"pago\" | \"pendente\" | \"cancelado\"",
+     "any, conferindo o valor na hora de mostrar"
+    ],
+    "c": 2,
+    "e": [
+     "O compilador não lê comentário. Para ele, \"pgo\" é um texto tão bom quanto \"pago\".",
+     "Isso descreve uma lista de textos quaisquer, e não um texto escolhido entre três.",
+     "A união lista os valores aceitos. Qualquer outro texto é recusado antes de o programa rodar.",
+     "O any desliga a conferência. O erro só apareceria na tela da pessoa."
+    ],
+    "t": "união de valores"
+   },
+   {
+    "id": "ts-4",
+    "n": 2,
+    "q": "JSON.parse devolve any, e um campo escrito errado passou sem aviso. Como fazer o compilador obrigar você a conferir o dado?",
+    "o": [
+     "Guardar em uma variável unknown e testar antes de usar",
+     "Guardar em uma variável com as Cliente e usar direto",
+     "Guardar em uma variável object e acessar os campos",
+     "Declarar a variável com const para fixar o tipo"
+    ],
+    "c": 0,
+    "e": [
+     "Com unknown, nada pode ser usado até você provar o tipo com uma verificação.",
+     "O as é uma promessa sua, sem conferência. Se o dado vier diferente, o erro aparece depois.",
+     "O tipo object não conhece campo nenhum, então o acesso falha sempre, até com o dado certo.",
+     "O const fixa o valor. O tipo continua any, e o campo errado continua passando."
+    ],
+    "t": "any e unknown"
+   },
+   {
+    "id": "ts-5",
+    "n": 2,
+    "q": "function primeiro(lista: any[]): any devolve o primeiro item, mas quem chama perde o tipo. Qual assinatura guarda essa informação?",
+    "o": [
+     "primeiro(lista: unknown[]): unknown",
+     "primeiro(lista: string[]): string | undefined",
+     "primeiro<T>(lista: T[]): T | undefined",
+     "primeiro<T>(lista: any[]): T | undefined"
+    ],
+    "c": 2,
+    "e": [
+     "É mais seguro que any, mas quem chama ainda não sabe que recebeu um cliente.",
+     "Funciona só para textos. Para clientes ou números, seria preciso copiar a função.",
+     "O T liga a entrada à saída: lista de clientes devolve cliente. O undefined lembra que a lista pode estar vazia.",
+     "O T não aparece na entrada, então o compilador não tem de onde descobrir o tipo."
+    ],
+    "t": "função genérica"
+   },
+   {
+    "id": "ts-6",
+    "n": 2,
+    "q": "Uma tela usa { carregando: boolean; dados?: Lista; erro?: string }, e às vezes mostra dados e erro juntos. Qual modelo impede essa mistura?",
+    "o": [
+     "Uma união de três formatos, separados por um campo situacao",
+     "Os mesmos campos, com readonly em cada um deles",
+     "Os mesmos campos, com dados e erro obrigatórios",
+     "Mais um campo booleano, chamado temErro"
+    ],
+    "c": 0,
+    "e": [
+     "Cada formato só tem o que faz sentido nele. Ao testar situacao, o compilador sabe quais campos existem.",
+     "O readonly impede mudar depois de criar, mas ainda deixa criar com dados e erro juntos.",
+     "Agora os dois sempre existem, e a mistura que se queria evitar vira regra.",
+     "São mais combinações para manter certas à mão. Nada impede temErro falso com um erro preenchido."
+    ],
+    "t": "estados impossíveis"
+   }
+  ],
+  "reforco": {
+   "ideia": "Tipo é como a etiqueta de uma caixa na mudança: diz o que há dentro antes de abrir. O compilador confere as etiquetas. O any é uma caixa sem etiqueta, que passa por qualquer porta. O as é trocar a etiqueta sem abrir a caixa: o conteúdo continua o mesmo.",
+   "exemplo": "type Resposta = { situacao: \"ok\"; dados: string[] } | { situacao: \"erro\"; motivo: string }. Dentro de if (r.situacao === \"ok\"), você pode usar r.dados. Fora dele, o compilador não deixa, porque pode ser um erro.",
+   "exercicio": "Pegue um arquivo JavaScript pequeno seu e mude para .ts com o modo strict ligado. Corrija os erros sem usar any nem as. Para cada um, escreva em uma linha o que ele avisou.",
+   "confere": "O comando tsc --noEmit termina sem erro, e uma busca por any e as no arquivo não encontra nada."
+  }
+ },
+ "react": {
+  "niveis": [
+   "Explica o que são componente, propriedade e estado e altera um componente pronto para mostrar outros dados.",
+   "Divide uma tela em componentes, guarda o estado no lugar certo e corrige lista ou efeito que se comporta mal.",
+   "Constrói um app com várias telas e dados de uma API, trata espera e erro e explica como dividiu o estado.",
+   "Decide a organização de um app novo e melhora os componentes depois da revisão de outra pessoa."
+  ],
+  "perguntas": [
+   {
+    "id": "react-1",
+    "n": 1,
+    "q": "Em um componente, let total = 0 e um botão com onClick={() => { total++ }}. O clique acontece, mas a tela continua em 0. O que falta?",
+    "o": [
+     "Guardar o total com useState",
+     "Trocar total++ por total = total + 1",
+     "Declarar o total com var, fora do return",
+     "Recarregar a página dentro do onClick"
+    ],
+    "c": 0,
+    "e": [
+     "Mudar o estado avisa o React para desenhar de novo. Uma variável comum muda em silêncio e volta a 0 no próximo desenho.",
+     "As duas formas fazem a mesma conta. O React continua sem saber que algo mudou.",
+     "O total já está fora do return. O tipo de declaração não faz a tela atualizar.",
+     "A página volta ao começo, e o total também. A contagem se perde a cada clique."
+    ],
+    "t": "estado do componente"
+   },
+   {
+    "id": "react-2",
+    "n": 1,
+    "q": "Ao abrir a tela, o formulário já é enviado sem ninguém clicar. O botão tem onClick={enviar()}. Qual é o conserto?",
+    "o": [
+     "Escrever onClick=\"enviar()\", como no HTML",
+     "Escrever onClick={await enviar()}, para esperar",
+     "Escrever onClick={enviar}, sem os parênteses",
+     "Trocar o onClick do botão por onSubmit"
+    ],
+    "c": 2,
+    "e": [
+     "No React, onClick espera uma função, e não um texto. O clique não faria o envio.",
+     "A função continua sendo chamada na montagem, e o await nem é permitido em um componente comum.",
+     "Com parênteses, a função roda enquanto a tela é montada. Sem eles, você entrega a função para rodar no clique.",
+     "Os parênteses continuam chamando a função na montagem. Muda só o nome do evento."
+    ],
+    "t": "passar a função"
+   },
+   {
+    "id": "react-3",
+    "n": 1,
+    "q": "O componente Cartao recebe nome do componente pai. Ao clicar em um botão do Cartao, o nome precisa mudar. Qual é o caminho?",
+    "o": [
+     "O Cartao faz props.nome = novoNome no clique",
+     "O pai passa uma função, e o Cartao a chama",
+     "O Cartao busca o elemento e muda o innerText",
+     "O Cartao importa o pai e altera a variável dele"
+    ],
+    "c": 1,
+    "e": [
+     "Propriedade é só para leitura. O pai não ficaria sabendo da mudança.",
+     "O dado é do pai, então é ele quem muda. O novo nome desce para o Cartao como propriedade.",
+     "No próximo desenho, o React pode repor o nome antigo, porque o dado não mudou.",
+     "O estado vive dentro de cada componente montado. Importar o arquivo não dá acesso a ele."
+    ],
+    "t": "dados do pai para o filho"
+   },
+   {
+    "id": "react-4",
+    "n": 2,
+    "q": "Uma lista tem um campo de texto em cada linha e usa key={indice}. Ao apagar a primeira linha, o texto digitado aparece na linha errada. O que corrige?",
+    "o": [
+     "Usar key={Math.random()} em cada linha",
+     "Tirar a key e deixar o React decidir",
+     "Somar 1 ao índice: key={indice + 1}",
+     "Usar o id de cada item como key"
+    ],
+    "c": 3,
+    "e": [
+     "A key muda a cada desenho, então o React recria as linhas e o texto digitado se perde.",
+     "Sem key, o React usa a posição, que é o mesmo problema, e ainda mostra um aviso.",
+     "Continua sendo a posição na lista. Ao apagar uma linha, todas mudam de key.",
+     "A key diz ao React quem é quem. Com o id, o que foi digitado acompanha o item certo."
+    ],
+    "t": "key em listas"
+   },
+   {
+    "id": "react-5",
+    "n": 2,
+    "q": "Um useEffect busca os pedidos do cliente e faz setPedidos, sem segundo argumento. A aba de rede mostra chamadas sem parar. O que fazer?",
+    "o": [
+     "Tirar o useEffect e buscar no corpo do componente",
+     "Pôr a busca em um setTimeout de um segundo",
+     "Passar [pedidos] como segundo argumento",
+     "Passar [clienteId] como segundo argumento"
+    ],
+    "c": 3,
+    "e": [
+     "A busca passaria a acontecer durante todo desenho. As chamadas continuariam sem parar.",
+     "O ciclo é o mesmo, só que mais lento: uma chamada a cada segundo ou pouco mais.",
+     "A busca muda pedidos, e pedidos dispara a busca. A lista nova é outra a cada resposta, então o ciclo segue.",
+     "Sem a lista, o efeito roda após cada desenho, e o setPedidos causa outro desenho. Com ela, só roda quando o cliente muda."
+    ],
+    "t": "dependências do efeito"
+   },
+   {
+    "id": "react-6",
+    "n": 2,
+    "q": "O código faz itens.push(novo); setItens(itens); e a tela não mostra o item novo. Por quê?",
+    "o": [
+     "O setItens demora, e falta um await na frente dele",
+     "A lista é a mesma de antes, e o React não vê mudança",
+     "O push só aceita números quando a lista é estado",
+     "O setItens precisa vir antes do push para funcionar"
+    ],
+    "c": 1,
+    "e": [
+     "O setItens não devolve promessa. Esperar por ele não muda o resultado.",
+     "O React compara a referência. Com setItens([...itens, novo]) a lista é outra, e a tela atualiza.",
+     "O push aceita qualquer valor. O item até entrou na lista, mas a tela não foi redesenhada.",
+     "A lista continuaria sendo a mesma. Trocar a ordem não cria uma nova."
+    ],
+    "t": "estado sem alterar o original"
+   }
+  ],
+  "reforco": {
+   "ideia": "Pense em um placar de ginásio. O estado é o número anotado pela mesa, e a tela é o painel. Você não sobe no painel para trocar o número: avisa a mesa, e o painel se atualiza. No React, avisar a mesa é chamar a função que muda o estado.",
+   "exemplo": "const [itens, setItens] = useState([]); Para incluir: setItens([...itens, novo]). Para remover: setItens(itens.filter(i => i.id !== id)). Nos dois casos nasce uma lista nova, e é isso que o React percebe.",
+   "exercicio": "Faça uma lista de compras com incluir, marcar e remover. Antes do código, desenhe a tela no papel, circule cada componente e escreva ao lado qual deles guarda a lista e por quê.",
+   "confere": "Marque um item no meio, remova o primeiro e veja se a marca continua no item certo. O console não mostra aviso sobre key."
+  }
+ },
+ "webqual": {
+  "niveis": [
+   "Encontra problemas visíveis de contraste, foco e texto alternativo com uma ferramenta e explica quem é prejudicado.",
+   "Mede uma página, escolhe o problema que mais pesa, corrige e mede de novo para confirmar.",
+   "Leva um app inteiro a funcionar por teclado, carregar bem em celular simples e ter testes, e mostra números de antes e depois.",
+   "Define metas de qualidade para um projeto e revisa o resultado com outra pessoa, de preferência alguém que use tecnologia assistiva."
+  ],
+  "perguntas": [
+   {
+    "id": "webqual-1",
+    "n": 1,
+    "q": "Em um formulário, o único sinal de erro é a borda do campo, que fica vermelha. O que falta para todo mundo perceber e saber corrigir?",
+    "o": [
+     "Um vermelho mais forte e uma borda bem mais grossa que a atual",
+     "Um ícone de alerta em vermelho, sem texto, ao lado do campo",
+     "Uma mensagem em texto, ligada ao campo, dizendo o que ajustar",
+     "Uma animação que faz o campo tremer até a pessoa corrigir"
+    ],
+    "c": 2,
+    "e": [
+     "Ajuda parte das pessoas, mas o sinal continua sendo a cor, e ninguém fica sabendo qual é o erro.",
+     "É melhor que só a cor, mas sem texto o leitor de tela não anuncia nada, e o motivo segue oculto.",
+     "Quem não distingue a cor ou usa leitor de tela depende do texto. E ele ainda explica como resolver.",
+     "Não diz o que está errado e pode incomodar quem é sensível a movimento."
+    ],
+    "t": "informação só por cor"
+   },
+   {
+    "id": "webqual-2",
+    "n": 1,
+    "q": "Alguém pôs outline: none em todos os botões porque achou o contorno feio. Quem sofre, e o que fazer?",
+    "o": [
+     "Quem usa leitor de tela; pôr um alt em todos os botões",
+     "Quem usa teclado; criar um foco visível no estilo do site",
+     "Quem usa celular; aumentar o tamanho dos botões",
+     "Ninguém; o hover já mostra qual botão está ativo"
+    ],
+    "c": 1,
+    "e": [
+     "O alt é para imagens. E o leitor de tela anuncia o botão com ou sem contorno.",
+     "Sem o contorno, a pessoa não sabe onde está. Com :focus-visible, dá para desenhar um que combine com o site.",
+     "Área de toque importa, mas é outro assunto. O contorno serve a quem navega por teclado.",
+     "O hover depende do mouse. Ao andar com Tab, ele não aparece."
+    ],
+    "t": "foco visível"
+   },
+   {
+    "id": "webqual-3",
+    "n": 1,
+    "q": "O Lighthouse deu 100 em acessibilidade, mas uma pessoa com leitor de tela não conseguiu finalizar a compra. O que isso mostra?",
+    "o": [
+     "O Lighthouse estava desatualizado e precisa rodar de novo",
+     "O leitor de tela da pessoa não é compatível com o site",
+     "Com nota 100, o caso é isolado e dá para ignorar",
+     "A nota cobre só parte dos problemas, e falta testar o uso"
+    ],
+    "c": 3,
+    "e": [
+     "Uma versão nova pode achar algo a mais, mas nenhuma faz a compra no lugar de uma pessoa.",
+     "Isso joga o problema para quem usa. A página é que precisa funcionar com os leitores comuns.",
+     "A nota não prova que as tarefas funcionam. E um caso relatado costuma representar outros que desistiram.",
+     "A ferramenta vê se existe um alt, mas não se ele faz sentido. Fazer a tarefa por teclado e leitor de tela completa o teste."
+    ],
+    "t": "limite do teste automático"
+   },
+   {
+    "id": "webqual-4",
+    "n": 2,
+    "q": "Em um portal, o texto pula para baixo quando as fotos terminam de carregar, e a pessoa toca no link errado. O que resolve?",
+    "o": [
+     "Informar width e height nas imagens",
+     "Pôr loading=\"lazy\" em todas as fotos",
+     "Juntar as fotos em um arquivo só",
+     "Esconder a página até tudo carregar"
+    ],
+    "c": 0,
+    "e": [
+     "O navegador calcula a proporção e reserva o espaço antes de a foto chegar. O texto fica no lugar.",
+     "As fotos chegam mais tarde. Sem espaço reservado, o texto continua pulando.",
+     "Muda a quantidade de pedidos, mas o espaço continua sem reserva até o arquivo chegar.",
+     "O salto some, mas a pessoa espera olhando para uma tela vazia, e mais ainda em rede lenta."
+    ],
+    "t": "salto de layout"
+   },
+   {
+    "id": "webqual-5",
+    "n": 2,
+    "q": "Ao abrir uma janela de confirmação, a tecla Tab continua andando pelos links da página de trás. Qual é o comportamento certo?",
+    "o": [
+     "O foco segue na página, e a janela fecha ao apertar Tab",
+     "O foco entra na janela com tabindex=\"5\" em cada botão",
+     "O foco entra na janela, fica nela e volta ao botão ao fechar",
+     "O foco vai para o topo da página assim que a janela abre"
+    ],
+    "c": 2,
+    "e": [
+     "A pessoa perderia a janela na primeira tentativa de chegar aos botões dela.",
+     "Um tabindex positivo bagunça a ordem da página toda e não impede o foco de sair.",
+     "É o que a pessoa espera, e o elemento dialog aberto com showModal() já faz quase tudo isso.",
+     "A pessoa teria de atravessar o site inteiro até a janela, sem saber que ela abriu."
+    ],
+    "t": "foco em janela modal"
+   },
+   {
+    "id": "webqual-6",
+    "n": 2,
+    "q": "A foto do topo é o maior elemento da tela e demora a aparecer. Ela já está no tamanho certo e tem loading=\"lazy\". O que testar primeiro?",
+    "o": [
+     "Pôr loading=\"lazy\" também no CSS",
+     "Tirar o loading=\"lazy\" dessa foto",
+     "Trocar a foto por um vídeo curto",
+     "Carregar a foto com JavaScript no fim"
+    ],
+    "c": 1,
+    "e": [
+     "Esse atributo não existe para arquivos de estilo, e o CSS é necessário logo no começo.",
+     "O lazy atrasa o pedido da imagem. Ele serve para o que está fora da tela, e não para o que a pessoa vê primeiro.",
+     "Um vídeo costuma pesar mais que uma foto. A espera tende a aumentar.",
+     "O navegador só descobriria a foto depois de baixar e rodar o código, ou seja, mais tarde."
+    ],
+    "t": "imagem principal"
+   }
+  ],
+  "reforco": {
+   "ideia": "Qualidade na web é como vistoriar um prédio. Olhar a fachada não basta: você sobe a rampa, testa o elevador e cronometra a saída. Medir é a vistoria. Corrigir sem medir é trocar a lâmpada de um andar que ninguém disse estar escuro.",
+   "exemplo": "Antes: <img src=\"praia.jpg\">. Depois: <img src=\"praia-800.webp\" width=\"800\" height=\"450\" alt=\"Praia vazia ao amanhecer\">. Com isso, o texto não pula, o arquivo é menor e quem não vê a foto sabe o que ela mostra.",
+   "exercicio": "Escolha uma página sua. Rode o Lighthouse no modo celular e anote as notas. Depois, faça a tarefa principal só com o teclado. Corrija um problema de cada teste e meça de novo.",
+   "confere": "Você tem os números de antes e depois, medidos do mesmo jeito, e termina a tarefa pelo teclado sempre vendo o foco."
+  }
+ },
+ "apis": {
+  "niveis": [
+   "Explica o que vai em um pedido e em uma resposta e chama uma API pronta, dizendo o que o código de status significa.",
+   "Cria rotas com validação, códigos de status coerentes e testes para entradas ruins.",
+   "Publica um serviço com banco, documentação e acesso controlado e explica como ele muda sem quebrar quem usa.",
+   "Desenha a API de um problema aberto e ajusta o contrato com quem vai consumir e revisar."
+  ],
+  "perguntas": [
+   {
+    "id": "apis-1",
+    "n": 1,
+    "q": "Um app vai cadastrar um pedido novo pela sua API. Qual combinação descreve melhor o caso de sucesso?",
+    "o": [
+     "GET /pedidos/criar, com resposta 200",
+     "PUT /pedidos, com resposta 404",
+     "DELETE /pedidos, com resposta 201",
+     "POST /pedidos, com resposta 201"
+    ],
+    "c": 3,
+    "e": [
+     "GET é para leitura. Navegadores e caches podem repetir um GET sozinhos, e criariam pedidos sem querer.",
+     "PUT na coleção sugere trocar todos os pedidos, e 404 diz que nada foi encontrado.",
+     "DELETE pede para apagar. Quem lê a documentação esperaria o contrário do que acontece.",
+     "POST na coleção cria um item, e 201 diz que algo novo foi criado. É comum devolver também o id."
+    ],
+    "t": "método e status"
+   },
+   {
+    "id": "apis-2",
+    "n": 1,
+    "q": "Alguém envia um cadastro com o e-mail vazio, e a sua API responde 500. O que ela deveria responder?",
+    "o": [
+     "Um erro 4xx, dizendo qual campo corrigir",
+     "Um 200, com o texto \"erro\" no corpo",
+     "Um 500 mesmo, com uma mensagem mais clara",
+     "Um 404, porque o e-mail não foi encontrado"
+    ],
+    "c": 0,
+    "e": [
+     "O dado enviado é que está errado. Costuma ser 400 ou 422, e a mensagem permite corrigir e tentar de novo.",
+     "Quem confere o status acha que deu certo e segue sem o cadastro.",
+     "500 diz que a falha é do servidor. Quem chamou pode ficar repetindo um pedido que nunca vai passar.",
+     "404 fala do endereço ou do item pedido, e não de um campo que faltou preencher."
+    ],
+    "t": "erro de quem chama"
+   },
+   {
+    "id": "apis-3",
+    "n": 1,
+    "q": "Um caixa entrou no sistema com a senha dele e tentou apagar uma venda, o que só o gerente pode fazer. Qual status cabe?",
+    "o": [
+     "401, porque ele não tem acesso a essa ação",
+     "400, porque ele não deveria ter enviado o pedido",
+     "403, porque ele foi identificado, mas não pode",
+     "500, porque o servidor não executou a exclusão"
+    ],
+    "c": 2,
+    "e": [
+     "O nome confunde, mas 401 é para quem não se identificou ou tem credencial inválida.",
+     "O pedido está bem formado. O que falta é permissão, e não um dado correto.",
+     "O sistema sabe quem é a pessoa e nega a ação. Entrar de novo não mudaria nada.",
+     "O servidor funcionou como devia: conferiu a regra e negou."
+    ],
+    "t": "identidade e permissão"
+   },
+   {
+    "id": "apis-4",
+    "n": 2,
+    "q": "O app envia um pagamento, a internet cai antes da resposta, e ele tenta de novo. O cliente foi cobrado duas vezes. Qual mudança na API evita isso?",
+    "o": [
+     "Trocar o POST por GET, que pode ser repetido sem problema",
+     "Aceitar uma chave única por pagamento e reconhecer a repetição",
+     "Recusar dois pagamentos de mesmo valor no mesmo dia",
+     "Responder mais rápido, para a conexão não cair no meio"
+    ],
+    "c": 1,
+    "e": [
+     "GET pode ser repetido quando só lê. Usá-lo para cobrar deixa a repetição ainda mais provável.",
+     "Se a mesma chave chega de novo, a API devolve o resultado da primeira vez, sem cobrar outra.",
+     "Alguém pode comprar dois cafés iguais. A regra barraria compras legítimas.",
+     "Diminui a chance, mas a rede sempre pode falhar. Quando falhar, a cobrança dobra de novo."
+    ],
+    "t": "idempotência"
+   },
+   {
+    "id": "apis-5",
+    "n": 2,
+    "q": "GET /produtos devolve os 80 mil produtos de uma vez, e o app trava. Qual é a mudança mais indicada?",
+    "o": [
+     "Devolver só os 100 primeiros e ignorar o resto",
+     "Devolver em páginas, com limite e ordem definida",
+     "Devolver tudo compactado para o arquivo ficar menor",
+     "Devolver tudo, mas aumentar o tempo limite do app"
+    ],
+    "c": 1,
+    "e": [
+     "Fica rápido, mas não há como chegar aos outros 79.900 produtos.",
+     "Cada resposta fica pequena. A ordem fixa evita item repetido ou pulado entre uma página e outra.",
+     "Ajuda na rede, mas o servidor ainda lê tudo, e o app ainda precisa montar 80 mil itens.",
+     "A pessoa só espera mais. O celular continua sem dar conta da lista inteira."
+    ],
+    "t": "paginação"
+   },
+   {
+    "id": "apis-6",
+    "n": 2,
+    "q": "Você quer trocar o campo nome por nome_completo. Há celulares com versões antigas do app em uso. Como mudar sem quebrar ninguém?",
+    "o": [
+     "Trocar de uma vez e publicar a versão nova do app no mesmo dia",
+     "Trocar de uma vez e explicar a mudança na documentação",
+     "Manter o campo nome e passar a enviar nele um objeto com partes",
+     "Enviar os dois campos por um tempo e avisar quando o antigo sai"
+    ],
+    "c": 3,
+    "e": [
+     "Nem todo mundo atualiza no mesmo dia. Quem ficou na versão antiga veria o nome vazio.",
+     "A documentação ajuda quem programa, mas não muda o app já instalado.",
+     "O nome é o mesmo, mas o formato mudou. O app antigo espera texto e quebra igual.",
+     "As versões antigas seguem funcionando enquanto as novas migram. Depois, com o uso medido, o antigo pode sair."
+    ],
+    "t": "mudança compatível"
+   }
+  ],
+  "reforco": {
+   "ideia": "Uma API é o balcão de uma repartição. O formulário é o pedido, o carimbo é o status e a regra do balcão é o contrato. Quem preenche errado recebe a folha de volta com o campo marcado. Quem não tem autorização ouve não. E ninguém muda o formulário sem avisar.",
+   "exemplo": "Pedido: POST /clientes com {\"email\": \"\"}. Resposta útil: 422 com {\"campo\": \"email\", \"erro\": \"Preencha o e-mail.\"}. Resposta inútil: 500 com \"Erro interno\". Na primeira, quem chamou sabe o que corrigir.",
+   "exercicio": "Escolha uma rota sua que grava dados. Envie quatro pedidos: um certo, um sem campo obrigatório, um com tipo errado e um repetido. Anote o status e a mensagem de cada um e corrija o que não ajudar.",
+   "confere": "Nenhum dos quatro devolve 500, e outra pessoa sabe o que corrigir lendo só a resposta."
+  }
+ },
+ "node": {
+  "niveis": [
+   "Roda um servidor pronto, muda uma rota e diz o que a mensagem de erro do terminal indica.",
+   "Cria uma API com validação, banco e configuração fora do código e corrige falhas lendo os registros.",
+   "Entrega um serviço publicado, com testes e tratamento de falhas, e explica como ele se comporta sob carga.",
+   "Assume um serviço em aberto, decide a organização e responde à revisão de outra pessoa."
+  ],
+  "perguntas": [
+   {
+    "id": "node-1",
+    "n": 1,
+    "q": "Você clonou um projeto e rodou node servidor.js. Apareceu: Cannot find module 'express'. O package.json lista o express. O que fazer?",
+    "o": [
+     "Instalar o Node.js de novo no computador",
+     "Rodar npm install na pasta do projeto",
+     "Apagar a linha que importa o express",
+     "Baixar o express e pôr ao lado do servidor.js"
+    ],
+    "c": 1,
+    "e": [
+     "O Node funcionou: foi ele quem mostrou o erro. O que falta é uma biblioteca do projeto.",
+     "A pasta node_modules não vai para o Git. O npm install lê o package.json e baixa o que falta.",
+     "O servidor depende dele. Sem a linha, o erro só muda de lugar.",
+     "Ele também depende de outras bibliotecas. O npm resolve tudo isso na versão certa."
+    ],
+    "t": "instalar dependências"
+   },
+   {
+    "id": "node-2",
+    "n": 1,
+    "q": "Ao iniciar o servidor, aparece: Error: listen EADDRINUSE: address already in use :::3000. O que isso quer dizer?",
+    "o": [
+     "A porta 3000 é proibida e exige administrador",
+     "O endereço do site foi digitado errado no navegador",
+     "Outro programa já está usando a porta 3000",
+     "O computador está sem internet para abrir a porta"
+    ],
+    "c": 2,
+    "e": [
+     "A mensagem seria outra, EACCES, comum em portas abaixo de 1024.",
+     "O erro acontece ao iniciar o servidor, antes de qualquer visita.",
+     "Muitas vezes é o seu próprio servidor em outro terminal. Encerre o antigo ou use outra porta.",
+     "Um servidor local não precisa de internet. A porta é do próprio computador."
+    ],
+    "t": "porta ocupada"
+   },
+   {
+    "id": "node-3",
+    "n": 1,
+    "q": "Em uma API com Express, o POST chega com JSON e o cabeçalho certo, mas req.body vem undefined. O que faltou?",
+    "o": [
+     "Chamar app.use(express.json()) antes das rotas",
+     "Trocar req.body por req.params na rota",
+     "Usar JSON.parse(req.body) dentro da rota",
+     "Mudar a rota de POST para GET"
+    ],
+    "c": 0,
+    "e": [
+     "O Express não lê o corpo sozinho. Esse passo lê o JSON e preenche req.body.",
+     "O params traz partes do endereço, como o id em /pedidos/:id. O JSON não passa por ali.",
+     "O corpo ainda não foi lido, então não há texto para converter. O JSON.parse daria erro.",
+     "GET não costuma levar corpo. Você perderia os dados no caminho."
+    ],
+    "t": "corpo do pedido"
+   },
+   {
+    "id": "node-4",
+    "n": 2,
+    "q": "Para um id que não existe, esta rota nunca devolve 404: const usuario = buscarUsuario(id); if (!usuario) return res.sendStatus(404). A função buscarUsuario é async. Por quê?",
+    "o": [
+     "O id chega como texto e nunca é igual ao número do banco",
+     "O sendStatus(404) só funciona se vier depois de um throw",
+     "O if deveria comparar com null no lugar de usar a negação",
+     "Sem await, usuario é uma promessa, que nunca conta como vazia"
+    ],
+    "c": 3,
+    "e": [
+     "Isso pode acontecer em outras buscas, mas daria sempre 404, o contrário do que se vê.",
+     "Ele responde na hora em que é chamado. O problema é que o código nunca chega ali.",
+     "A promessa também não é null. A comparação falharia do mesmo jeito.",
+     "Uma promessa é um objeto, e todo objeto passa como verdadeiro. Com await, vem o usuário ou undefined."
+    ],
+    "t": "promessa sem await"
+   },
+   {
+    "id": "node-5",
+    "n": 2,
+    "q": "O login monta a consulta assim: `SELECT * FROM usuarios WHERE email = '${email}'`. Qual é a correção?",
+    "o": [
+     "Apagar aspas e ponto e vírgula do email antes de montar o SQL",
+     "Validar o email só no formulário, antes de enviar o pedido",
+     "Guardar o texto do SQL em uma variável antes de executar",
+     "Usar $1 no SQL e enviar o email separado, como parâmetro"
+    ],
+    "c": 3,
+    "e": [
+     "Sempre sobra um caso esquecido, e nomes como D'Ávila passam a falhar.",
+     "Dá para chamar a API sem passar pelo formulário. A proteção precisa estar no servidor.",
+     "O texto final é o mesmo, com o valor misturado ao comando.",
+     "O banco recebe o comando e o valor em separado. Nada do que a pessoa digitar vira comando."
+    ],
+    "t": "consulta com parâmetros"
+   },
+   {
+    "id": "node-6",
+    "n": 2,
+    "q": "Uma rota lê um relatório de 1 GB com fs.readFile e só depois responde. Com alguns downloads juntos, a memória acaba. O que muda?",
+    "o": [
+     "Enviar em pedaços, ligando fs.createReadStream à resposta",
+     "Trocar por fs.readFileSync, que lê sem usar promessa",
+     "Pôr await na frente da leitura para liberar a memória",
+     "Converter o arquivo para JSON antes de enviar a resposta"
+    ],
+    "c": 0,
+    "e": [
+     "Só um pedaço pequeno fica na memória por vez, seja qual for o tamanho do arquivo.",
+     "O arquivo inteiro continua indo para a memória, e o servidor ainda para de atender durante a leitura.",
+     "O await organiza a espera. O conteúdo de 1 GB continua inteiro na memória.",
+     "Seria preciso ler tudo e ainda montar outra cópia. O consumo sobe."
+    ],
+    "t": "arquivos grandes"
+   }
+  ],
+  "reforco": {
+   "ideia": "Um servidor Node é um garçom muito ágil. Ele anota o pedido, passa para a cozinha e já atende outra mesa. Dá certo enquanto ele só anota e entrega. Se tiver de carregar a geladeira sozinho, que é ler um arquivo enorme de uma vez, todas as mesas esperam.",
+   "exemplo": "Em pedaços: import { pipeline } from \"node:stream/promises\"; e, na rota, await pipeline(fs.createReadStream(\"relatorio.csv\"), res). O arquivo passa aos poucos. Se der erro no meio, o pipeline avisa e fecha o que ficou aberto.",
+   "exercicio": "Em uma API sua, escolha uma rota que busca por id. Teste com um id que existe, um que não existe e o texto abc. Leia o terminal a cada pedido e corrija o que devolver 500.",
+   "confere": "As respostas são 200, 404 e um 4xx com explicação. O servidor continua no ar, e nenhuma chamada async da rota ficou sem await."
+  }
+ },
+ "java": {
+  "niveis": [
+   "Lê uma classe, explica o que são atributos e métodos e corrige erros simples apontados pelo compilador.",
+   "Modela um problema pequeno com classes e coleções, trata exceções e escreve testes com JUnit.",
+   "Constrói um programa com várias classes, separa responsabilidades e explica por que usou cada interface e coleção.",
+   "Modela um domínio aberto e melhora o desenho depois da revisão de outra pessoa."
+  ],
+  "perguntas": [
+   {
+    "id": "java-1",
+    "n": 1,
+    "q": "O usuário digita sim, o Scanner lê com nextLine(), e resposta == \"sim\" dá false. O que corrige?",
+    "o": [
+     "Usar \"sim\".equals(resposta)",
+     "Usar resposta = \"sim\" no if",
+     "Declarar resposta como final",
+     "Usar resposta === \"sim\""
+    ],
+    "c": 0,
+    "e": [
+     "Em objetos, == pergunta se são o mesmo objeto. O equals compara o conteúdo, e nesta ordem ainda aguenta um null.",
+     "Um sinal só guarda valor, não compara. Com texto, o código nem compila.",
+     "O final impede trocar o valor da variável. A comparação continua olhando para o objeto.",
+     "Esse operador é do JavaScript. Em Java, não compila."
+    ],
+    "t": "comparar textos"
+   },
+   {
+    "id": "java-2",
+    "n": 1,
+    "q": "int soma = 7; double media = soma / 2; mostra 3.0. Por que não 3.5?",
+    "o": [
+     "O double arredonda para baixo quando a conta termina em meio",
+     "O println corta as casas decimais ao mostrar um double",
+     "Faltou declarar media como float, que aceita casas decimais",
+     "A conta é feita entre inteiros, e só depois vira double"
+    ],
+    "c": 3,
+    "e": [
+     "O double guarda 3.5 sem problema. O meio foi perdido antes de chegar nele.",
+     "Ele mostrou 3.0, com casa decimal. O valor guardado já era esse.",
+     "O double também aceita, e com mais precisão. O tipo da soma é que decide a divisão.",
+     "7 / 2 entre inteiros dá 3. Com soma / 2.0, a conta já acontece com casas decimais."
+    ],
+    "t": "divisão de inteiros"
+   },
+   {
+    "id": "java-3",
+    "n": 1,
+    "q": "Em outra classe, alguém escreveu conta.saldo = -500, e o sistema aceitou. Como impedir isso?",
+    "o": [
+     "Deixar saldo static, para todas as contas terem a mesma regra",
+     "Deixar saldo private e mudar só por métodos que conferem",
+     "Escrever um comentário no saldo avisando para não usar negativo",
+     "Criar um setSaldo público que só guarda o valor recebido"
+    ],
+    "c": 1,
+    "e": [
+     "Com static, todas as contas dividiriam um saldo só, e ele continuaria aberto.",
+     "A regra fica em um lugar só. Quem quiser sacar chama sacar(valor), que pode recusar.",
+     "O compilador ignora comentários. Basta uma pessoa não ler.",
+     "O caminho ficou mais longo, mas setSaldo(-500) passa do mesmo jeito."
+    ],
+    "t": "encapsulamento"
+   },
+   {
+    "id": "java-4",
+    "n": 2,
+    "q": "Um HashSet guarda objetos da classe Produto, que só tem atributos e construtor. contains(new Produto(\"A1\")) dá false, mesmo com um igual lá dentro. O que falta?",
+    "o": [
+     "Escrever um toString que mostre o código do produto",
+     "Ordenar o HashSet antes de chamar o contains",
+     "Escrever equals e hashCode com base no código do produto",
+     "Escrever só o equals, porque o hashCode é automático"
+    ],
+    "c": 2,
+    "e": [
+     "O toString serve para exibir. O HashSet não olha para ele ao procurar.",
+     "O HashSet não tem ordem definida, e a busca dele não depende disso.",
+     "Sem eles, cada objeto só é igual a si mesmo. Um record já traz os dois prontos.",
+     "O hashCode automático varia de objeto para objeto. O conjunto procuraria no lugar errado."
+    ],
+    "t": "equals e hashCode"
+   },
+   {
+    "id": "java-5",
+    "n": 2,
+    "q": "Um for (Pedido p : pedidos) remove os cancelados com pedidos.remove(p) e termina em ConcurrentModificationException. Qual é a saída mais simples?",
+    "o": [
+     "pedidos.removeIf(p -> p.cancelado())",
+     "Pôr um try/catch vazio em volta do for",
+     "Declarar a lista como final antes do for",
+     "Trocar o ArrayList por um LinkedList"
+    ],
+    "c": 0,
+    "e": [
+     "A própria lista cuida da remoção com segurança, e a linha diz o que faz.",
+     "O erro some, mas a repetição para no meio, e alguns cancelados podem ficar na lista.",
+     "O final impede trocar a lista por outra. O conteúdo continua mudando durante a repetição.",
+     "O LinkedList também percebe a mudança no meio da repetição e lança a mesma exceção."
+    ],
+    "t": "remover durante a repetição"
+   },
+   {
+    "id": "java-6",
+    "n": 2,
+    "q": "Um relatório sai incompleto, sem erro nenhum. No código há catch (Exception e) { }. O que você muda?",
+    "o": [
+     "Trocar Exception por Throwable, para não escapar nenhum erro",
+     "Pôr um return null dentro do catch, para indicar que falhou",
+     "Pegar só a exceção esperada e registrar ou repassar a causa",
+     "Aumentar o bloco try, para cobrir também a gravação do arquivo"
+    ],
+    "c": 2,
+    "e": [
+     "Esconderia ainda mais, até falta de memória. O relatório seguiria incompleto e calado.",
+     "Quem chama recebe null sem saber o motivo, e o erro aparece longe da causa.",
+     "A falha volta a aparecer, com a causa junto. O que você não esperava também deixa de ficar escondido.",
+     "Mais código passa a falhar em silêncio. O problema é o catch vazio."
+    ],
+    "t": "exceção engolida"
+   }
+  ],
+  "reforco": {
+   "ideia": "Uma classe é como um caixa eletrônico. O dinheiro fica trancado, e você só mexe nele pelos botões. Cada botão confere as regras antes de agir. Se o cofre ficasse aberto na calçada, qualquer um mudaria o saldo, e ninguém saberia quem foi.",
+   "exemplo": "private int saldo; public void sacar(int valor) { if (valor <= 0 || valor > saldo) throw new IllegalArgumentException(\"Valor inválido: \" + valor); saldo -= valor; } O saldo só muda aqui, e um valor ruim é recusado com motivo.",
+   "exercicio": "Crie um record Produto com codigo e nome e uma classe Estoque que usa um Map. Escreva entrada, saída e consulta. A saída maior que o estoque deve lançar uma exceção com mensagem clara. Escreva três testes.",
+   "confere": "Os três testes passam. Se você apagar a verificação da saída, pelo menos um deles falha."
+  }
+ },
+ "spring": {
+  "niveis": [
+   "Roda uma aplicação Spring Boot pronta, aponta controller, service e repository e acrescenta uma rota simples.",
+   "Cria uma API com banco e validação, devolve erros claros e testa o serviço e a rota.",
+   "Entrega uma API completa, com transações, acesso controlado e testes, e explica o caminho de um pedido até o banco.",
+   "Decide a organização de um serviço novo e ajusta depois da revisão de outra pessoa."
+  ],
+  "perguntas": [
+   {
+    "id": "spring-1",
+    "n": 1,
+    "q": "A regra \"desconto de no máximo 20%\" vale para o site, para o app e para uma importação de planilha. Onde ela deve ficar?",
+    "o": [
+     "Em cada controller, antes de chamar o restante do código",
+     "No repository, dentro da consulta que busca os produtos",
+     "Em um método do service, usado pelas três entradas",
+     "No JavaScript da página, para a pessoa ver o limite na hora"
+    ],
+    "c": 2,
+    "e": [
+     "A regra se repete. Um dia alguém muda em dois lugares e esquece o terceiro.",
+     "O repository cuida de ler e gravar. Misturar regra ali esconde a decisão no meio do SQL.",
+     "A regra fica em um lugar só e vale para qualquer caminho até ela. Também é fácil de testar sem abrir a web.",
+     "Mostrar cedo é bom, mas a importação e o app não passam pela página."
+    ],
+    "t": "camadas"
+   },
+   {
+    "id": "spring-2",
+    "n": 1,
+    "q": "A aplicação não sobe e avisa: required a bean of type 'PedidoService' that could not be found. A classe existe, no pacote certo, e recebe um repository pelo construtor. O que falta?",
+    "o": [
+     "Criar com new PedidoService(null) no controller",
+     "Anotar a classe PedidoService com @Entity",
+     "Trocar @RestController por @Component",
+     "Anotar a classe PedidoService com @Service"
+    ],
+    "c": 3,
+    "e": [
+     "A aplicação até sobe, mas o repository fica nulo, e a primeira consulta quebra.",
+     "@Entity marca o que vira tabela no banco. O Spring não entrega entidades como serviço.",
+     "O problema está na outra classe. E o controller deixaria de atender às rotas.",
+     "A anotação diz ao Spring para criar esse objeto e entregar a quem precisa dele."
+    ],
+    "t": "componente não encontrado"
+   },
+   {
+    "id": "spring-3",
+    "n": 1,
+    "q": "GET /usuarios/7 devolve a entidade Usuario inteira, e a resposta mostra o campo senhaHash. Qual é a correção mais segura?",
+    "o": [
+     "Devolver um record só com os campos que podem sair",
+     "Avisar o time do site para não mostrar esse campo na tela",
+     "Mudar o nome do campo para algo que ninguém reconheça",
+     "Chamar usuario.setSenhaHash(null) antes de devolver a entidade"
+    ],
+    "c": 0,
+    "e": [
+     "Você escolhe o que mostrar. Um campo novo na entidade não vaza sozinho depois.",
+     "O dado já saiu do servidor. Qualquer pessoa vê a resposta nas ferramentas do navegador.",
+     "O valor continua exposto. Trocar o nome não protege nada.",
+     "Se a entidade ainda estiver ligada ao banco, o null pode ser gravado e apagar a senha."
+    ],
+    "t": "dados expostos"
+   },
+   {
+    "id": "spring-4",
+    "n": 2,
+    "q": "O record de entrada tem @NotBlank no nome, a dependência de validação está no projeto, mas um nome vazio é aceito e salvo. O que falta na rota?",
+    "o": [
+     "@NotBlank também no nome do método",
+     "@Valid ao lado de @RequestBody",
+     "@Autowired ao lado de @RequestBody",
+     "@Transactional em cima do método"
+    ],
+    "c": 1,
+    "e": [
+     "A anotação vale para textos. No método da rota, ela não confere o corpo do pedido.",
+     "As regras estão escritas, mas alguém precisa mandar conferir. Com @Valid, o nome vazio recebe 400.",
+     "@Autowired pede um objeto ao Spring. Os dados aqui vêm de quem chamou a API.",
+     "Transação cuida de gravar tudo ou nada. Um nome vazio seria gravado sem reclamação."
+    ],
+    "t": "validação da entrada"
+   },
+   {
+    "id": "spring-5",
+    "n": 2,
+    "q": "A transferência tira o valor da conta A e, antes de pôr na conta B, falha com uma RuntimeException. A conta A ficou sem o dinheiro. O que resolve?",
+    "o": [
+     "@Transactional em cada save, um para a conta A e outro para a B",
+     "@Transactional no método do service que faz as duas gravações",
+     "Inverter a ordem: pôr na conta B e só depois tirar da conta A",
+     "Um try/catch que ignora a falha e devolve 200 para o cliente"
+    ],
+    "c": 1,
+    "e": [
+     "Cada gravação vira uma transação própria. A primeira já foi confirmada quando a segunda falha.",
+     "As duas gravações valem juntas. Se uma RuntimeException sai do método, o banco desfaz a primeira.",
+     "Se falhar no meio, a conta B ganha um dinheiro que não saiu de lugar nenhum.",
+     "O dinheiro continua sumido, e agora ninguém é avisado."
+    ],
+    "t": "transação"
+   },
+   {
+    "id": "spring-6",
+    "n": 2,
+    "q": "Você quer provar que a rota de cadastro devolve 400 com nome vazio, em um teste rápido e sem banco. Qual teste serve?",
+    "o": [
+     "Um teste que chama controller.criar(dados) direto",
+     "@DataJpaTest com o repository e um banco em memória",
+     "Um teste que confere se dados.nome() está vazio",
+     "@WebMvcTest com MockMvc e o service simulado"
+    ],
+    "c": 3,
+    "e": [
+     "A validação acontece antes do método, na parte web. Chamando direto, ela não roda.",
+     "Testa gravação e consulta. Não há rota nem código de status nesse teste.",
+     "Mostra que o record guarda o que recebeu, e nada sobre o que a rota responde.",
+     "Sobe só a parte web, com a leitura do JSON e a validação. O pedido passa pelo caminho real da rota."
+    ],
+    "t": "teste da rota"
+   }
+  ],
+  "reforco": {
+   "ideia": "Pense em um restaurante. O controller é quem anota o pedido e traz o prato. O service é a cozinha, onde ficam as receitas e as regras. O repository é a despensa. O garçom não cozinha, e a despensa não decide o cardápio. O Spring é o gerente que põe cada um no seu posto.",
+   "exemplo": "@PostMapping(\"/clientes\") ResponseEntity<Cliente> criar(@Valid @RequestBody NovoCliente dados) { return ResponseEntity.status(201).body(service.criar(dados)); } O controller recebe e responde. A validação roda antes, e a regra mora no service.",
+   "exercicio": "Escolha uma rota de cadastro sua. Desenhe o caminho do pedido em cinco passos, até o banco. Depois, envie um nome vazio e escreva um teste com MockMvc que espera 400.",
+   "confere": "O teste passa com @Valid e falha quando você tira a anotação. Se não falhar, ele não está testando a validação."
+  }
+ },
+ "arquitetura": {
+  "niveis": [
+   "Desenha as partes de um sistema pequeno e explica o que cada uma faz e com quem conversa.",
+   "Estima o volume, compara duas alternativas para um problema conhecido e diz o que perde em cada uma.",
+   "Projeta um sistema com várias partes, registra as decisões e mostra o que acontece quando uma delas falha.",
+   "Conduz uma decisão aberta, ouve a crítica de outra pessoa experiente e revisa o registro."
+  ],
+  "perguntas": [
+   {
+    "id": "arquitetura-1",
+    "n": 1,
+    "q": "A loja guarda os produtos em cache por 10 minutos. Um preço foi corrigido, e o site ainda mostra o antigo. O que explica isso?",
+    "o": [
+     "O banco perdeu a alteração do preço",
+     "A cópia no cache ainda não venceu",
+     "O cache deixou a página mais lenta",
+     "O servidor precisa de mais memória"
+    ],
+    "c": 1,
+    "e": [
+     "O banco pode estar certo. O site nem perguntou a ele, porque tinha a cópia.",
+     "O cache troca um pouco de atraso por velocidade. Se preço não pode atrasar, a correção precisa apagar a cópia.",
+     "Lentidão é outra coisa. A página pode ter aparecido rápido, com o dado velho.",
+     "Mais memória guarda mais cópias. Não muda a hora em que elas vencem."
+    ],
+    "t": "dado em cache"
+   },
+   {
+    "id": "arquitetura-2",
+    "n": 1,
+    "q": "Um sistema recebe 100 mil pedidos por dia. Quanto dá, em média, por segundo?",
+    "o": [
+     "Pouco mais de 1",
+     "Perto de 70",
+     "Perto de 4.200",
+     "Cerca de 1.200"
+    ],
+    "c": 0,
+    "e": [
+     "Um dia tem 86.400 segundos, e 100.000 dividido por isso dá cerca de 1,2. O pico será maior, mas a ordem de grandeza ajuda a decidir.",
+     "Esse é o valor por minuto: 100.000 dividido por 1.440. Falta dividir por 60.",
+     "Esse é o valor por hora: 100.000 dividido por 24. Por segundo é bem menos.",
+     "A conta passou mil vezes do ponto: 1,2 por segundo virou 1.200."
+    ],
+    "t": "estimativa de volume"
+   },
+   {
+    "id": "arquitetura-3",
+    "n": 1,
+    "q": "A cada seis meses, alguém pergunta por que o time usa um banco relacional, e a discussão recomeça. O que evita isso?",
+    "o": [
+     "Uma regra que proíba discutir decisões que o time já tomou",
+     "Um diagrama com todas as tabelas e colunas do banco atual",
+     "Uma página com o contexto, as opções, a escolha e o que se perdeu",
+     "Uma lista das vantagens do banco, tirada do site do fabricante"
+    ],
+    "c": 2,
+    "e": [
+     "Decisão pode envelhecer. Sem o motivo registrado, ninguém sabe se ela ainda vale.",
+     "Mostra o que existe, mas não por que foi escolhido nem o que foi descartado.",
+     "Quem chega entende o motivo da época e percebe se o contexto mudou, que é quando vale rediscutir.",
+     "Só há elogios, e nada sobre o caso do time ou sobre o que se perdeu com a escolha."
+    ],
+    "t": "registro de decisão"
+   },
+   {
+    "id": "arquitetura-4",
+    "n": 2,
+    "q": "O cadastro demora 8 segundos porque espera o serviço de e-mail enviar as boas-vindas. O que você propõe?",
+    "o": [
+     "Pôr mais servidores para dividir os cadastros entre eles",
+     "Enviar o e-mail antes de salvar o cadastro",
+     "Guardar em cache a resposta do serviço de e-mail",
+     "Salvar, pôr o e-mail em uma fila e responder na hora"
+    ],
+    "c": 3,
+    "e": [
+     "Cada cadastro continuaria esperando os mesmos 8 segundos pelo e-mail.",
+     "A espera é a mesma. E, se a gravação falhar, a pessoa recebe boas-vindas sem ter conta.",
+     "Cada e-mail é um envio novo. Não há resposta repetida para aproveitar.",
+     "A pessoa não depende do e-mail para seguir. Outro processo envia e tenta de novo se falhar."
+    ],
+    "t": "trabalho em fila"
+   },
+   {
+    "id": "arquitetura-5",
+    "n": 2,
+    "q": "O sistema passou a ter dois servidores, com os pedidos divididos entre eles. Agora as pessoas são desconectadas do nada. A sessão fica na memória de cada servidor. O que corrige a causa?",
+    "o": [
+     "Aumentar o tempo de validade da sessão nos dois servidores",
+     "Guardar as sessões em um lugar que os dois consultam",
+     "Pôr um terceiro servidor para diminuir a carga de cada um",
+     "Pedir para a pessoa entrar de novo quando a sessão não for achada"
+    ],
+    "c": 1,
+    "e": [
+     "A sessão não venceu. Ela só existe no servidor em que a pessoa entrou.",
+     "Assim, tanto faz quem atende. E um servidor pode reiniciar sem desconectar ninguém.",
+     "A chance de cair em um servidor que não conhece a pessoa fica maior.",
+     "É o que já acontece hoje, só que com aviso. O incômodo continua."
+    ],
+    "t": "sessão compartilhada"
+   },
+   {
+    "id": "arquitetura-6",
+    "n": 2,
+    "q": "O serviço que calcula o frete parou de responder, e a loja inteira travou, até quem só olhava produtos. O que faltou no projeto?",
+    "o": [
+     "Tempo limite bem maior, para dar chance de o frete responder",
+     "Repetir a chamada sem parar até o serviço de frete voltar",
+     "Tempo limite curto na chamada e um plano para quando ela falha",
+     "Um servidor mais potente para a loja, com o dobro de memória"
+    ],
+    "c": 2,
+    "e": [
+     "Mais pedidos ficariam presos esperando, e a loja travaria mais depressa.",
+     "A loja continua presa, e o serviço de frete recebe ainda mais carga quando tenta se levantar.",
+     "A loja desiste logo, avisa ou usa um valor combinado, e o resto segue. Sem limite, as esperas se acumulam e ocupam tudo.",
+     "A máquina aguentaria um pouco mais de espera, mas a causa é esperar por quem não responde."
+    ],
+    "t": "falha de dependência"
+   }
+  ],
+  "reforco": {
+   "ideia": "Arquitetura é como planejar a cozinha de uma lanchonete. Uma chapa só é barata e basta no começo. Duas chapas atendem mais, mas pedem mais gente e mais limpeza. Não há cozinha perfeita: há a que serve ao movimento de hoje e ao que você aceita perder.",
+   "exemplo": "Decisão: enviar e-mails por fila. Contexto: o cadastro esperava 8 segundos. Opções: envio direto ou fila. Escolha: fila. Ganho: resposta rápida e nova tentativa. Custo: mais uma peça para vigiar, e o e-mail pode chegar minutos depois.",
+   "exercicio": "Escolha um projeto seu e uma decisão que já tomou, como o banco ou a hospedagem. Escreva meia página com contexto, duas opções, escolha, ganho e custo. Estime quantos pedidos por segundo ele recebe.",
+   "confere": "O texto tem pelo menos uma perda real da sua escolha e diz o que faria você mudar de ideia. A conta do volume está escrita."
+  }
+ },
+ "mobile": {
+  "niveis": [
+   "Roda um app pronto no celular, muda textos e telas e explica o que cada componente mostra.",
+   "Cria um app com navegação, lista e dados salvos no aparelho e trata permissão negada e falta de internet.",
+   "Entrega um app usado por outras pessoas, que funciona em aparelhos diferentes, e explica como os dados se sincronizam.",
+   "Planeja um app novo a partir de um problema real e ajusta depois da revisão de outra pessoa."
+  ],
+  "perguntas": [
+   {
+    "id": "mobile-1",
+    "n": 1,
+    "q": "No celular de um amigo, o título do seu app fica embaixo do recorte da câmera. No seu, aparece bem. O que usar?",
+    "o": [
+     "Um paddingTop de 40, que afasta o título em todos os aparelhos",
+     "Uma letra menor no título, para caber ao lado da câmera",
+     "Uma lista de modelos com recorte, cada um com o seu espaço",
+     "A área segura, que informa o espaço livre em cada aparelho"
+    ],
+    "c": 3,
+    "e": [
+     "Resolve em um modelo e sobra ou falta em outro.",
+     "O texto continua por baixo do recorte e ainda fica difícil de ler.",
+     "Todo mês sai aparelho novo. A lista já nasce velha.",
+     "Cada modelo tem recortes e barras diferentes. A área segura traz a medida certa para aquele celular."
+    ],
+    "t": "área segura"
+   },
+   {
+    "id": "mobile-2",
+    "n": 1,
+    "q": "A tela mostra 2 mil contatos com map dentro de um ScrollView, demora a abrir e trava ao rolar. O que usar no React Native?",
+    "o": [
+     "Dois ScrollView, com mil contatos em cada um",
+     "Uma View comum no lugar do ScrollView",
+     "FlatList, que monta só os itens perto da tela",
+     "Um setTimeout para mostrar a lista mais tarde"
+    ],
+    "c": 2,
+    "e": [
+     "A quantidade montada é a mesma, e a tela fica mais confusa.",
+     "Os 2 mil continuam sendo montados, e agora nem dá para rolar.",
+     "O ScrollView monta todos os 2 mil de uma vez. A FlatList monta conforme a pessoa rola.",
+     "A espera só começa depois. Montar os 2 mil itens trava do mesmo jeito."
+    ],
+    "t": "listas longas"
+   },
+   {
+    "id": "mobile-3",
+    "n": 1,
+    "q": "O app busca dados em http://localhost:3000. A API roda no seu computador, mas no celular, na mesma rede, a busca falha. Por quê?",
+    "o": [
+     "O celular só aceita APIs publicadas na internet",
+     "No celular, localhost é o próprio celular",
+     "A porta 3000 só pode ser usada por navegadores",
+     "O fetch não existe em aplicativos de celular"
+    ],
+    "c": 1,
+    "e": [
+     "Ele acessa endereços da rede local. O que falta é o endereço certo.",
+     "O app procura a API dentro do aparelho. Use o IP do computador na rede, como 192.168.0.12.",
+     "Qualquer programa pode chamar essa porta. O endereço é que está errado.",
+     "O React Native traz o fetch. Ele tentou, mas procurou no lugar errado."
+    ],
+    "t": "endereço local"
+   },
+   {
+    "id": "mobile-4",
+    "n": 2,
+    "q": "Uma agente de saúde preenche uma visita em um lugar sem sinal. Ao tocar em salvar, aparece um erro, e o texto se perde. Como o app deveria funcionar?",
+    "o": [
+     "Gravar no aparelho, marcar como pendente e enviar quando houver rede",
+     "Bloquear o formulário e avisar que é preciso internet para começar",
+     "Repetir o envio por um minuto e, se não der, limpar o formulário",
+     "Guardar o texto no estado da tela até a internet voltar"
+    ],
+    "c": 0,
+    "e": [
+     "O trabalho nunca depende do sinal. A marca de pendente mostra o que ainda não chegou ao servidor.",
+     "Não perde o texto, mas impede o trabalho justamente onde ele acontece.",
+     "Um lugar sem sinal fica assim por horas. O texto se perderia do mesmo jeito.",
+     "O estado vive na memória. Se o app fechar, a visita some."
+    ],
+    "t": "gravação sem internet"
+   },
+   {
+    "id": "mobile-5",
+    "n": 2,
+    "q": "A pessoa negou o acesso à câmera, e o celular não mostra mais a pergunta. Hoje o botão de foto não faz nada. O que o app deve fazer?",
+    "o": [
+     "Explicar para que serve e oferecer ir aos ajustes ou seguir sem foto",
+     "Pedir a permissão de novo a cada toque, até a pessoa aceitar",
+     "Esconder o botão e não dizer nada, para não incomodar a pessoa",
+     "Fechar o app com um aviso de que a câmera é obrigatória"
+    ],
+    "c": 0,
+    "e": [
+     "Depois da recusa definitiva, só a pessoa pode liberar nos ajustes. E o app respeita quem não quer.",
+     "O sistema não mostra mais a pergunta. O botão seguiria parecendo quebrado.",
+     "Quem mudar de ideia não vai saber que a função existe nem como liberar.",
+     "Uma função opcional derrubaria todas as outras."
+    ],
+    "t": "permissão negada"
+   },
+   {
+    "id": "mobile-6",
+    "n": 2,
+    "q": "Onde guardar, em um app com Expo, o token que mantém a pessoa conectada?",
+    "o": [
+     "No AsyncStorage, que é o mais simples de usar",
+     "Em uma constante no código, junto da URL da API",
+     "Em um arquivo de texto, com um nome difícil de achar",
+     "No SecureStore, que guarda o valor cifrado"
+    ],
+    "c": 3,
+    "e": [
+     "Ele guarda sem cifrar. Serve para preferências, como o tema, e não para segredos.",
+     "O código vai para todos os aparelhos e pode ser lido. E o token muda de pessoa para pessoa.",
+     "Nome difícil não protege. Quem alcançar os arquivos do app lê o conteúdo.",
+     "Ele usa o armazenamento protegido do próprio sistema, feito para segredos pequenos."
+    ],
+    "t": "dado sensível no aparelho"
+   }
+  ],
+  "reforco": {
+   "ideia": "Um app de celular é um vendedor de rua, e não um balcão. Ele trabalha com sol, chuva e sem sinal. Por isso leva um caderno: anota a venda na hora e passa para o sistema quando volta. No app, o caderno é o que você grava no aparelho.",
+   "exemplo": "Ao salvar uma visita: 1) grava no aparelho com { id, texto, enviado: false }; 2) mostra \"Salvo neste celular\"; 3) quando há rede, envia e muda enviado para true. Se o envio falhar, a visita continua lá para a próxima tentativa.",
+   "exercicio": "Abra o seu app no celular. Ligue o modo avião e tente fazer a tarefa principal. Feche o app, abra de novo e desligue o modo avião. Anote o que se perdeu e corrija o primeiro ponto.",
+   "confere": "O que você digitou sem internet continua lá depois de fechar o app, e a tela diz se já foi enviado."
+  }
+ },
+ "android": {
+  "niveis": [
+   "Abre um projeto no Android Studio, muda uma tela em Compose e lê o erro principal no Logcat.",
+   "Cria um app com navegação e banco local, mantém o estado ao girar a tela e trabalha fora da thread principal.",
+   "Entrega um app organizado em camadas, com testes, que funciona em versões e tamanhos diferentes, e explica as escolhas.",
+   "Resolve um problema novo com recursos do aparelho e melhora a solução com a revisão de outra pessoa."
+  ],
+  "perguntas": [
+   {
+    "id": "android-1",
+    "n": 1,
+    "q": "Em Kotlin, val apelido: String? pode vir vazio do cadastro, e apelido.length não compila. O que mostra 0 quando não há apelido?",
+    "o": [
+     "apelido?.length ?: 0",
+     "apelido!!.length",
+     "apelido.length()",
+     "apelido?.length"
+    ],
+    "c": 0,
+    "e": [
+     "O ?. só lê o tamanho se houver texto, e o ?: dá o valor para quando não há.",
+     "Compila, mas derruba o app quando o apelido é nulo, que é o caso em questão.",
+     "Continua sem compilar: o texto pode ser nulo e, em Kotlin, length é propriedade, sem parênteses.",
+     "Não quebra, mas o resultado é null, e não 0, quando não há apelido."
+    ],
+    "t": "valor que pode ser nulo"
+   },
+   {
+    "id": "android-2",
+    "n": 1,
+    "q": "O app busca dados na internet e fecha com SecurityException: Permission denied (missing INTERNET permission?). O que falta?",
+    "o": [
+     "Mostrar uma pergunta pedindo internet ao abrir o app",
+     "Declarar a permissão INTERNET no AndroidManifest.xml",
+     "Ligar o Wi-Fi do aparelho e abrir o app mais uma vez",
+     "Pôr a chamada dentro de um try/catch que ignora o erro"
+    ],
+    "c": 1,
+    "e": [
+     "A pergunta existe para câmera, localização e outras. A de internet só precisa ser declarada.",
+     "O sistema só libera a rede a quem declara. Essa permissão não abre pergunta para a pessoa.",
+     "Sem rede, o erro seria outro. Aqui o sistema barrou o app, com ou sem Wi-Fi.",
+     "O app para de fechar, mas os dados nunca chegam."
+    ],
+    "t": "permissão no manifesto"
+   },
+   {
+    "id": "android-3",
+    "n": 1,
+    "q": "Um contador em Compose usa var n by remember { mutableIntStateOf(0) }. Ao girar o celular, ele volta a zero. Qual é a troca mais simples?",
+    "o": [
+     "Tirar o remember e deixar só o mutableIntStateOf",
+     "Usar val no lugar de var na declaração do n",
+     "Pôr o contador em um Text maior, fora da Column",
+     "Usar rememberSaveable no lugar de remember"
+    ],
+    "c": 3,
+    "e": [
+     "O valor voltaria a zero até quando a tela só se redesenha.",
+     "Com val, o n não pode mais receber valor novo, e a contagem deixa de compilar.",
+     "A posição na tela não muda onde o valor é guardado.",
+     "Girar recria a tela, e o remember se perde. O rememberSaveable guarda o valor e devolve depois."
+    ],
+    "t": "estado ao girar a tela"
+   },
+   {
+    "id": "android-4",
+    "n": 2,
+    "q": "Ao abrir a lista, o app fecha com: Cannot access database on the main thread. O banco é o Room. Qual é o caminho?",
+    "o": [
+     "Chamar allowMainThreadQueries() ao criar o banco",
+     "Pôr um Thread.sleep antes da consulta para dar tempo",
+     "Tornar a consulta suspend e chamar no viewModelScope",
+     "Trocar o banco por uma lista guardada em uma variável"
+    ],
+    "c": 2,
+    "e": [
+     "O erro some, mas a tela congela enquanto o banco trabalha. Com mais dados, o sistema avisa que o app não responde.",
+     "Isso para a própria tela, e a consulta continua na thread principal.",
+     "O Room faz a consulta fora da thread principal, e a tela continua respondendo enquanto espera.",
+     "Os dados se perdem quando o app fecha. O problema foi evitado, não resolvido."
+    ],
+    "t": "thread principal"
+   },
+   {
+    "id": "android-5",
+    "n": 2,
+    "q": "Você acrescentou uma coluna a uma tabela do Room e subiu a versão de 1 para 2. Em quem já usava o app, ele fecha ao abrir, pedindo uma migração. O que publicar?",
+    "o": [
+     "A opção que apaga e recria o banco quando a versão muda",
+     "A versão de volta para 1, mantendo a coluna nova na tabela",
+     "Uma Migration de 1 para 2, com o ALTER TABLE da coluna",
+     "Um aviso na loja para a pessoa desinstalar e instalar de novo"
+    ],
+    "c": 2,
+    "e": [
+     "O app abre, mas tudo o que a pessoa salvou só no aparelho se perde.",
+     "O Room compara a estrutura e percebe a diferença. O app continua fechando.",
+     "O banco de quem já usa é ajustado, e os dados ficam. Teste partindo da versão antiga antes de publicar.",
+     "Desinstalar apaga os dados do aparelho, e muita gente nem vai ler o aviso."
+    ],
+    "t": "migração do banco"
+   },
+   {
+    "id": "android-6",
+    "n": 2,
+    "q": "A função da tela chama viewModel.carregar(id) direto no corpo, e o servidor recebe vários pedidos iguais. O que ajustar?",
+    "o": [
+     "Chamar dentro de um if (true) no corpo",
+     "Chamar no fim da função, depois da Column",
+     "Chamar com um delay maior no servidor",
+     "Chamar dentro de LaunchedEffect(id)"
+    ],
+    "c": 3,
+    "e": [
+     "A condição é sempre verdadeira, então a chamada se repete igual.",
+     "O corpo inteiro roda de novo a cada redesenho. A posição dentro dele não importa.",
+     "Os pedidos repetidos continuam saindo e ainda se acumulam.",
+     "O corpo da tela roda de novo a cada redesenho. O LaunchedEffect não acompanha cada redesenho: recomeça se o id mudar ou se a tela for montada de novo."
+    ],
+    "t": "efeito em Compose"
+   }
+  ],
+  "reforco": {
+   "ideia": "A tela do Android é uma lousa que o sistema pode apagar a qualquer momento: ao girar o celular, ao receber uma ligação, ao faltar memória. O que está só na lousa se perde. Anote no caderno o que importa. O rascunho vai no rememberSaveable, e o que precisa durar vai no banco.",
+   "exemplo": "Texto sendo digitado: rememberSaveable, que volta ao girar a tela e se o sistema encerrar o app. Lista carregada: ViewModel, que aguenta girar, mas é buscada de novo se o app for encerrado. Nota salva: Room, que continua lá até desinstalar.",
+   "exercicio": "No seu app, preencha um campo e gire o celular. Depois ative \"Não manter atividades\" nas opções do desenvolvedor, saia do app e volte. Anote o que sumiu nos dois casos e corrija um.",
+   "confere": "O campo continua preenchido nos dois testes, e você sabe dizer onde cada dado está guardado. Desligue a opção no fim."
+  }
+ },
+ "publicaapp": {
+  "niveis": [
+   "Explica as etapas entre o projeto no computador e a loja e gera uma versão de teste para outra pessoa instalar.",
+   "Publica uma versão assinada em um canal de teste, preenche a ficha com verdade e lê os relatórios de erro.",
+   "Publica para o público, solta atualizações aos poucos e corrige o que os relatórios e as avaliações mostram.",
+   "Cuida do lançamento de um app usado por outras pessoas, com um plano revisado para falhas e atualizações."
+  ],
+  "perguntas": [
+   {
+    "id": "publicaapp-1",
+    "n": 1,
+    "q": "Ao enviar uma atualização para a Play Store, o painel recusa e diz que o código da versão já foi usado. O que fazer?",
+    "o": [
+     "Mudar só o versionName, de 1.0 para 1.1",
+     "Renomear o arquivo do pacote e enviar de novo",
+     "Aumentar o versionCode e gerar o pacote de novo",
+     "Criar outro app na loja para receber a versão nova"
+    ],
+    "c": 2,
+    "e": [
+     "O versionName é o texto que a pessoa vê. A loja compara o versionCode.",
+     "A loja lê o número dentro do pacote. O nome do arquivo não conta.",
+     "Cada envio precisa de um número maior que o anterior. É por ele que a loja sabe qual é o mais novo.",
+     "Quem já instalou não receberia a atualização, e as avaliações ficariam para trás."
+    ],
+    "t": "número da versão"
+   },
+   {
+    "id": "publicaapp-2",
+    "n": 1,
+    "q": "A Play Store recusou o arquivo e avisou que ele foi assinado em modo de depuração. O que isso quer dizer?",
+    "o": [
+     "O app tem erros no código, e a loja encontrou todos na revisão",
+     "O celular usado no desenvolvimento precisa sair do modo de desenvolvedor",
+     "A conta da loja ainda está em teste e precisa de um plano pago",
+     "Foi enviada a versão de teste, e falta gerar a de lançamento, assinada"
+    ],
+    "c": 3,
+    "e": [
+     "A recusa é sobre a assinatura do arquivo. A loja não listou nenhum defeito do código.",
+     "Essa opção é do seu aparelho e não vai dentro do pacote enviado.",
+     "O aviso fala do arquivo, e não da conta.",
+     "A chave de depuração é criada pela ferramenta e não identifica você. A versão de lançamento usa a sua chave de envio."
+    ],
+    "t": "pacote de lançamento"
+   },
+   {
+    "id": "publicaapp-3",
+    "n": 1,
+    "q": "O seu app não pede cadastro, mas usa uma biblioteca de anúncios que coleta o identificador do aparelho. Como preencher a seção de segurança dos dados?",
+    "o": [
+     "Dizer que não coleta, porque não há cadastro",
+     "Dizer que não coleta, porque o código é de outra empresa",
+     "Declarar também o que a biblioteca coleta",
+     "Deixar para declarar depois, se alguém reclamar"
+    ],
+    "c": 2,
+    "e": [
+     "Coleta não é só cadastro. O identificador sai do aparelho por meio do seu app.",
+     "Para a pessoa e para a loja, foi o seu app que enviou o dado.",
+     "Quem publica responde pelo app inteiro, com as bibliotecas. A documentação delas costuma dizer o que é coletado.",
+     "A declaração é exigida na publicação. Informação falsa pode tirar o app do ar."
+    ],
+    "t": "dados coletados"
+   },
+   {
+    "id": "publicaapp-4",
+    "n": 2,
+    "q": "A atualização mexeu no pagamento e passou nos testes. O app tem 50 mil pessoas. Qual é o jeito mais prudente de publicar?",
+    "o": [
+     "Liberar para uma parte pequena, olhar os erros e ampliar",
+     "Liberar para todas, já que passou nos testes do time",
+     "Liberar para todas de madrugada, quando há menos uso",
+     "Liberar só depois de um mês sem nenhuma mudança no código"
+    ],
+    "c": 0,
+    "e": [
+     "Se algo escapou, poucas pessoas são afetadas, e dá para parar antes de chegar a todas.",
+     "Os testes não cobrem todos os aparelhos e situações. Um erro atingiria todo mundo de uma vez.",
+     "As pessoas atualizam em horas diferentes. De manhã, o erro estaria em muitos aparelhos.",
+     "Esperar não mostra defeito. O que mostra é o uso, com pouca gente e atenção aos relatórios."
+    ],
+    "t": "lançamento aos poucos"
+   },
+   {
+    "id": "publicaapp-5",
+    "n": 2,
+    "q": "A versão nova chegou a 10% das pessoas e fecha ao abrir em alguns celulares. O que fazer primeiro na Play Store?",
+    "o": [
+     "Enviar de novo o pacote antigo, com o mesmo número de antes",
+     "Pausar o lançamento e preparar uma versão com número maior",
+     "Ampliar para 100% e juntar mais relatórios antes de mexer",
+     "Tirar o app da loja até descobrir a causa da falha"
+    ],
+    "c": 1,
+    "e": [
+     "A loja não aceita um número já usado, e o aparelho não troca uma versão por outra menor.",
+     "A pausa impede que mais gente receba. Quem já atualizou só sai do erro com uma versão mais nova.",
+     "Os relatórios dos 10% já mostram o problema. Ampliar só espalha a falha.",
+     "Quem já tem o app continua com o erro, e pessoas novas perdem até a versão que funcionava."
+    ],
+    "t": "correção após publicar"
+   },
+   {
+    "id": "publicaapp-6",
+    "n": 2,
+    "q": "O app lê a agenda inteira só para a pessoa escolher um amigo e enviar um convite. A revisão da loja questionou a permissão de contatos. Qual é a melhor saída?",
+    "o": [
+     "Usar o seletor de contatos do sistema e tirar a permissão",
+     "Manter a permissão e explicar no texto da ficha da loja",
+     "Pedir a permissão só no segundo uso, depois da revisão",
+     "Manter a permissão e prometer não guardar os contatos"
+    ],
+    "c": 0,
+    "e": [
+     "A pessoa escolhe um contato, e o app recebe só aquele. Não é preciso ver a agenda inteira.",
+     "A explicação não muda o fato de o app ler muito mais do que precisa.",
+     "Isso esconde o pedido de quem revisa. Além de quebrar a regra, engana quem usa.",
+     "O acesso à agenda inteira continua. É melhor não receber do que prometer não usar."
+    ],
+    "t": "permissão mínima"
+   }
+  ],
+  "reforco": {
+   "ideia": "Publicar um app é como distribuir um livro impresso. Depois que sai da gráfica, você não corrige os exemplares que já estão nas casas: imprime outra edição. Por isso se imprime pouco no começo, se ouve os primeiros leitores e se numera cada edição.",
+   "exemplo": "Atualização 1.4 (código 14): 5% das pessoas na segunda. Na quarta, os relatórios não mostram falha nova, e vai para 20%. Na sexta, para todas. Se aparecer uma falha, pausa, corrige e envia a 1.4.1 (código 15).",
+   "exercicio": "Escreva o plano da próxima atualização do seu app em dez linhas: o que mudou, número da versão, quem recebe primeiro, o que você vai olhar, por quanto tempo e o que faz você parar.",
+   "confere": "Outra pessoa consegue seguir o plano sem perguntar nada, e o motivo para parar é um número ou fato que dá para ver."
+  }
+ },
+ "defeitos": {
+  "niveis": [
+   "Repete um defeito seguindo passos e escreve um relato com o esperado e o que aconteceu.",
+   "Cria casos de teste a partir de uma regra, cobre os limites e isola a condição que causa a falha.",
+   "Planeja os testes de uma função inteira por risco, testa a tela e a API e explica o que ficou de fora.",
+   "Define como um time investiga e prioriza defeitos e revisa o plano com outra pessoa."
+  ],
+  "perguntas": [
+   {
+    "id": "defeitos-1",
+    "n": 1,
+    "q": "Um cupom vale para compras de R$ 100,00 a R$ 500,00, incluindo os dois valores. Com só quatro testes, quais têm mais chance de achar um erro?",
+    "o": [
+     "100,01, 200,00, 300,00 e 499,99",
+     "1,00, 50,00, 1.000,00 e 9.999,00",
+     "250,00 em quatro formas de pagamento",
+     "99,99, 100,00, 500,00 e 500,01"
+    ],
+    "c": 3,
+    "e": [
+     "Todos estão dentro da faixa. Se o cupom valer também fora dela, ninguém percebe.",
+     "Todos estão bem fora da faixa. Não dizem se o cupom funciona quando deveria nem testam as bordas.",
+     "A forma de pagamento não faz parte dessa regra. O valor testado é sempre o mesmo.",
+     "O erro costuma morar na borda, como usar maior no lugar de maior ou igual. Estes valores testam os dois lados de cada borda."
+    ],
+    "t": "valores de limite"
+   },
+   {
+    "id": "defeitos-2",
+    "n": 1,
+    "q": "Qual título ajuda mais quem vai consertar?",
+    "o": [
+     "Pagar com cupom vencido abre tela em branco no Android",
+     "Pagamento não funciona, urgente, por favor verificar hoje",
+     "Erro no arquivo de cupons, provavelmente uma data errada",
+     "Tela em branco, conforme conversamos na reunião de ontem"
+    ],
+    "c": 0,
+    "e": [
+     "Diz a ação, a condição, o resultado e onde. Dá para começar a procurar antes de abrir o relato.",
+     "Pagar com cartão, sem cupom, pode estar funcionando. O título não diz em que caso falha.",
+     "É um palpite sobre a causa. Se estiver errado, manda a pessoa procurar no lugar errado.",
+     "Quem não estava na reunião não entende, e daqui a um mês ninguém lembra."
+    ],
+    "t": "título do relato"
+   },
+   {
+    "id": "defeitos-3",
+    "n": 1,
+    "q": "No dia do lançamento, o nome da empresa aparece errado no topo do site. Todas as funções estão normais. Como classificar?",
+    "o": [
+     "Gravidade alta e prioridade baixa",
+     "Gravidade baixa e prioridade alta",
+     "Gravidade alta, porque a prioridade é alta",
+     "Gravidade baixa e, por isso, prioridade baixa"
+    ],
+    "c": 1,
+    "e": [
+     "Seria o caso de uma falha séria em algo que quase ninguém usa. Aqui é o contrário.",
+     "Nada quebra no uso, mas todo mundo vê, no pior dia. Gravidade é o dano técnico, e prioridade é a pressa para corrigir.",
+     "As duas medidas são separadas. Ser urgente não quer dizer que o sistema parou.",
+     "Um erro de texto pode ter pressa. Quem decide a ordem olha também a imagem e a data."
+    ],
+    "t": "gravidade e prioridade"
+   },
+   {
+    "id": "defeitos-4",
+    "n": 2,
+    "q": "Um erro aparece mais ou menos uma vez a cada dez tentativas. Qual é o melhor próximo passo?",
+    "o": [
+     "Fechar o relato, porque o erro não se repete sempre",
+     "Mudar conta, rede e aparelho juntos, para ganhar tempo",
+     "Anotar as condições de cada tentativa e mudar uma por vez",
+     "Repetir os mesmos passos até falhar e enviar a imagem da tela"
+    ],
+    "c": 2,
+    "e": [
+     "Uma em dez é muito para quem usa. Não se repetir sempre é uma pista, e não um motivo para fechar.",
+     "Se o erro sumir, você não sabe qual das três mudanças fez diferença.",
+     "Comparando as que falham com as que passam, surge o padrão: horário, conta, rede, ordem dos passos.",
+     "A imagem prova que existe, mas não diz o que há de diferente quando falha."
+    ],
+    "t": "falha intermitente"
+   },
+   {
+    "id": "defeitos-5",
+    "n": 2,
+    "q": "Na tela, o campo de quantidade não aceita número negativo. O que ainda falta testar sobre essa regra?",
+    "o": [
+     "Se o campo recusa o negativo também em outro navegador",
+     "Se o campo aceita números negativos com casas decimais",
+     "Nada, porque sem a tela não há como enviar um pedido",
+     "Se a API recusa quantidade negativa enviada direto a ela"
+    ],
+    "c": 3,
+    "e": [
+     "Vale conferir, mas ainda é a tela. A regra pode não existir no servidor.",
+     "É mais uma variação da mesma tela, e não responde se o servidor protege o dado.",
+     "Dá para chamar a API com o Postman ou com as ferramentas do navegador.",
+     "A tela é só uma das entradas. Se o servidor não conferir, um pedido montado à mão passa."
+    ],
+    "t": "regra na API"
+   },
+   {
+    "id": "defeitos-6",
+    "n": 2,
+    "q": "O frete é grátis para compras a partir de R$ 200 ou para assinantes. Quais testes cobrem a combinação das duas condições?",
+    "o": [
+     "Dois casos: um com as duas condições e outro sem nenhuma delas",
+     "Os quatro casos: as duas, só a compra, só a assinatura e nenhuma",
+     "Dois casos: compra de R$ 200 e compra de R$ 199, sem assinatura",
+     "Um caso: assinante com compra de R$ 300, que deve ter frete grátis"
+    ],
+    "c": 1,
+    "e": [
+     "Se o código usar \"e\" no lugar de \"ou\", estes dois passam do mesmo jeito.",
+     "Só assim aparece um erro como trocar \"ou\" por \"e\", que passa quando as duas são verdadeiras ou quando nenhuma é.",
+     "Cobre a borda do valor, mas nunca testa a assinatura.",
+     "Ele cumpre as duas condições. Não diz qual delas liberou o frete."
+    ],
+    "t": "combinação de regras"
+   }
+  ],
+  "reforco": {
+   "ideia": "Investigar um defeito é como descobrir qual alimento deu alergia. Se a pessoa corta tudo de uma vez, melhora sem saber por quê. O jeito é anotar o que comeu, tirar um item por vez e comparar. Com software é igual: mude uma condição, repita e anote.",
+   "exemplo": "Regra: senha de 8 a 20 caracteres. Casos: 7 recusa, 8 aceita, 20 aceita, 21 recusa. Relato: \"Cadastro aceita senha com 7 caracteres. Passos: 1, 2, 3. Esperado: aviso de mínimo de 8. Veio: conta criada.\"",
+   "exercicio": "Escolha uma regra com números em um site que você usa, como o limite de caracteres de um campo. Escreva quatro casos nas bordas e execute. Relate o que achar estranho com passos, esperado e o que veio.",
+   "confere": "Uma pessoa que não viu você testar repete o seu relato e chega ao mesmo resultado sem perguntar nada."
+  }
+ },
+ "testeauto": {
+  "niveis": [
+   "Roda uma suíte pronta, diz qual teste falhou e em que passo e altera um teste simples.",
+   "Automatiza um caminho completo, com localizadores estáveis, verificações claras e sem esperas fixas.",
+   "Mantém uma suíte que roda a cada mudança, com dados próprios em cada teste, e explica o que preferiu não automatizar.",
+   "Define a estratégia de automação de um projeto e ajusta depois da revisão de outra pessoa."
+  ],
+  "perguntas": [
+   {
+    "id": "testeauto-1",
+    "n": 1,
+    "q": "Seu teste clica em .btn-x7f3, e toda semana essa classe muda de nome. O botão diz \"Finalizar compra\". Qual localizador do Playwright aguenta melhor?",
+    "o": [
+     "locator('div > div:nth-child(3) > button')",
+     "getByRole('button', { name: 'Finalizar compra' })",
+     "locator('.btn-x7f3, .btn-k2p9, .btn-m4d1')",
+     "locator('button').first()"
+    ],
+    "c": 1,
+    "e": [
+     "Depende da posição na página. Uma caixa a mais no caminho quebra o teste.",
+     "Procura como uma pessoa procuraria: um botão com esse texto. A classe pode mudar à vontade.",
+     "Aceita os nomes que já apareceram, mas não o da semana que vem.",
+     "Pega o primeiro botão da página, seja qual for. Se entrar outro antes, o clique vai para ele."
+    ],
+    "t": "localizador estável"
+   },
+   {
+    "id": "testeauto-2",
+    "n": 1,
+    "q": "Um teste abre a loja, põe um item no carrinho e clica em comprar. Ele passou, mas a compra estava falhando com uma mensagem na tela. O que faltou?",
+    "o": [
+     "Clicar mais devagar, como uma pessoa faria",
+     "Rodar o mesmo teste em mais navegadores",
+     "Conferir se a confirmação do pedido apareceu",
+     "Gravar um vídeo de cada execução do teste"
+    ],
+    "c": 2,
+    "e": [
+     "A velocidade não importa aqui. O teste nem olhou o resultado.",
+     "Ele passaria em todos, com a compra falhando em todos.",
+     "O teste só provou que os cliques aconteceram. Sem verificação, ele não sabe se deu certo.",
+     "O vídeo ajuda depois, se alguém assistir. O teste continuaria dizendo que passou."
+    ],
+    "t": "teste sem verificação"
+   },
+   {
+    "id": "testeauto-3",
+    "n": 1,
+    "q": "O teste usa waitForTimeout(5000) antes de conferir o texto \"Pedido criado\". Às vezes falha, e sempre demora. O que usar?",
+    "o": [
+     "await expect(aviso).toBeVisible()",
+     "waitForTimeout(15000), para garantir",
+     "Um segundo clique, caso o primeiro não pegue",
+     "Nenhuma espera, conferindo na mesma hora"
+    ],
+    "c": 0,
+    "e": [
+     "Ele confere várias vezes até o aviso aparecer ou o tempo acabar. Segue assim que aparece.",
+     "Todo teste demora mais, e um dia lento ainda pode passar dos 15 segundos.",
+     "Pode criar dois pedidos. E o teste segue sem esperar pelo aviso.",
+     "A tela ainda está recebendo a resposta. O teste falharia quase sempre."
+    ],
+    "t": "espera fixa"
+   },
+   {
+    "id": "testeauto-4",
+    "n": 2,
+    "q": "O teste \"editar cliente\" usa o cliente criado pelo teste \"criar cliente\". Sozinho ou em paralelo, ele falha. Qual é a melhor mudança?",
+    "o": [
+     "Fixar a ordem dos testes e desligar a execução em paralelo",
+     "Usar um cliente fixo no banco, compartilhado por todos eles",
+     "Juntar todos os testes de cliente em um só, bem comprido",
+     "Cada teste cria os dados de que precisa antes de começar"
+    ],
+    "c": 3,
+    "e": [
+     "Funciona, mas a suíte fica lenta, e uma falha no primeiro derruba todos os seguintes.",
+     "Dois testes mudam o mesmo cliente ao mesmo tempo e um atrapalha o outro.",
+     "Se falhar no começo, você não fica sabendo do resto, e achar a causa demora mais.",
+     "Assim ele roda sozinho, em qualquer ordem e em paralelo. A criação pode ser pela API, que é rápida."
+    ],
+    "t": "testes independentes"
+   },
+   {
+    "id": "testeauto-5",
+    "n": 2,
+    "q": "Um teste passa na sua máquina e falha de vez em quando na execução automática. O que fazer primeiro?",
+    "o": [
+     "Abrir o rastro da execução que falhou e ver o passo exato",
+     "Configurar cinco novas tentativas, para o teste acabar passando",
+     "Apagar o teste, porque na sua máquina ele sempre passou",
+     "Pôr mais dez segundos de espera em cada passo do teste"
+    ],
+    "c": 0,
+    "e": [
+     "O rastro do Playwright mostra telas, chamadas de rede e o ponto da falha. A causa pode ser o teste ou o próprio sistema.",
+     "Esconde a causa. Se for um erro real que aparece às vezes, ele chega à pessoa usuária.",
+     "Pode ser uma falha que só aparece em máquina mais lenta. Você perderia o aviso.",
+     "Pode mascarar o problema, deixa tudo lento e não diz o que aconteceu."
+    ],
+    "t": "teste instável"
+   },
+   {
+    "id": "testeauto-6",
+    "n": 2,
+    "q": "O teste da compra depende de um serviço de frete de outra empresa, que cai às vezes e reprova a sua mudança. Como tratar?",
+    "o": [
+     "Ignorar qualquer falha do teste nos dias em que o frete cair",
+     "Tirar o teste da compra, já que ele depende de outra empresa",
+     "Simular a resposta do frete e testar a integração real à parte",
+     "Esperar o serviço voltar antes de publicar qualquer mudança"
+    ],
+    "c": 2,
+    "e": [
+     "O time se acostuma a ignorar, e um erro de verdade passa junto.",
+     "A compra é um dos caminhos mais importantes, e ficaria sem proteção.",
+     "O teste da tela fica previsível. A checagem separada avisa se o serviço mudou, sem travar cada alteração.",
+     "O seu trabalho para por causa de um sistema que você não controla."
+    ],
+    "t": "serviço externo no teste"
+   }
+  ],
+  "reforco": {
+   "ideia": "Um teste automático é como um alarme de casa. Se toca com qualquer vento, todos passam a ignorar. Se nunca toca, nem com a porta arrombada, dá uma falsa segurança. O bom alarme toca só quando importa e diz em qual porta foi.",
+   "exemplo": "await page.getByLabel('E-mail').fill('ana@exemplo.com'); await page.getByRole('button', { name: 'Entrar' }).click(); await expect(page.getByText('Olá, Ana')).toBeVisible(); Há ação, ação e verificação, sem espera fixa.",
+   "exercicio": "Pegue um teste seu e estrague o sistema de propósito: mude o texto da confirmação ou faça a rota devolver erro. Rode o teste. Depois, desfaça e rode dez vezes seguidas.",
+   "confere": "O teste falha quando o sistema está estragado, com uma mensagem que aponta o passo, e passa nas dez vezes depois de consertado."
+  }
+ }
+}

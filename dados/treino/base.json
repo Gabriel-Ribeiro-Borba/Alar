@@ -1,0 +1,1562 @@
+{
+  "logica": {
+    "niveis": [
+      "Explica com as próprias palavras o que uma condição e uma repetição fazem e prevê a saída de um trecho curto.",
+      "Resolve no papel um problema conhecido, com condição, repetição e função, e testa com casos de borda.",
+      "Divide um problema maior em partes, escolhe a ordem delas e justifica a divisão.",
+      "Recebe um problema mal definido, propõe uma solução em passos e a melhora depois da revisão de outra pessoa."
+    ],
+    "perguntas": [
+      {
+        "id": "logica-1",
+        "n": 1,
+        "q": "Uma loja dá frete grátis em compras acima de R$ 200 e 10% de desconto no frete acima de R$ 100. O programa testa primeiro \"total maior que 100\" e, só se não for, testa \"total maior que 200\". O que recebe uma compra de R$ 300?",
+        "o": [
+          "Frete grátis, porque 300 passa de 200",
+          "Os dois benefícios, porque 300 atende às duas regras",
+          "Só os 10% de desconto",
+          "Nada, porque uma regra anula a outra"
+        ],
+        "c": 2,
+        "e": [
+          "A regra da loja diz isso, mas o programa não chega ao segundo teste: ele para no primeiro que dá certo.",
+          "Isso aconteceria com dois testes separados. Aqui o segundo só roda se o primeiro falhar.",
+          "300 é maior que 100, então o primeiro caminho já serve e o segundo nem é testado. O teste mais exigente precisa vir antes.",
+          "Condições não se anulam. A primeira é verdadeira, e o programa segue por ela."
+        ],
+        "t": "ordem das condições"
+      },
+      {
+        "id": "logica-2",
+        "n": 1,
+        "q": "Um programa soma as despesas 50, 30 e 20. A linha `total = 0` ficou dentro da repetição, logo antes de somar cada despesa. Quanto ele mostra no fim?",
+        "o": [
+          "20",
+          "100",
+          "0",
+          "50"
+        ],
+        "c": 0,
+        "e": [
+          "A cada volta o total volta a zero, então só sobra a última despesa. O zero deve ficar antes da repetição.",
+          "Seria o certo se `total = 0` rodasse uma vez só. Dentro da repetição, ele apaga a soma a cada volta.",
+          "Depois de zerar, o programa ainda soma a despesa daquela volta. Por isso o fim não é zero.",
+          "50 é o total no fim da primeira volta. As voltas seguintes zeram e somam de novo."
+        ],
+        "t": "acumulador"
+      },
+      {
+        "id": "logica-3",
+        "n": 1,
+        "q": "Um programa começa com x igual a 10. Enquanto x for maior que 0, ele tira 3 de x. Quanto vale x quando ele para?",
+        "o": [
+          "1",
+          "0",
+          "Ele não para, porque x nunca chega a 0",
+          "-2"
+        ],
+        "c": 3,
+        "e": [
+          "1 ainda é maior que 0, então há mais uma volta, e x vira -2.",
+          "x anda de 3 em 3 a partir de 10 e nunca passa pelo 0.",
+          "Seria assim se a condição fosse \"enquanto x for diferente de 0\". Com \"maior que 0\", o -2 encerra.",
+          "x passa por 10, 7, 4, 1 e -2. Só em -2 a condição \"maior que 0\" deixa de valer."
+        ],
+        "t": "condição de parada"
+      },
+      {
+        "id": "logica-4",
+        "n": 2,
+        "q": "Você fez uma função que calcula a média das notas de uma turma e testou com 7, 8 e 9. Funcionou. Qual teste a mais tem mais chance de mostrar um erro?",
+        "o": [
+          "Uma turma com as notas 6, 7 e 8",
+          "Uma turma sem nenhuma nota",
+          "As mesmas notas em outra ordem",
+          "Uma turma com três notas iguais"
+        ],
+        "c": 1,
+        "e": [
+          "É o mesmo tipo de caso que já passou: três notas comuns. Traz pouca informação nova.",
+          "Sem notas, a conta divide por zero. É a situação diferente que o primeiro teste não cobriu.",
+          "A soma não depende da ordem, então o resultado seria o mesmo.",
+          "Notas iguais não mudam o caminho do programa. Ele soma e divide do mesmo jeito."
+        ],
+        "t": "casos de borda"
+      },
+      {
+        "id": "logica-5",
+        "n": 2,
+        "q": "Para achar a maior temperatura da semana, o programa começa com `maior = 0` e troca quando acha um valor acima. Em uma cidade em que só fez frio abaixo de zero, ele responde 0. Qual correção resolve?",
+        "o": [
+          "Começar com -10 no lugar de 0",
+          "Trocar \"maior que\" por \"maior ou igual a\"",
+          "Pular as temperaturas negativas",
+          "Começar com a primeira temperatura da lista"
+        ],
+        "c": 3,
+        "e": [
+          "Só muda o ponto em que falha. Se todas forem menores que -10, a resposta volta a ser inventada.",
+          "Isso muda o que acontece em empates. Um valor negativo continua sem passar de 0.",
+          "O programa ignoraria todos os dados dessa semana e continuaria respondendo 0.",
+          "Assim a comparação parte de um valor que existe nos dados, seja qual for a faixa."
+        ],
+        "t": "valor inicial"
+      },
+      {
+        "id": "logica-6",
+        "n": 2,
+        "q": "Um site barra quem tem menos de 18 anos ou não aceitou os termos. Qual condição libera a entrada?",
+        "o": [
+          "Tem 18 anos ou mais e aceitou os termos",
+          "Tem 18 anos ou mais, ou aceitou os termos",
+          "Tem mais de 18 anos e aceitou os termos",
+          "Não tem menos de 18 anos, ou aceitou os termos"
+        ],
+        "c": 0,
+        "e": [
+          "Se basta um motivo para barrar, só entra quem não tem nenhum dos dois. O \"ou\" vira \"e\" quando a regra se inverte.",
+          "Com \"ou\", uma pessoa de 15 anos que aceitou os termos entraria.",
+          "O \"e\" está certo, mas \"mais de 18\" deixa de fora quem tem exatamente 18.",
+          "É o mesmo que \"18 ou mais, ou aceitou\". Inverteu os motivos, mas esqueceu de trocar o \"ou\" por \"e\"."
+        ],
+        "t": "combinar condições"
+      }
+    ],
+    "reforco": {
+      "ideia": "Programar é escrever uma receita para alguém que obedece ao pé da letra. Se a receita diz \"mexa até engrossar\", essa pessoa pergunta: o que é engrossar, e quando eu paro? Para achar um erro, siga a receita do jeito que está escrita, e não do jeito que você quis dizer.",
+      "exemplo": "Some 5 e 8, anotando os valores a cada passo:\n\n```\ntotal = 0\npara cada n em [5, 8]:\n    total = total + n\n```\n\nAntes: total 0. Volta 1: n 5, total 5. Volta 2: n 8, total 13. Fim: 13. Essa tabela no papel mostra em qual volta o valor saiu do esperado.",
+      "exercicio": "Escreva no papel os passos para achar o segundo maior número de uma lista em que nenhum se repete. Depois siga os passos com 4, 9, 2, 7 e anote o valor de cada variável a cada volta.",
+      "confere": "O resultado é 7. Teste também 9, 4, 2, 7, que dá 7, e -5, -1, -3, que dá -3. Para uma lista com um número só, os seus passos precisam dizer o que responder."
+    }
+  },
+  "python": {
+    "niveis": [
+      "Lê um programa curto, diz o que ele mostra e reconhece os erros mais comuns pela última linha da mensagem.",
+      "Escreve um programa com funções, listas, dicionários e arquivos, e trata as entradas ruins mais prováveis.",
+      "Organiza um projeto em módulos, escolhe entre função, dicionário e classe e explica a escolha.",
+      "Resolve com Python um problema de outra pessoa e muda o código a partir da revisão dela."
+    ],
+    "perguntas": [
+      {
+        "id": "python-1",
+        "n": 1,
+        "q": "O programa tem `idade = input(\"Idade: \")` e, na linha seguinte, `print(idade + 1)`. A pessoa digita 20. O que acontece?",
+        "o": [
+          "Mostra 21",
+          "Dá TypeError, porque `idade` é texto",
+          "Mostra 201, juntando os dois",
+          "Dá ValueError, porque 20 não é um número válido"
+        ],
+        "c": 1,
+        "e": [
+          "Só com `int(input(\"Idade: \"))`. O Python não converte sozinho, mesmo que o texto só tenha números.",
+          "`input` sempre devolve texto, e o Python não soma texto com número. Falta `int(idade)`.",
+          "Para juntar, os dois lados teriam de ser texto, como em `idade + \"1\"`. Aqui o 1 é número.",
+          "ValueError aparece ao converter algo impossível, como `int(\"abc\")`. Aqui não houve conversão nenhuma."
+        ],
+        "t": "tipo que o input devolve"
+      },
+      {
+        "id": "python-2",
+        "n": 1,
+        "q": "Você tem `precos = {\"café\": 5}` e escreve `precos[\"chá\"]`. O que o Python faz?",
+        "o": [
+          "Devolve `None`",
+          "Devolve 0, porque os valores são números",
+          "Cria a chave \"chá\" sem valor",
+          "Para com KeyError"
+        ],
+        "c": 3,
+        "e": [
+          "Quem devolve `None` quando a chave falta é `precos.get(\"chá\")`. Os colchetes exigem que ela exista.",
+          "O dicionário não supõe um valor a partir dos outros. Para ter um padrão, escreva `precos.get(\"chá\", 0)`.",
+          "Ler não cria nada. A chave só nasce quando você atribui, como em `precos[\"chá\"] = 4`.",
+          "Com colchetes, a chave precisa existir. Se ela pode faltar, use `precos.get(\"chá\")` ou teste antes com `in`."
+        ],
+        "t": "chave que não existe"
+      },
+      {
+        "id": "python-3",
+        "n": 1,
+        "q": "A função é `def dobro(n): print(n * 2)`. Depois dela, o programa faz `x = dobro(4)` e `print(x)`. O que aparece na tela?",
+        "o": [
+          "8 e depois `None`",
+          "8 e depois 8",
+          "Só 8",
+          "Só `None`"
+        ],
+        "c": 0,
+        "e": [
+          "A função mostra 8, mas não devolve nada. Sem `return`, `x` recebe `None`.",
+          "Seria assim se, além do `print`, a função tivesse `return n * 2`. Mostrar na tela não é devolver o valor.",
+          "O 8 sai de dentro da função, mas o último `print` também roda e mostra o que há em `x`.",
+          "A função roda quando é chamada em `x = dobro(4)`, então o 8 aparece antes."
+        ],
+        "t": "return e print"
+      },
+      {
+        "id": "python-4",
+        "n": 2,
+        "q": "Você tem `a = [1, 2]`, faz `b = a` e depois `b.append(3)`. O que há em `a`?",
+        "o": [
+          "`[1, 2]`, porque `b` é uma cópia feita na hora do `b = a`",
+          "`[1, 2]`, porque `append` cria uma lista nova e não mexe na antiga",
+          "`[1, 2, 3]`, porque as duas variáveis levam à mesma lista",
+          "Dá erro, porque não se muda uma lista que tem dois nomes"
+        ],
+        "c": 2,
+        "e": [
+          "A atribuição não copia listas. A cópia só acontece quando você pede, com `a.copy()` ou `a[:]`.",
+          "`append` muda a própria lista e devolve `None`. Quem cria outra lista é `a + [3]`.",
+          "`b = a` dá um segundo nome à mesma lista. Para ter outra, use `a.copy()`.",
+          "O Python permite, e sem aviso. Por isso esse engano passa despercebido."
+        ],
+        "t": "duas variáveis, a mesma lista"
+      },
+      {
+        "id": "python-5",
+        "n": 2,
+        "q": "Um programa soma 500 valores de um arquivo e usa `try` com `except: pass` em cada linha. O total saiu menor que o esperado, sem aviso. O relatório precisa sair mesmo com linhas ruins, mas sem enganar ninguém. O que mudar?",
+        "o": [
+          "Trocar `pass` por `valor = 0` e somar normalmente",
+          "Capturar só `ValueError` e listar as linhas puladas",
+          "Trocar `except:` por `except Exception:` e manter o `pass`",
+          "Colocar um único `try` em volta da repetição inteira"
+        ],
+        "c": 1,
+        "e": [
+          "O total continua menor e ninguém fica sabendo. O zero só disfarça a linha perdida.",
+          "O relatório sai, e quem lê sabe o que ficou de fora. Outros erros continuam visíveis.",
+          "Fica um pouco mais restrito, mas ainda esconde qualquer falha em silêncio.",
+          "O primeiro valor ruim interrompe a repetição, e todas as linhas seguintes se perdem."
+        ],
+        "t": "tratar o erro certo"
+      },
+      {
+        "id": "python-6",
+        "n": 2,
+        "q": "Para tirar todos os 2 de `nums = [1, 2, 2, 3]`, alguém percorreu a lista com `for n in nums` e chamou `nums.remove(n)` quando `n == 2`. Sobrou um 2. Qual mudança resolve?",
+        "o": [
+          "Trocar `nums.remove(n)` por `nums.remove(2)`",
+          "Percorrer com `for i in range(len(nums))` e usar `nums.pop(i)`",
+          "Montar outra lista: `[n for n in nums if n != 2]`",
+          "Trocar `n == 2` por `n is 2`"
+        ],
+        "c": 2,
+        "e": [
+          "Faz a mesma coisa, porque `n` já vale 2. O problema é a lista encolher enquanto é percorrida.",
+          "O tamanho foi calculado no começo. Quando a lista encolhe, o índice passa do fim e dá IndexError.",
+          "Você lê uma lista e escreve em outra, então nada sai do lugar durante a leitura.",
+          "`is` pergunta se é o mesmo objeto, e não se o valor é igual. O Python até avisa, e o 2 continua lá."
+        ],
+        "t": "mudar a lista durante a repetição"
+      }
+    ],
+    "reforco": {
+      "ideia": "Uma variável em Python é uma etiqueta, e não uma caixa. Escrever `b = a` cola uma segunda etiqueta no mesmo pote. Quem mexe no pote pela etiqueta `b` muda o que se vê pela etiqueta `a`. Para ter dois potes, é preciso pedir uma cópia.",
+      "exemplo": "```python\ndef ler_preco(texto):\n    try:\n        return float(texto.replace(\",\", \".\"))\n    except ValueError:\n        return None\n\nfor t in [\"12,50\", \"7\", \"grátis\"]:\n    print(t, ler_preco(t))\n```\n\nMostra 12.5, 7.0 e `None`. A função devolve o valor, e quem chamou decide o que fazer quando não há número.",
+      "exercicio": "Escreva uma função `contar(palavras)` que recebe uma lista e devolve um dicionário com quantas vezes cada palavra aparece. Use só `for`, `if` e dicionário, sem copiar solução pronta. Depois chame com três listas diferentes.",
+      "confere": "`contar([\"sol\", \"mar\", \"sol\"])` devolve `{\"sol\": 2, \"mar\": 1}`, e `contar([])` devolve `{}`. A lista original continua igual depois da chamada, e a função usa `return`, sem `print`."
+    }
+  },
+  "codigo": {
+    "niveis": [
+      "Aponta em um código curto um nome ruim, um número solto ou um comentário inútil, e corrige.",
+      "Separa uma função que faz várias coisas em partes menores e mostra que o resultado não mudou.",
+      "Organiza um projeto em módulos com papéis claros e defende o que preferiu deixar repetido ou simples.",
+      "Conduz uma melhoria em código que outras pessoas usam e responde à revisão delas até a mudança entrar."
+    ],
+    "perguntas": [
+      {
+        "id": "codigo-1",
+        "n": 1,
+        "q": "A função `def calc(d, x)` recebe um preço e um percentual e devolve o preço com desconto. Qual nova assinatura mais ajuda quem vai usá-la?",
+        "o": [
+          "`def calcular_resultado_final(dado1, dado2)`",
+          "`def pd(p, d)`, com um comentário explicando as letras",
+          "`def calc_v2(d, x)`, para não confundir com a antiga",
+          "`def preco_com_desconto(preco, percentual)`"
+        ],
+        "c": 3,
+        "e": [
+          "Ficou maior, e não mais claro. \"Resultado\" e \"dado\" servem para qualquer função.",
+          "O comentário fica na definição, mas a dúvida aparece onde a função é chamada.",
+          "O número da versão é assunto do Git. O nome continua sem dizer o que a função faz.",
+          "Quem lê a chamada já sabe o que entra e o que sai, sem abrir a função."
+        ],
+        "t": "nomes"
+      },
+      {
+        "id": "codigo-2",
+        "n": 1,
+        "q": "O valor `0.18` aparece em sete pontos do sistema. Em seis é um imposto, e em um é a margem de uma tela. O imposto vai mudar. Qual é a melhor saída?",
+        "o": [
+          "Trocar todos os `0.18` de uma vez pelo editor",
+          "Criar a constante `IMPOSTO` e usá-la nos seis pontos",
+          "Trocar os seis à mão e pôr um comentário em cada um",
+          "Criar a constante `ZERO_DEZOITO` e usá-la nos sete pontos"
+        ],
+        "c": 1,
+        "e": [
+          "A margem da tela mudaria junto, porque o editor não sabe o que cada número significa.",
+          "O valor passa a ter nome e um lugar só. Na próxima mudança, você mexe em uma linha.",
+          "Resolve hoje, mas a próxima mudança exige achar os seis de novo.",
+          "O nome repete o valor em vez de dizer o que ele é, e junta duas coisas que mudam por motivos diferentes."
+        ],
+        "t": "número solto no código"
+      },
+      {
+        "id": "codigo-3",
+        "n": 1,
+        "q": "Antes de cada pedido a um serviço, o código tem `time.sleep(2)`. Qual comentário ajuda quem vier depois?",
+        "o": [
+          "`# Espera 2 segundos antes de fazer o próximo pedido`",
+          "`# Não mexer nesta linha, senão tudo para de funcionar`",
+          "`# O serviço recusa mais de 30 pedidos por minuto`",
+          "`# Linha adicionada pelo João em março, a pedido do time`"
+        ],
+        "c": 2,
+        "e": [
+          "Repete o que a linha já diz. Continua sem explicar por que esperar.",
+          "Assusta, mas não informa. Quem precisar mudar não sabe o que pode quebrar.",
+          "Conta o motivo, que o código não mostra. Sem ele, alguém apagaria a pausa para acelerar.",
+          "Quem mudou e quando já está no Git. Falta a razão da pausa."
+        ],
+        "t": "comentário que ajuda"
+      },
+      {
+        "id": "codigo-4",
+        "n": 2,
+        "q": "A função `fechar_mes()` lê um arquivo, calcula as comissões e envia um e-mail. Você quer testar só o cálculo. O que fazer?",
+        "o": [
+          "Criar uma função que recebe as vendas e devolve as comissões",
+          "Criar três funções que trocam dados por variáveis globais",
+          "Acrescentar o parâmetro `teste=True`, que pula o envio do e-mail",
+          "Copiar as linhas do cálculo para dentro do arquivo de teste"
+        ],
+        "c": 0,
+        "e": [
+          "Sem arquivo nem e-mail no meio, o teste passa valores e confere a resposta.",
+          "Dividiu o texto, mas não a dependência. O teste ainda precisa preparar as globais e rodar tudo na ordem.",
+          "O cálculo continua preso à leitura do arquivo, e o código de produção ganha um caminho que só existe para o teste.",
+          "Você testaria a cópia. Se o original mudar e quebrar, o teste continua passando."
+        ],
+        "t": "separar o cálculo do resto"
+      },
+      {
+        "id": "codigo-5",
+        "n": 2,
+        "q": "Uma função de 200 linhas, sem testes, está em uso há anos. Você precisa mudar uma regra dentro dela. Qual é o primeiro passo mais seguro?",
+        "o": [
+          "Reescrever a função do zero, com nomes melhores e a regra nova",
+          "Mudar a regra e arrumar os nomes no mesmo commit, para aproveitar",
+          "Escrever testes que registrem o que ela faz hoje",
+          "Pedir que o time de atendimento avise se alguém reclamar"
+        ],
+        "c": 2,
+        "e": [
+          "Em anos de uso, a função juntou casos que ninguém lembra. A reescrita perde alguns deles sem aviso.",
+          "Se algo quebrar, não dá para saber se foi a regra ou a arrumação.",
+          "Com o comportamento atual registrado, qualquer mudança sem querer aparece na hora.",
+          "Isso usa o cliente como teste. O erro só aparece depois do estrago."
+        ],
+        "t": "mudar código sem testes"
+      },
+      {
+        "id": "codigo-6",
+        "n": 2,
+        "q": "O frete e a comissão do vendedor são, hoje, 5% do valor da venda. Um colega quer juntar as duas funções em uma só, porque o código é igual. O que você responde?",
+        "o": [
+          "Juntar as duas: código repetido é sempre um erro a corrigir",
+          "Manter as duas: cada regra muda por um motivo próprio",
+          "Juntar em uma, com um parâmetro `tipo` e um `if` para cada caso",
+          "Manter as duas: chamar uma função compartilhada deixaria o sistema lento"
+        ],
+        "c": 1,
+        "e": [
+          "Vale para a mesma regra escrita duas vezes. Aqui são duas regras que hoje têm o mesmo número.",
+          "A igualdade é coincidência. Quando o frete mudar, a comissão não deve ir junto.",
+          "As duas regras passam a morar juntas, e mexer em uma arrisca quebrar a outra.",
+          "A decisão é boa, mas a razão não. O custo de uma chamada a mais é desprezível aqui."
+        ],
+        "t": "repetição que não é repetição"
+      }
+    ],
+    "reforco": {
+      "ideia": "Código é como uma cozinha dividida com outras pessoas. Se cada pote tem etiqueta e cada gaveta guarda um tipo de coisa, qualquer um cozinha. Se só você sabe que o sal está no pote de café, a cozinha funciona até o dia em que você falta.",
+      "exemplo": "Antes: `if p.t == 2 and p.v > 5000:`\n\nDepois:\n\n```python\nATACADO = 2\nVALOR_MINIMO_REVISAO = 5000\n\ndef precisa_revisao(pedido):\n    return pedido.tipo == ATACADO and pedido.valor > VALOR_MINIMO_REVISAO\n```\n\nA conta é a mesma. Agora dá para ler a regra em voz alta e saber onde mudar o limite.",
+      "exercicio": "Pegue uma função sua com mais de 20 linhas. Rode com três entradas e anote as saídas. Depois tire dela um pedaço que tenha um nome claro e transforme em outra função. Rode de novo com as mesmas entradas.",
+      "confere": "As três saídas são iguais às anotadas. Quem lê só os nomes das duas funções consegue dizer o que cada uma faz. Se você precisou de \"e\" no nome, como `calcula_e_envia`, ainda há duas tarefas juntas."
+    }
+  },
+  "testes": {
+    "niveis": [
+      "Escreve um teste curto com entrada e resultado esperado, e diz o que ele prova e o que não prova.",
+      "Cobre os limites de uma regra, reproduz um defeito com um teste e separa o código do relógio, da rede e dos arquivos.",
+      "Escolhe o que testar em cada nível de um projeto e explica o que deixou sem teste e por quê.",
+      "Mantém a suíte de um projeto usado por outras pessoas e a ajusta quando a revisão aponta uma lacuna."
+    ],
+    "perguntas": [
+      {
+        "id": "testes-1",
+        "n": 1,
+        "q": "Um teste só tem a linha `calcula_frete(10)`, sem comparar nada. Ele passa. O que isso prova?",
+        "o": [
+          "Que a função não deu erro com esse valor",
+          "Que o frete calculado para 10 está certo",
+          "Nada, porque o pytest pula testes sem `assert`",
+          "Que a função aceita qualquer número"
+        ],
+        "c": 0,
+        "e": [
+          "É o único jeito de esse teste falhar. Falta comparar a resposta com o valor esperado, usando `assert`.",
+          "Ninguém olhou a resposta. A função poderia devolver -300, e o teste passaria.",
+          "O pytest roda o teste normalmente. Se a função lançasse um erro, ele falharia.",
+          "Só o 10 foi usado. Outros valores podem seguir caminhos diferentes."
+        ],
+        "t": "teste sem verificação"
+      },
+      {
+        "id": "testes-2",
+        "n": 1,
+        "q": "A regra é: frete grátis a partir de R$ 100. Quais valores conferem melhor o ponto em que a regra muda?",
+        "o": [
+          "10 e 500",
+          "100 e 200",
+          "99,99 e 100",
+          "0 e -1"
+        ],
+        "c": 2,
+        "e": [
+          "Mostram que existem dois comportamentos, mas a mudança poderia estar em 50 ou em 300, e os dois passariam.",
+          "Os dois têm frete grátis. Falta um valor que pague, para ver a troca acontecer.",
+          "Um fica logo antes e o outro bem em cima. Quem escreveu \"maior que\" no lugar de \"maior ou igual\" é pego pelo 100.",
+          "São bons para conferir entrada inválida, mas ficam longe do ponto em que o frete muda."
+        ],
+        "t": "valores de limite"
+      },
+      {
+        "id": "testes-3",
+        "n": 1,
+        "q": "Você corrigiu um defeito e depois escreveu um teste para ele. O teste passou de primeira. Como saber se ele pegaria o defeito?",
+        "o": [
+          "Rodar o teste mais algumas vezes, para ver se ele continua passando",
+          "Desfazer a correção por um momento e ver o teste falhar",
+          "Conferir se a porcentagem de cobertura do projeto aumentou",
+          "Acrescentar outras verificações ao mesmo teste e rodar de novo"
+        ],
+        "c": 1,
+        "e": [
+          "Repetir com o mesmo código dá a mesma resposta. Isso só ajuda com testes que oscilam.",
+          "Se ele continuar passando sem a correção, não está testando o que você pensa.",
+          "Cobertura diz que a linha rodou, e não que o resultado foi conferido.",
+          "Mais verificações podem passar pelo mesmo motivo. Você ainda não viu o teste reagir ao defeito."
+        ],
+        "t": "ver o teste falhar"
+      },
+      {
+        "id": "testes-4",
+        "n": 2,
+        "q": "A função `saudacao()` olha a hora do computador e devolve \"Bom dia\", \"Boa tarde\" ou \"Boa noite\". O teste espera \"Bom dia\" e falha toda tarde. Qual é a melhor correção?",
+        "o": [
+          "Aceitar no teste qualquer uma das três saudações",
+          "Rodar esse teste só na parte da manhã",
+          "Configurar o teste para repetir até três vezes quando falhar",
+          "Receber a hora como parâmetro e testar com horas fixas"
+        ],
+        "c": 3,
+        "e": [
+          "O teste nunca mais falha, nem quando a função diz \"Boa noite\" às 9h.",
+          "O defeito fica escondido no resto do dia, e os outros dois casos continuam sem teste.",
+          "Repetir não muda a hora. Só gasta tempo e esconde a causa.",
+          "O teste controla a entrada e pode conferir os três casos a qualquer momento, inclusive 12h e 18h."
+        ],
+        "t": "dependência do relógio"
+      },
+      {
+        "id": "testes-5",
+        "n": 2,
+        "q": "Um teste passa quando você roda a suíte inteira e falha quando roda sozinho. Qual é a causa mais provável?",
+        "o": [
+          "Ele usa um dado que outro teste deixou pronto",
+          "Ele tem um erro de sintaxe que só aparece às vezes",
+          "Ele está certo, e o pytest exige rodar a suíte inteira",
+          "Ele é lento, e a suíte dá mais tempo a ele"
+        ],
+        "c": 0,
+        "e": [
+          "Sozinho, o dado não existe. Cada teste deve criar o que usa, com uma fixture, por exemplo.",
+          "Erro de sintaxe impede o arquivo de rodar sempre, junto ou sozinho.",
+          "O pytest roda um teste isolado sem problema. Um teste bom passa nas duas situações.",
+          "O pytest não divide tempo entre os testes. Lentidão não explica passar só em grupo."
+        ],
+        "t": "testes que dependem um do outro"
+      },
+      {
+        "id": "testes-6",
+        "n": 2,
+        "q": "O projeto tem 100% de cobertura. Mesmo assim, `total / pessoas` quebrou em produção quando `pessoas` era 0. Como isso é possível?",
+        "o": [
+          "A ferramenta de cobertura contou errado essa linha",
+          "A cobertura só mede os testes que falharam",
+          "O teste conferiu o 0, mas a produção faz a divisão de outro jeito",
+          "A linha rodou nos testes, mas nunca com o valor 0"
+        ],
+        "c": 3,
+        "e": [
+          "Ela contou certo: a linha foi executada. O engano está em ler 100% como \"sem defeito\".",
+          "Ela mede as linhas executadas por qualquer teste, passando ou falhando.",
+          "No Python, dividir por zero dá erro nos dois lugares. Se o 0 tivesse sido testado, teria aparecido.",
+          "Cobertura conta linhas executadas. Ela não sabe quais valores faltou experimentar."
+        ],
+        "t": "cobertura"
+      }
+    ],
+    "reforco": {
+      "ideia": "Teste automatizado é como o alarme de fumaça. Ele não impede o fogo, só avisa cedo. E, como todo alarme, precisa ser provado: aproxime a fumaça uma vez e veja se toca. Um teste que você nunca viu falhar pode estar sem pilha.",
+      "exemplo": "```python\nimport pytest\n\ndef frete(total):\n    return 0 if total >= 100 else 15\n\n@pytest.mark.parametrize(\"total, esperado\", [\n    (99.99, 15), (100, 0), (100.01, 0)])\ndef test_frete(total, esperado):\n    assert frete(total) == esperado\n```\n\nTroque `>=` por `>` e rode de novo: só o caso do 100 falha. O teste aponta o ponto exato.",
+      "exercicio": "Escolha uma função sua que tenha um limite, como nota mínima, idade ou desconto. Escreva três testes: logo antes, em cima e logo depois do limite. Depois estrague a função de propósito, trocando o sinal da comparação.",
+      "confere": "Com a função certa, os três passam. Com ela estragada, pelo menos um falha, e a mensagem mostra o valor esperado e o recebido. Desfaça o estrago e veja todos passarem de novo."
+    }
+  },
+  "git": {
+    "niveis": [
+      "Explica o que há na pasta, no commit e no GitHub, e registra uma mudança com mensagem clara.",
+      "Trabalha em um ramo, abre um pull request, resolve um conflito simples e desfaz um commit sem apagar o dos outros.",
+      "Mantém um projeto com histórico legível, ramos curtos e revisão, e justifica o fluxo que escolheu.",
+      "Contribui em um repositório de outras pessoas, responde à revisão e tem a mudança aceita."
+    ],
+    "perguntas": [
+      {
+        "id": "git-1",
+        "n": 1,
+        "q": "Você mudou `a.py` e `b.py`, rodou `git add a.py` e depois `git commit -m \"Corrige total\"`. O que aconteceu com `b.py`?",
+        "o": [
+          "Entrou no commit, porque também foi mudado",
+          "Voltou ao que era antes da mudança",
+          "Continua mudado na pasta, fora do commit",
+          "Impediu o commit, que só aceita a pasta limpa"
+        ],
+        "c": 2,
+        "e": [
+          "Só entraria com `git add b.py` ou com `git commit -a`, que separa os arquivos já rastreados.",
+          "O commit não desfaz nada na sua pasta. A mudança do `b.py` continua lá.",
+          "O commit leva só o que foi separado com `git add`. O `git status` mostra o `b.py` à espera.",
+          "O Git deixa registrar uma parte e guardar o resto para depois. É assim que se separam assuntos."
+        ],
+        "t": "o que entra no commit"
+      },
+      {
+        "id": "git-2",
+        "n": 1,
+        "q": "Qual mensagem mais ajuda alguém que lê o histórico daqui a seis meses?",
+        "o": [
+          "Corrige total do pedido com desconto",
+          "Muda a linha 42 de pedido.py",
+          "Ajustes finais do dia no código",
+          "Atualização importante, versão 2"
+        ],
+        "c": 0,
+        "e": [
+          "Diz o que mudou no comportamento do sistema. Dá para achar esse commit pela busca.",
+          "O Git já mostra arquivo e linha. Falta dizer o que a mudança resolve.",
+          "Serve para qualquer commit. Quem procura um defeito precisa abrir um por um.",
+          "Diz que importa, mas não o quê. A versão também não explica a mudança."
+        ],
+        "t": "mensagem de commit"
+      },
+      {
+        "id": "git-3",
+        "n": 1,
+        "q": "O `git push` foi recusado, com o aviso de que o repositório remoto tem mudanças que você não tem. Qual é o caminho mais seguro?",
+        "o": [
+          "Rodar `git push --force`, porque a sua versão é a mais nova",
+          "Fazer mais um commit e repetir o `git push`",
+          "Clonar de novo e colar os seus arquivos por cima",
+          "Rodar `git pull`, conferir a junção e enviar de novo"
+        ],
+        "c": 3,
+        "e": [
+          "O remoto passa a ser igual ao seu, e os commits dos colegas somem do ramo.",
+          "O motivo da recusa continua: ainda faltam no seu computador os commits do remoto.",
+          "Os seus arquivos antigos desfazem, sem aviso, o que os colegas mudaram neles.",
+          "Você traz o trabalho dos outros, junta com o seu e só então publica."
+        ],
+        "t": "push recusado"
+      },
+      {
+        "id": "git-4",
+        "n": 2,
+        "q": "Você colocou `config.local` no `.gitignore`, mas ele continua aparecendo como modificado no `git status`. Por quê?",
+        "o": [
+          "O `.gitignore` só passa a valer depois de enviado com `git push`",
+          "Ele já estava em um commit; falta `git rm --cached config.local`",
+          "O `.gitignore` exige o caminho completo, desde a raiz do disco",
+          "Falta fechar e abrir o terminal, para o Git ler a regra nova"
+        ],
+        "c": 1,
+        "e": [
+          "Ele vale assim que o arquivo é salvo na sua pasta, mesmo sem commit.",
+          "O `.gitignore` só vale para arquivos que o Git ainda não acompanha. Esse comando tira do Git e mantém na pasta.",
+          "Os caminhos são relativos ao repositório, e só o nome já basta para ignorar em qualquer pasta dele.",
+          "O Git lê o arquivo a cada comando. Não há nada para reiniciar."
+        ],
+        "t": "gitignore e arquivo já rastreado"
+      },
+      {
+        "id": "git-5",
+        "n": 2,
+        "q": "Ao juntar ramos, o Git marcou um conflito: do seu lado, `taxa = 0.10`; do lado da colega, `taxa = 0.12`. O que fazer?",
+        "o": [
+          "Manter o seu lado, porque você está fazendo a junção agora",
+          "Manter as duas linhas, para não perder o trabalho de ninguém",
+          "Desistir do ramo e refazer a sua mudança direto na `main`",
+          "Descobrir por que cada lado mudou, editar e testar"
+        ],
+        "c": 3,
+        "e": [
+          "Quem junta por último não tem razão por isso. A mudança da colega pode ser a taxa nova.",
+          "A segunda atribuição apaga a primeira. O arquivo roda, e a taxa vira a que ficou embaixo, por acaso.",
+          "O conflito é uma linha. Refazer dá mais trabalho e pula a revisão.",
+          "O Git mostra a divergência, mas não sabe qual valor é o certo. Essa resposta vem da regra ou da colega."
+        ],
+        "t": "conflito"
+      },
+      {
+        "id": "git-6",
+        "n": 2,
+        "q": "Um commit com defeito já está na `main`, e os colegas já o baixaram. Como desfazer sem atrapalhar ninguém?",
+        "o": [
+          "`git revert` nesse commit, e enviar",
+          "`git reset --hard HEAD~1` e `git push --force`",
+          "`git commit --amend` com a correção e `git push --force`",
+          "`git checkout` no commit anterior e seguir a partir dali"
+        ],
+        "c": 0,
+        "e": [
+          "Cria um commit novo que desfaz o anterior. O histórico de todos continua compatível.",
+          "Apaga um commit que os colegas já têm. Eles passam a ter históricos diferentes do seu.",
+          "Troca o commit por outro. Quem já baixou o antigo encontra dois caminhos na próxima atualização.",
+          "Só muda o que você vê na sua pasta. A `main` continua com o defeito."
+        ],
+        "t": "desfazer commit publicado"
+      }
+    ],
+    "reforco": {
+      "ideia": "Pense em uma mudança de casa. A pasta é a sala bagunçada. O `git add` é pôr na caixa o que vai junto. O `git commit` é fechar e escrever na tampa o que tem dentro. O `git push` é levar a caixa ao depósito, onde os outros também guardam as deles.",
+      "exemplo": "```bash\ngit switch -c corrige-frete\ngit add frete.py\ngit commit -m \"Corrige frete de pedido vazio\"\ngit push -u origin corrige-frete\n```\n\nO ramo guarda a sua mudança longe da `main`. No GitHub, o pull request mostra a diferença para alguém revisar antes de juntar.",
+      "exercicio": "Em uma pasta vazia, rode `git init` e crie um arquivo com uma linha. Faça um commit. Crie um ramo, mude a linha e faça outro commit. Volte ao ramo inicial, mude a mesma linha de outro jeito, faça commit e junte com `git merge`. Resolva o conflito.",
+      "confere": "O `git status` diz que não há nada pendente, o arquivo não tem mais as marcas `<<<<<<<` e `>>>>>>>`, e `git log --oneline --graph` mostra os dois caminhos se encontrando."
+    }
+  },
+  "terminal": {
+    "niveis": [
+      "Navega entre pastas, lê e cria arquivos pelo terminal e diz em que pasta está antes de rodar um comando.",
+      "Junta comandos para responder a uma pergunta sobre arquivos e descobre por que um comando não roda.",
+      "Automatiza uma tarefa sua com um script que trata erros e explica por que um script serve ali.",
+      "Entrega um script ou ambiente que outra pessoa usa e corrige o que falhou na máquina dela."
+    ],
+    "perguntas": [
+      {
+        "id": "terminal-1",
+        "n": 1,
+        "q": "Você está em `/home/ana/projeto` e roda `cd ../fotos`. Se der certo, em que pasta você fica?",
+        "o": [
+          "`/home/ana/projeto/fotos`",
+          "`/home/ana/fotos`",
+          "`/fotos`",
+          "`/home/fotos`"
+        ],
+        "c": 1,
+        "e": [
+          "Seria o resultado de `cd fotos`, sem subir antes.",
+          "Os dois pontos sobem uma pasta, até `/home/ana`, e de lá entram em `fotos`.",
+          "Isso é `cd /fotos`. A barra no começo parte da raiz do disco.",
+          "Para chegar aí seria preciso subir duas pastas, com `cd ../../fotos`."
+        ],
+        "t": "caminho relativo"
+      },
+      {
+        "id": "terminal-2",
+        "n": 1,
+        "q": "O arquivo `notas.txt` tem 50 linhas. Você roda `echo \"comprar cabo\" > notas.txt`. Como ele fica?",
+        "o": [
+          "Com 51 linhas, a nova no fim",
+          "Com 51 linhas, a nova no começo",
+          "Igual, porque o terminal pede confirmação",
+          "Só com a linha \"comprar cabo\""
+        ],
+        "c": 3,
+        "e": [
+          "É o que faz o `>>`. Com um só, o que havia antes se perde.",
+          "Nenhum dos dois sinais escreve no começo do arquivo.",
+          "No uso comum, o terminal não pergunta nada. Por isso vale conferir o comando antes.",
+          "Um `>` apaga o conteúdo e grava o novo. Para acrescentar, são dois: `>>`."
+        ],
+        "t": "gravar por cima ou no fim"
+      },
+      {
+        "id": "terminal-3",
+        "n": 1,
+        "q": "Você instalou uma ferramenta, mas o terminal responde \"command not found\". O que verificar primeiro?",
+        "o": [
+          "Se a pasta onde ela foi instalada está no `PATH`",
+          "Se o comando funciona com `sudo` na frente",
+          "Se o computador tem memória livre suficiente",
+          "Se a internet está funcionando naquele momento"
+        ],
+        "c": 0,
+        "e": [
+          "O terminal só procura programas nas pastas dessa lista. Muitas vezes basta abrir outro terminal para ele reler a lista.",
+          "O `sudo` dá mais permissão, mas não ensina ao terminal onde está o programa.",
+          "Falta de memória dá outro erro. Aqui o terminal nem achou o programa para abrir.",
+          "O programa já foi baixado. Procurar um comando não usa a rede."
+        ],
+        "t": "comando não encontrado"
+      },
+      {
+        "id": "terminal-4",
+        "n": 2,
+        "q": "O arquivo `erros.log` tem um código de erro por linha, fora de ordem. Qual comando mostra os códigos mais frequentes?",
+        "o": [
+          "`uniq -c erros.log | sort -rn | head`",
+          "`sort erros.log | uniq | sort -rn | head`",
+          "`sort erros.log | uniq -c | sort -rn | head`",
+          "`sort -rn erros.log | head`"
+        ],
+        "c": 2,
+        "e": [
+          "O `uniq` só junta linhas vizinhas. Sem ordenar antes, o mesmo código aparece várias vezes na lista.",
+          "Sem o `-c`, você vê quais códigos existem, mas não quantas vezes cada um apareceu.",
+          "Primeiro junta os iguais, depois conta e por fim ordena pela contagem, do maior para o menor.",
+          "Ordena os códigos pelo próprio número. O maior código não é o mais frequente."
+        ],
+        "t": "juntar comandos"
+      },
+      {
+        "id": "terminal-5",
+        "n": 2,
+        "q": "Ao subir um servidor na porta 8000, aparece \"Address already in use\". O que fazer primeiro?",
+        "o": [
+          "Rodar o mesmo comando com `sudo`, para ter prioridade",
+          "Ver qual processo usa a porta, com `lsof -i :8000`",
+          "Encerrar todos os programas em Python com `kill -9`",
+          "Apagar o ambiente virtual e instalar tudo de novo"
+        ],
+        "c": 1,
+        "e": [
+          "Permissão não libera uma porta que já tem dono. O erro se repete.",
+          "Muitas vezes é o seu próprio servidor, aberto em outra janela. Sabendo qual é, você decide se encerra ou muda a porta.",
+          "Pode derrubar algo importante que não tem relação. Primeiro descubra qual é.",
+          "As bibliotecas não têm relação com a porta. Depois de reinstalar, ela continuaria ocupada."
+        ],
+        "t": "porta ocupada"
+      },
+      {
+        "id": "terminal-6",
+        "n": 2,
+        "q": "Em um script Bash, a variável `arquivo` vale `relatorio final.txt`. O comando `rm $arquivo` reclama que `relatorio` não existe. Como corrigir?",
+        "o": [
+          "`rm '$arquivo'`",
+          "`rm -f $arquivo`",
+          "`rm \"$arquivo\"`",
+          "`rm $arquivo*`"
+        ],
+        "c": 2,
+        "e": [
+          "Nas aspas simples, nada é trocado. O comando procura um arquivo chamado `$arquivo`.",
+          "O `-f` só cala o erro. O Bash continua separando em `relatorio` e `final.txt`.",
+          "As aspas duplas mantêm o nome inteiro como um argumento só, e a variável ainda é trocada pelo valor.",
+          "O nome continua partido no espaço, e o asterisco ainda pode pegar arquivos que você queria manter."
+        ],
+        "t": "nome de arquivo com espaço"
+      }
+    ],
+    "reforco": {
+      "ideia": "O terminal é um balcão de pedidos. Você diz o verbo, como `cp`, depois como quer, com as opções, e por último os objetos. A barra `|` é a esteira: o que sai de um atendente entra no próximo. O atendente faz exatamente o que você pediu, sem perguntar se tem certeza.",
+      "exemplo": "Quais são os três maiores itens desta pasta?\n\n```bash\ndu -sh * | sort -rh | head -3\n```\n\nO `du` mede cada item, o `sort -rh` põe o maior primeiro, e o `head -3` corta a lista. Para entender, rode primeiro só `du -sh *` e acrescente um pedaço por vez.",
+      "exercicio": "Crie uma pasta de teste com cinco arquivos, dois deles terminados em `.txt` e um com espaço no nome. Com um único comando por vez, conte quantos são `.txt`, copie esses para uma pasta `copias` e apague o que tem espaço no nome.",
+      "confere": "`ls copias | wc -l` mostra 2. `ls` na pasta original não lista mais o arquivo com espaço, e os outros quatro continuam lá. Você rodou `pwd` antes de apagar."
+    }
+  },
+  "algoritmos": {
+    "niveis": [
+      "Diz qual estrutura guarda melhor um conjunto de dados simples e quantas vezes um laço curto roda.",
+      "Troca uma solução lenta por outra com estrutura melhor e explica o custo das duas.",
+      "Escolhe a solução de um projeto comparando tempo, memória e facilidade de manter, com uma medida.",
+      "Resolve um problema novo pensando em voz alta e melhora a solução com as perguntas de outra pessoa."
+    ],
+    "perguntas": [
+      {
+        "id": "algoritmos-1",
+        "n": 1,
+        "q": "Você precisa ver se cada um de 100 mil e-mails está em uma lista de bloqueio com 50 mil. Está lento. Qual mudança ajuda mais?",
+        "o": [
+          "Ordenar os 100 mil e-mails novos antes de começar",
+          "Guardar o bloqueio em um dicionário com a posição como chave",
+          "Dividir a lista de bloqueio em dez listas menores",
+          "Guardar a lista de bloqueio em um conjunto"
+        ],
+        "c": 3,
+        "e": [
+          "A ordem de quem procura não ajuda. Cada busca ainda percorre a lista de bloqueio.",
+          "O dicionário acha rápido pela chave. Aqui você tem o e-mail, e não a posição, então precisa percorrer tudo.",
+          "Sem saber em qual delas o e-mail estaria, você percorre as dez, e a soma é a mesma.",
+          "Em um conjunto, ver se o item existe leva quase o mesmo tempo com 50 ou com 50 mil."
+        ],
+        "t": "busca por valor"
+      },
+      {
+        "id": "algoritmos-2",
+        "n": 1,
+        "q": "Em um editor, o botão Desfazer volta a última ação, depois a penúltima, e assim por diante. Qual estrutura combina com isso?",
+        "o": [
+          "Fila",
+          "Pilha",
+          "Conjunto",
+          "Fila de prioridade"
+        ],
+        "c": 1,
+        "e": [
+          "A fila entrega primeiro o mais antigo. O botão desfaria a primeira ação do dia.",
+          "O último que entra é o primeiro que sai, como em uma pilha de pratos.",
+          "O conjunto não guarda ordem, e juntaria duas ações iguais em uma.",
+          "Ela escolhe pela importância de cada item. Aqui só interessa a ordem de chegada, ao contrário."
+        ],
+        "t": "pilha e fila"
+      },
+      {
+        "id": "algoritmos-3",
+        "n": 1,
+        "q": "Alguém usou busca binária para achar o 7 em `[9, 7, 2, 4, 1]`, e ela respondeu que não existe. Por quê?",
+        "o": [
+          "A lista é pequena demais",
+          "A quantidade de itens é ímpar",
+          "A lista não está em ordem",
+          "O 7 não está no meio da lista"
+        ],
+        "c": 2,
+        "e": [
+          "Funciona com qualquer tamanho. Em listas pequenas só não compensa o trabalho.",
+          "Ímpar ou par, sempre dá para escolher um meio e seguir.",
+          "A busca olha o meio, vê 2 e descarta a metade da esquerda, onde o 7 está. Isso só é seguro com a lista ordenada.",
+          "A busca não exige que o item esteja no meio. Ela anda até ele, quando os dados estão em ordem."
+        ],
+        "t": "condição da busca binária"
+      },
+      {
+        "id": "algoritmos-4",
+        "n": 2,
+        "q": "Um trecho percorre `pedidos` e, para cada um, testa `if p in vistos` e depois guarda `p` em `vistos`, que é uma lista. Quase nenhum pedido se repete. Com 10 vezes mais pedidos, o tempo cresce mais ou menos quanto?",
+        "o": [
+          "100 vezes",
+          "10 vezes",
+          "20 vezes",
+          "Quase nada"
+        ],
+        "c": 0,
+        "e": [
+          "São 10 vezes mais voltas, e cada `in` percorre uma lista 10 vezes maior. Com um conjunto em `vistos`, ficaria perto de 10.",
+          "Seria assim se cada volta custasse o mesmo. O `in` em uma lista esconde uma segunda repetição.",
+          "Os dois custos se multiplicam, porque um acontece dentro do outro. Eles só se somariam se viessem em sequência.",
+          "Para isso, o trabalho não poderia depender da quantidade. Aqui todo pedido é visitado."
+        ],
+        "t": "custo escondido"
+      },
+      {
+        "id": "algoritmos-5",
+        "n": 2,
+        "q": "Um arquivo tem 50 milhões de valores e não cabe na memória. Você quer os 10 maiores, lendo o arquivo uma vez só. O que fazer?",
+        "o": [
+          "Carregar tudo, ordenar e pegar os 10 primeiros",
+          "Percorrer o arquivo 10 vezes, achando um máximo por vez",
+          "Manter só os 10 maiores até agora, em um heap",
+          "Guardar os valores em um conjunto e depois ordenar"
+        ],
+        "c": 2,
+        "e": [
+          "Precisa de todos os valores na memória, e o enunciado diz que não cabem.",
+          "Dá o resultado, mas lê 50 milhões de valores 10 vezes. O pedido era uma leitura só.",
+          "Cada valor novo é comparado com o menor dos 10. A memória fica pequena, qualquer que seja o arquivo.",
+          "O conjunto também não caberia na memória e ainda descartaria valores repetidos."
+        ],
+        "t": "guardar só o necessário"
+      },
+      {
+        "id": "algoritmos-6",
+        "n": 2,
+        "q": "Um programa entra em cada pasta e nas pastas dentro dela, seguindo atalhos. Em um computador ele nunca termina, porque um atalho aponta para uma pasta de cima. O que resolve?",
+        "o": [
+          "Aumentar o limite de recursão da linguagem",
+          "Guardar as pastas já visitadas e não entrar de novo",
+          "Trocar a recursão por um laço com pilha e nada mais",
+          "Pular as pastas que não têm nenhum arquivo"
+        ],
+        "c": 1,
+        "e": [
+          "O ciclo não tem fim. Um limite maior só adia o erro.",
+          "Com o atalho, as pastas formam um ciclo. O registro das visitas garante que cada uma seja aberta uma vez.",
+          "O laço daria a mesma volta para sempre. O que falta é lembrar por onde já passou.",
+          "A pasta do ciclo pode ter arquivos, e pastas vazias podem levar a outras. A volta continua."
+        ],
+        "t": "visitar cada item uma vez"
+      }
+    ],
+    "reforco": {
+      "ideia": "Procurar um nome em uma pilha de fichas soltas é olhar uma por uma. Em um fichário por letra, você abre direto na gaveta certa. As fichas são as mesmas, e o que muda é a organização. Escolher a estrutura de dados é escolher esse móvel, pensando na pergunta que você mais faz.",
+      "exemplo": "Achar o primeiro número repetido em `[3, 8, 5, 8, 1]`:\n\n```python\ndef repetido(nums):\n    vistos = set()\n    for n in nums:\n        if n in vistos:\n            return n\n        vistos.add(n)\n```\n\nDevolve 8 com uma passada. Comparar cada número com todos os outros daria o mesmo resultado, mas com muito mais contas em listas grandes.",
+      "exercicio": "Escreva uma função que diz se duas palavras usam as mesmas letras, como \"amor\" e \"roma\". Faça primeiro do jeito mais simples que vier à cabeça. Depois faça outra contando as letras em um dicionário e compare o tempo das duas com palavras de 20 mil letras.",
+      "confere": "As duas funções dão a mesma resposta para \"amor\" e \"roma\" (sim), \"casa\" e \"saca\" (sim) e \"ovo\" e \"voo\" (sim), e também para \"asa\" e \"sas\" (não). Você consegue dizer qual ficou mais rápida e por quê."
+    }
+  },
+  "iacodigo": {
+    "niveis": [
+      "Escreve um pedido com objetivo, limite e critério de pronto, e explica cada linha que aceitou.",
+      "Delega uma mudança pequena a um agente, lê o diff inteiro, roda os testes e corrige o que veio errado.",
+      "Decide o que delegar e o que fazer à mão em um projeto, com regras e permissões, e explica a decisão.",
+      "Defende, em uma revisão com outra pessoa, código feito com IA, e responde por falhas dele."
+    ],
+    "perguntas": [
+      {
+        "id": "iacodigo-1",
+        "n": 1,
+        "q": "Um pedido sem itens faz a função `total` quebrar. Qual instrução ao agente tem mais chance de dar certo?",
+        "o": [
+          "\"Em `pedido.py`, `total` deve devolver 0 sem itens. Mude só essa função e crie um teste.\"",
+          "\"Tem um bug no total do pedido. Analise o projeto inteiro com atenção e corrija tudo que achar.\"",
+          "\"Você é um programador experiente e cuidadoso. Conserte o total do pedido sem cometer erros.\"",
+          "\"Deixe o `pedido.py` mais profissional e robusto.\""
+        ],
+        "c": 0,
+        "e": [
+          "Diz o lugar, o resultado esperado, o limite e como conferir.",
+          "Sem limite, o agente pode mudar partes que funcionam, e a revisão fica enorme.",
+          "Elogio não é informação. Falta dizer quando quebra e qual é o resultado certo.",
+          "\"Robusto\" não dá para conferir. O agente escolhe sozinho o que isso quer dizer."
+        ],
+        "t": "pedido claro"
+      },
+      {
+        "id": "iacodigo-2",
+        "n": 1,
+        "q": "O agente sugere instalar um pacote que você nunca viu. O que fazer antes?",
+        "o": [
+          "Instalar em um ambiente virtual, que isola o risco",
+          "Perguntar ao próprio agente se o pacote é confiável",
+          "Procurar o pacote no registro oficial e ver quem mantém",
+          "Instalar e rodar os testes, que mostram se há problema"
+        ],
+        "c": 2,
+        "e": [
+          "O ambiente virtual separa versões de bibliotecas. O código do pacote ainda roda com as suas permissões.",
+          "Ele pode confirmar com segurança algo que inventou. A conferência precisa vir de fora.",
+          "Modelos inventam nomes, e há quem publique pacotes maliciosos com nomes parecidos. Veja também se ele é mesmo necessário.",
+          "Alguns pacotes executam código já na instalação. Quando o teste roda, pode ser tarde."
+        ],
+        "t": "pacote desconhecido"
+      },
+      {
+        "id": "iacodigo-3",
+        "n": 1,
+        "q": "Para achar um erro, você quer colar em um assistente de IA um registro que tem CPF de clientes e um token de acesso. O que fazer?",
+        "o": [
+          "Colar tudo e pedir que o assistente esqueça depois",
+          "Trocar os CPFs por números falsos e tirar o token",
+          "Colar tudo, porque a conversa só aparece para você",
+          "Tirar só o token, porque CPF não dá acesso a nada"
+        ],
+        "c": 1,
+        "e": [
+          "O texto já foi enviado a outro sistema. Um pedido na conversa não garante que ele seja apagado.",
+          "O erro continua visível, e nada sigiloso sai da empresa. Siga também a regra dela sobre ferramentas de IA.",
+          "O conteúdo passa pelo fornecedor e pode ficar guardado. Privado na tela não é o mesmo que não enviado.",
+          "CPF é dado pessoal e identifica o cliente. Ele não precisa sair daí para você achar o erro."
+        ],
+        "t": "dados reais no pedido"
+      },
+      {
+        "id": "iacodigo-4",
+        "n": 2,
+        "q": "O agente tentou corrigir o mesmo erro três vezes. A cada tentativa, mexe em mais arquivos, e o erro volta. Qual é o melhor passo?",
+        "o": [
+          "Escrever \"ainda não funciona, tente de novo com mais atenção\"",
+          "Pedir que ele reescreva o módulo inteiro do zero",
+          "Aceitar a terceira versão e seguir, já que o resto funciona",
+          "Voltar ao último commit bom e reproduzir o erro você mesmo"
+        ],
+        "c": 3,
+        "e": [
+          "É a mesma informação que já falhou três vezes. Falta contar algo novo sobre a causa.",
+          "Você troca um erro conhecido por muitos desconhecidos e perde o que já funcionava.",
+          "O erro continua, agora com mudanças em vários arquivos que ninguém entendeu.",
+          "As tentativas deixaram sujeira. Com o erro entendido, o próximo pedido fica menor e certeiro."
+        ],
+        "t": "agente em círculos"
+      },
+      {
+        "id": "iacodigo-5",
+        "n": 2,
+        "q": "A tela quebrava quando o banco falhava. O agente \"corrigiu\" envolvendo a consulta em um `try` que, em qualquer erro, devolve uma lista vazia. Os testes passam. Qual é o problema?",
+        "o": [
+          "Uma falha do banco vai parecer \"nenhum resultado\"",
+          "Nenhum: a tela parou de quebrar, e era esse o pedido",
+          "Um detalhe de estilo: o certo seria devolver `None`",
+          "O desempenho: um `try` em volta de cada consulta deixa a tela lenta"
+        ],
+        "c": 0,
+        "e": [
+          "A pessoa vê uma tela vazia e acredita nela, e ninguém fica sabendo da falha. O erro deve ser registrado e mostrado.",
+          "O sintoma sumiu, mas a informação ficou falsa. Quebrar era ruim, e mentir pode ser pior.",
+          "`None` também esconderia o motivo. O que falta é separar \"não há dados\" de \"não consegui buscar\".",
+          "O custo de um `try` é muito pequeno perto de uma consulta ao banco. O problema é outro."
+        ],
+        "t": "erro escondido no diff"
+      },
+      {
+        "id": "iacodigo-6",
+        "n": 2,
+        "q": "Um agente com acesso ao terminal vai mudar tabelas do banco de dados. Como preparar o trabalho?",
+        "o": [
+          "Escrever nas instruções: \"nunca apague dados de produção\"",
+          "Dar acesso ao banco real, porque há cópia de segurança diária",
+          "Liberar todos os comandos e ler o histórico quando ele terminar",
+          "Usar um ramo e um banco de teste, sem a senha do real"
+        ],
+        "c": 3,
+        "e": [
+          "Instrução ajuda, mas não impede. Com a senha em mãos, um engano ainda chega ao banco real.",
+          "A cópia pode ter horas de atraso, e restaurar tira o sistema do ar. É o plano B, e não a proteção.",
+          "Ler depois mostra o que foi perdido. Comandos que apagam pedem conferência antes.",
+          "Se algo der errado, o estrago fica onde não machuca. A proteção não depende de o agente obedecer."
+        ],
+        "t": "limites do agente"
+      }
+    ],
+    "reforco": {
+      "ideia": "Trabalhar com um agente é como contratar alguém rápido que chegou hoje à empresa. Ele não conhece as combinações, não admite quando está em dúvida e entrega algo com boa aparência. Você explica a tarefa, limita o que ele pode tocar e confere. Se der problema, quem responde é você.",
+      "exemplo": "Pedido: \"A busca por nome não acha `José` quando se digita `jose`. Objetivo: ignorar acento e maiúscula. Mude só `busca.py`, sem pacote novo. Pronto quando `test_busca_sem_acento` passar e os outros também.\"\n\nDá para conferir cada parte: o arquivo no diff, a lista de pacotes e o resultado dos testes.",
+      "exercicio": "Escolha uma mudança pequena em um projeto seu. Escreva o pedido com quatro linhas: objetivo, onde mexer, o que não mexer e como conferir. Faça um commit antes, peça ao agente e leia o diff com `git diff`. Marque cada linha que você não saberia explicar.",
+      "confere": "O diff só toca no que você liberou, os testes passam e nenhuma linha ficou marcada: você explicou, trocou ou apagou todas. Se o diff veio maior que o esperado, reescreva o pedido e compare os dois."
+    }
+  },
+  "comunicar": {
+    "niveis": [
+      "Conta em três frases o que fez e por que importa, sem termo técnico que a outra pessoa não conheça.",
+      "Escreve um relato, um README ou um pedido de ajuda que o leitor usa sem precisar perguntar de volta.",
+      "Apresenta um projeto a públicos diferentes, escolhe o que cortar para cada um e responde a perguntas difíceis.",
+      "Conduz uma conversa em que há decisão ou desacordo e ajusta a forma com o retorno de quem ouviu."
+    ],
+    "perguntas": [
+      {
+        "id": "comunicar-1",
+        "n": 1,
+        "q": "O site da loja caiu e já voltou. A gerente, que não é da área técnica, pergunta o que houve. Qual resposta é a melhor?",
+        "o": [
+          "\"O banco esgotou o pool de conexões por causa de uma consulta sem índice, que travou as outras.\"",
+          "\"Foi um problema técnico, mas pode ficar tranquila, porque já está tudo certo.\"",
+          "\"Ficou fora das 14h às 14h40, e 12 pedidos falharam. Já voltou. Amanhã envio o que vamos mudar.\"",
+          "\"Foi o time de infraestrutura, que mudou uma configuração e não avisou ninguém.\""
+        ],
+        "c": 2,
+        "e": [
+          "Pode ser a causa exata, mas ela não sabe o que fazer com isso. Falta o efeito na loja.",
+          "Não informa nada, e ela não consegue avisar os clientes. Tranquilizar sem dados gera desconfiança.",
+          "Traz o efeito, a situação atual e o próximo passo, que é o que ela precisa para agir.",
+          "Aponta culpado e não diz o que aconteceu com os pedidos. Isso piora a conversa e não ajuda a gerente."
+        ],
+        "t": "falar com quem não é da área"
+      },
+      {
+        "id": "comunicar-2",
+        "n": 1,
+        "q": "Os testes não rodam no seu computador. Qual mensagem no canal do time tem mais chance de receber ajuda rápida?",
+        "o": [
+          "\"`npm test` para com 'port in use'. Já reiniciei e o erro volta. Alguém já viu isso?\"",
+          "\"Oi, pessoal, tudo bem? Alguém poderia me ajudar com uma dúvida rápida, por favor?\"",
+          "\"Nada funciona aqui desde cedo! Preciso disso para hoje, é urgente!\"",
+          "\"Segue o registro completo da execução, com 400 linhas. O que eu faço?\""
+        ],
+        "c": 0,
+        "e": [
+          "Diz o que você rodou, o que apareceu e o que já tentou. Quem souber responde em uma linha.",
+          "É educada, mas obriga alguém a perguntar qual é a dúvida antes de decidir se pode ajudar.",
+          "Mostra a pressa, e não o problema. Ninguém consegue começar por aí.",
+          "Passa ao outro o trabalho de achar o erro. Escolha as linhas que importam e deixe o resto em um anexo."
+        ],
+        "t": "pedir ajuda"
+      },
+      {
+        "id": "comunicar-3",
+        "n": 1,
+        "q": "Você precisa que a coordenação escolha até sexta um fornecedor de mapas. Qual assunto de e-mail funciona melhor?",
+        "o": [
+          "Considerações sobre fornecedores de mapas",
+          "URGENTE: por favor, leia ainda hoje",
+          "Reunião, mapas e próximos passos do projeto",
+          "Decisão até sexta: fornecedor de mapas"
+        ],
+        "c": 3,
+        "e": [
+          "Parece leitura para depois. Nada indica que há uma decisão com prazo.",
+          "Pede pressa e não diz sobre o quê. Usado muitas vezes, deixa de funcionar.",
+          "Mistura assuntos, e a decisão fica escondida no meio do texto.",
+          "Quem lê sabe o que se espera e até quando, antes de abrir."
+        ],
+        "t": "assunto que diz o que fazer"
+      },
+      {
+        "id": "comunicar-4",
+        "n": 2,
+        "q": "Na terça, você percebe que não vai terminar tudo até quinta, como combinado. O que fazer?",
+        "o": [
+          "Esperar até quarta à noite, para ter certeza do atraso",
+          "Avisar hoje o que sai na quinta e a data do resto",
+          "Avisar hoje que \"talvez atrase um pouco\" e seguir trabalhando",
+          "Não avisar e entregar na quinta uma versão com partes que falham"
+        ],
+        "c": 1,
+        "e": [
+          "A certeza chega quando ninguém mais pode se organizar. Um aviso cedo pode ser corrigido depois.",
+          "Com dois dias de antecedência, quem depende de você ainda pode mudar o plano.",
+          "O aviso veio cedo, mas não dá para decidir nada com ele. Falta dizer o que sai e quando.",
+          "A surpresa aparece na mão de quem recebe, e a confiança vai junto."
+        ],
+        "t": "avisar de um atraso"
+      },
+      {
+        "id": "comunicar-5",
+        "n": 2,
+        "q": "Você tem cinco minutos para mostrar à diretoria um sistema que evita digitar notas fiscais à mão. Por onde começar?",
+        "o": [
+          "Pelo desenho das partes do sistema e de como elas conversam",
+          "Pela lista de tecnologias usadas, para passar segurança",
+          "Pela história do projeto, desde a primeira conversa até hoje",
+          "Pelas horas gastas hoje com digitação e quanto isso cai"
+        ],
+        "c": 3,
+        "e": [
+          "Mostra o seu esforço, mas eles ainda não sabem por que o sistema existe.",
+          "Os nomes não dizem se o problema foi resolvido. Guarde para quem perguntar.",
+          "Em cinco minutos, o resultado ficaria para o fim ou nem apareceria.",
+          "A diretoria decide com base no efeito. Com ele claro, os detalhes passam a interessar."
+        ],
+        "t": "começo da apresentação"
+      },
+      {
+        "id": "comunicar-6",
+        "n": 2,
+        "q": "Três pessoas já perguntaram como rodar o seu projeto. Qual é a melhor saída?",
+        "o": [
+          "Pôr os comandos em ordem no README e ver alguém seguir",
+          "Explicar a cada pessoa por mensagem, com calma e detalhe",
+          "Gravar um vídeo de 40 minutos mostrando o projeto inteiro",
+          "Documentar o papel de cada arquivo e de cada função do projeto"
+        ],
+        "c": 0,
+        "e": [
+          "Atende a próxima pessoa também, e observar alguém mostra o passo que você esqueceu.",
+          "Ajuda uma por vez. A quarta pessoa vai perguntar a mesma coisa.",
+          "Quem quer rodar precisa de comandos para copiar, e não de procurar o minuto certo. O vídeo também envelhece.",
+          "Serve a quem vai mudar o código. Quem só quer rodar continua sem saber por onde começar."
+        ],
+        "t": "escrever para quem vai usar"
+      }
+    ],
+    "reforco": {
+      "ideia": "Explicar é dar indicação de caminho na rua. Você não conta a história do bairro: pergunta para onde a pessoa vai e diz a próxima esquina. Com texto técnico é igual. Primeiro descubra o que o leitor precisa fazer, depois diga isso logo na primeira frase, e só então os detalhes.",
+      "exemplo": "Antes: \"Refatorei o módulo de autenticação e atualizei as dependências.\"\n\nDepois, para o atendimento: \"O erro ao entrar pelo celular foi corrigido hoje. Quem reclamou pode tentar de novo. Se o erro voltar, me mande o modelo do aparelho.\"\n\nO trabalho é o mesmo. A segunda versão diz o que mudou para quem lê e o que fazer agora.",
+      "exercicio": "Escolha algo que você estudou nesta semana. Explique por escrito em até cinco frases para alguém da sua família que não trabalha com tecnologia. Leia em voz alta, corte toda palavra que essa pessoa não usa e mostre a ela.",
+      "confere": "A pessoa consegue repetir a ideia com as palavras dela, sem você completar. Se ela travar em um ponto, reescreva essa frase e mostre a outra pessoa."
+    }
+  },
+  "time": {
+    "niveis": [
+      "Diz o que está fazendo, o que falta e o que trava, e cumpre a definição de pronto combinada.",
+      "Divide um objetivo em entregas pequenas que alguém já consegue usar e renegocia o prazo antes de ele vencer.",
+      "Organiza o trabalho de um projeto com outras pessoas, escolhe prioridades e mostra o que deixou de fora.",
+      "Conduz uma melhoria no jeito de trabalhar do time e mostra, com o time, se ela funcionou."
+    ],
+    "perguntas": [
+      {
+        "id": "time-1",
+        "n": 1,
+        "q": "O time vai fazer um cadastro de clientes, com muitos campos e telas, em três semanas. Qual é a melhor primeira entrega?",
+        "o": [
+          "Criar todas as tabelas do banco, já com os campos que virão",
+          "Cadastrar um cliente só com nome e telefone, até o banco",
+          "Desenhar e programar todas as telas, sem gravar nada ainda",
+          "Escrever um documento com todos os campos e regras do cadastro"
+        ],
+        "c": 1,
+        "e": [
+          "Ninguém consegue usar tabelas. Se um campo estiver errado, só se descobre no fim.",
+          "Atravessa tela, regra e banco. Alguém já consegue usar, e os problemas de encaixe aparecem na primeira semana.",
+          "Parece adiantado, mas a parte de juntar tudo, a mais arriscada, fica para o fim.",
+          "Combinar o básico ajuda, mas três semanas de regras sem uso real viram palpite."
+        ],
+        "t": "primeira fatia"
+      },
+      {
+        "id": "time-2",
+        "n": 1,
+        "q": "Na reunião diária, cada pessoa fala por um minuto. Qual fala mais ajuda o time?",
+        "o": [
+          "\"Ontem trabalhei bastante na busca, e hoje vou continuar trabalhando nela.\"",
+          "\"A busca falhava com acento. Testei três bibliotecas, e a primeira tinha um problema que...\"",
+          "\"Está tudo no quadro, não tenho nada a acrescentar.\"",
+          "\"A busca está pronta. Hoje começo o filtro, mas falta o acesso ao banco de testes.\""
+        ],
+        "c": 3,
+        "e": [
+          "Não dá para saber se falta uma hora ou uma semana, nem se algo trava.",
+          "É assunto para depois, com quem precisa desse detalhe. Aqui consome o tempo de todos.",
+          "O quadro não mostra que falta um acesso. O bloqueio só aparece se alguém falar.",
+          "O time sabe o que mudou, o que vem e onde pode ajudar."
+        ],
+        "t": "reunião diária"
+      },
+      {
+        "id": "time-3",
+        "n": 1,
+        "q": "O time combinou: pronto quer dizer testado, revisado e publicado. Uma pessoa diz: \"terminei, só falta revisar e publicar\". Onde fica a tarefa no quadro?",
+        "o": [
+          "Em andamento, porque ainda não cumpre o combinado",
+          "Em pronto, com uma tarefa nova para revisar e publicar",
+          "Em pronto, porque a parte de programar foi concluída",
+          "Em pronto, com um aviso de que está 90% concluída"
+        ],
+        "c": 0,
+        "e": [
+          "O quadro serve para saber o que já dá para usar. Falta revisar e publicar, então ainda não dá.",
+          "O quadro mostraria algo acabado que ninguém pode usar. O trabalho que falta fica escondido em outro lugar.",
+          "Programar é uma parte. A definição combinada inclui a revisão e a publicação.",
+          "Os 10% que faltam costumam ser os que mais demoram. Pronto é sim ou não."
+        ],
+        "t": "definição de pronto"
+      },
+      {
+        "id": "time-4",
+        "n": 2,
+        "q": "Vendas e suporte pedem, cada um, algo urgente. Só cabe um pedido nesta semana. O que você faz?",
+        "o": [
+          "Fazer metade de cada um, para que ninguém fique sem nada",
+          "Fazer o que chegou primeiro, para ser justo com quem pediu",
+          "Levar os dois a quem prioriza, com custo e efeito de cada",
+          "Fazer o mais rápido e contar ao outro time só no fim da semana"
+        ],
+        "c": 2,
+        "e": [
+          "Na sexta, nenhum dos dois está pronto. As duas áreas continuam com o problema.",
+          "A ordem de chegada não diz qual problema causa mais prejuízo.",
+          "A escolha afeta duas áreas, então precisa de quem responde por ela, e com informação para decidir.",
+          "Você decidiu sozinho por duas áreas, e uma delas perdeu a semana esperando."
+        ],
+        "t": "prioridade em conflito"
+      },
+      {
+        "id": "time-5",
+        "n": 2,
+        "q": "Um time de quatro pessoas tem onze tarefas em andamento, e nada ficou pronto em duas semanas. O que tentar primeiro?",
+        "o": [
+          "Começar as tarefas mais fáceis da lista, para ganhar ritmo",
+          "Não começar nada novo e juntar gente nas quase prontas",
+          "Aumentar a reunião diária para uma hora, com detalhe de tudo",
+          "Pedir horas extras até a lista de onze tarefas baixar"
+        ],
+        "c": 1,
+        "e": [
+          "Passaria de onze para mais tarefas abertas. O problema é terminar, e não começar.",
+          "Cada tarefa aberta divide a atenção. Terminar algumas libera as pessoas e mostra onde elas travavam.",
+          "Mais tempo falando sobre onze tarefas não reduz as onze.",
+          "O cansaço aumenta o erro, e o time volta a abrir tarefas do mesmo jeito."
+        ],
+        "t": "trabalho demais ao mesmo tempo"
+      },
+      {
+        "id": "time-6",
+        "n": 2,
+        "q": "Todo mês o time faz uma reunião de melhoria, lista uns dez problemas e nada muda. O que propor?",
+        "o": [
+          "Descrever cada problema com mais detalhe na ata da reunião",
+          "Cancelar a reunião, já que ela não traz resultado",
+          "Escolher uma mudança, com responsável e data para conferir",
+          "Distribuir os dez problemas, um ou mais para cada pessoa"
+        ],
+        "c": 2,
+        "e": [
+          "O time já sabe quais são os problemas. O que falta é alguém agir sobre um deles.",
+          "O time perderia o único momento de ajustar o jeito de trabalhar. Dá para consertar a reunião.",
+          "Uma ação pequena e com dono acontece. Na próxima reunião, o time vê se funcionou e escolhe outra.",
+          "Dez mudanças disputam espaço com o trabalho do mês, e quase nenhuma termina."
+        ],
+        "t": "melhoria que sai do papel"
+      }
+    ],
+    "reforco": {
+      "ideia": "Um time é como uma cozinha de restaurante em dia cheio. Vinte pratos pela metade não alimentam ninguém. Quatro prontos, sim. Por isso se combina o que é \"pronto\", se avisa em voz alta quando falta ingrediente e se termina um pedido antes de abrir outro.",
+      "exemplo": "Objetivo: a escola quer avisar os pais sobre faltas.\n\nEntrega 1: a secretaria marca a falta e envia uma mensagem à mão, com texto pronto. Entrega 2: o sistema envia sozinho. Entrega 3: o pai responde com a justificativa.\n\nA primeira já serve na segunda-feira. O retorno dela pode mudar a terceira.",
+      "exercicio": "Pegue um projeto seu ou da faculdade e escreva o objetivo em uma frase. Divida em três entregas, cada uma com até uma semana e com algo que outra pessoa já consiga usar. Para cada uma, escreva em uma linha como saber que está pronta.",
+      "confere": "Se o projeto parasse depois da primeira entrega, alguém ainda teria algo útil. Nenhuma se chama \"banco\", \"telas\" ou \"testes\", que são camadas, e não entregas."
+    }
+  },
+  "ingles": {
+    "niveis": [
+      "Lê mensagens de erro e instruções curtas em inglês e diz em português o que fazer.",
+      "Lê uma página de documentação e escreve commits, issues e mensagens curtas que os outros entendem.",
+      "Escreve um README em inglês e conta um projeto por dois minutos, com perguntas no fim.",
+      "Participa de uma conversa de trabalho em inglês com outra pessoa e resolve mal-entendidos na hora."
+    ],
+    "perguntas": [
+      {
+        "id": "ingles-1",
+        "n": 1,
+        "q": "O terminal mostra: \"Permission denied: you need write access to this folder.\" O que está faltando?",
+        "o": [
+          "A pasta, que não foi encontrada",
+          "Espaço em disco para gravar",
+          "A senha, que foi digitada errada",
+          "Autorização para gravar na pasta"
+        ],
+        "c": 3,
+        "e": [
+          "Isso seria \"No such file or directory\". \"Denied\" quer dizer que o acesso foi negado.",
+          "A mensagem para isso costuma ser \"No space left on device\".",
+          "Seria algo como \"Incorrect password\". A mensagem fala de permissão na pasta, e não de senha.",
+          "\"Write access\" é permissão de escrita. Você talvez consiga ler a pasta, mas não gravar nela."
+        ],
+        "t": "mensagem de erro"
+      },
+      {
+        "id": "ingles-2",
+        "n": 1,
+        "q": "A documentação diz: \"We currently support Python 3.10 or later.\" O que isso quer dizer?",
+        "o": [
+          "Funciona com o Python 3.10 ou mais antigo",
+          "Hoje funciona com o Python 3.10 ou mais novo",
+          "Vai funcionar com o Python 3.10 mais tarde",
+          "Funciona corretamente só com o Python 3.10"
+        ],
+        "c": 1,
+        "e": [
+          "Isso seria \"3.10 or earlier\". \"Later\" aponta para a frente.",
+          "\"Currently\" é \"atualmente\", e \"or later\", em versões, é \"ou mais recente\".",
+          "\"Later\" sozinho pode ser \"mais tarde\", mas \"or later\" depois de um número fala de versão.",
+          "\"Currently\" parece \"corretamente\", mas não é. \"Corretamente\" seria \"correctly\", e \"só\" seria \"only\"."
+        ],
+        "t": "versões e palavras enganosas"
+      },
+      {
+        "id": "ingles-3",
+        "n": 1,
+        "q": "Você corrigiu um erro que aparecia no login com o e-mail vazio. Qual mensagem está em inglês correto?",
+        "o": [
+          "Fix login error when is empty the email",
+          "Fix error of login when email empty is",
+          "Fix login error when email is empty",
+          "Correct the login error with the email it is empty"
+        ],
+        "c": 2,
+        "e": [
+          "É a ordem do português: \"quando está vazio o e-mail\". Em inglês, o sujeito vem antes do verbo.",
+          "O verbo \"is\" vem antes de \"empty\". E se diz \"login error\", com a palavra principal no fim.",
+          "Começa com o verbo na forma simples, como é costume, e segue a ordem sujeito, verbo e adjetivo.",
+          "Sobra um sujeito: \"the email\" e \"it\" são a mesma coisa. \"Correct\" existe, mas \"fix\" é o usual."
+        ],
+        "t": "mensagem de commit em inglês"
+      },
+      {
+        "id": "ingles-4",
+        "n": 2,
+        "q": "A documentação diz: \"You must renew the token every 24 hours. You should store it on the server. You may create more than one.\" O que é obrigatório?",
+        "o": [
+          "Renovar o token a cada 24 horas",
+          "Guardar o token no servidor",
+          "Criar mais de um token",
+          "As três ações, porque todas usam \"you\""
+        ],
+        "c": 0,
+        "e": [
+          "\"Must\" indica obrigação. Sem isso, a integração para de funcionar ou descumpre a regra.",
+          "\"Should\" é recomendação forte. Há bons motivos para seguir, mas o texto não a trata como exigência.",
+          "\"May\" dá permissão: você pode criar outro, se quiser.",
+          "O que muda o peso é o verbo depois de \"you\": must, should ou may."
+        ],
+        "t": "obrigação, conselho e permissão"
+      },
+      {
+        "id": "ingles-5",
+        "n": 2,
+        "q": "Um colega escreve: \"This page returns 404 unless the user is an admin.\" Quem vê o erro 404?",
+        "o": [
+          "Quem é administrador",
+          "Todos, inclusive o administrador",
+          "Quem não é administrador",
+          "Ninguém, enquanto houver um administrador"
+        ],
+        "c": 2,
+        "e": [
+          "Isso seria \"if the user is an admin\". O \"unless\" inverte a condição.",
+          "O \"unless\" abre uma exceção, então alguém fica de fora do erro.",
+          "\"Unless\" quer dizer \"a não ser que\". A exceção é o administrador, e o resto recebe 404.",
+          "A frase fala de quem está acessando a página, e não de existir um administrador no sistema."
+        ],
+        "t": "frase com unless"
+      },
+      {
+        "id": "ingles-6",
+        "n": 2,
+        "q": "Em uma reunião em inglês, você perdeu o final do que a pessoa disse. Qual frase é clara e educada?",
+        "o": [
+          "\"I don't understand nothing. Repeat the last part, please.\"",
+          "\"Sorry, I didn't catch the last part. Could you say it again?\"",
+          "\"Yes, sure, I agree with you. Let's continue the meeting.\"",
+          "\"Explain me again the final, because I lost it, please.\""
+        ],
+        "c": 1,
+        "e": [
+          "Em inglês padrão, seria \"I don't understand anything\". E \"repeat\" sozinho soa como ordem.",
+          "Diz qual parte faltou e pede com \"could you\", que soa educado. \"Catch\" aqui é \"conseguir ouvir ou entender\".",
+          "Concordar com o que você não ouviu pode virar uma tarefa que você não sabe que aceitou.",
+          "O certo é \"explain it to me\". E \"final\" não quer dizer \"fim da frase\": diga \"the last part\" ou \"the end\"."
+        ],
+        "t": "pedir para repetir"
+      }
+    ],
+    "reforco": {
+      "ideia": "Ler documentação em inglês é como andar em uma cidade nova com placas. Você não precisa conhecer todas as palavras, e sim as placas que mudam o caminho: must, should, may, unless, only, before, instead. Ache o verbo principal, depois essas palavras, e só então procure o que faltou.",
+      "exemplo": "\"Do not run this command unless you have a backup.\"\n\nSepare em duas partes. \"Do not run this command\": não rode este comando. \"Unless you have a backup\": a não ser que você tenha uma cópia de segurança. Juntando: primeiro a cópia, depois o comando.",
+      "exercicio": "Abra o README em inglês de uma ferramenta que você usa. Copie três frases que tenham must, should, may, only ou unless. Escreva em português o que cada uma manda fazer, sem tradutor. Depois escreva em inglês a mensagem de um commit seu.",
+      "confere": "Compare com um tradutor: o que é obrigatório, recomendado ou opcional precisa bater, mesmo que as palavras mudem. A mensagem do commit começa com um verbo na forma simples, como Add, Fix ou Remove, e diz o que mudou."
+    }
+  },
+  "carreira": {
+    "niveis": [
+      "Descreve um projeto seu com fatos que outra pessoa pode conferir e separa o que usou do que só estudou.",
+      "Adapta currículo e perfil a uma vaga e conta uma situação real com problema, ação e resultado.",
+      "Sustenta uma entrevista sobre os próprios projetos, com decisões, números verdadeiros e limites.",
+      "Faz entrevistas simuladas com alguém da área e muda a resposta com base no retorno recebido."
+    ],
+    "perguntas": [
+      {
+        "id": "carreira-1",
+        "n": 1,
+        "q": "Você estuda dados e procura o primeiro estágio. Qual linha funciona melhor no currículo?",
+        "o": [
+          "Painel em Power BI com dados públicos de acidentes; código no GitHub",
+          "Conhecimento avançado em dados, IA, nuvem e várias linguagens",
+          "Pessoa proativa, dedicada, com facilidade para trabalhar em equipe",
+          "Analista de dados com experiência em projetos para empresas"
+        ],
+        "c": 0,
+        "e": [
+          "Mostra o que você fez, com qual ferramenta e onde conferir.",
+          "É muito amplo e não dá para conferir. Na entrevista, qualquer pergunta mais funda desmonta a linha.",
+          "Qualquer candidato pode escrever isso. Uma situação real mostra melhor.",
+          "Se foram projetos de estudo, a frase não é verdadeira. Uma pergunta sobre a empresa já revela."
+        ],
+        "t": "evidência no currículo"
+      },
+      {
+        "id": "carreira-2",
+        "n": 1,
+        "q": "A vaga júnior pede SQL, Python e Power BI, e lista Airflow como desejável. Você já fez projetos com os três primeiros. O que fazer?",
+        "o": [
+          "Estudar Airflow por dois meses e só então se candidatar",
+          "Candidatar-se e pôr \"Airflow, intermediário\" no currículo",
+          "Candidatar-se, dizendo que ainda não usou Airflow",
+          "Procurar só vagas em que você atenda a todos os itens"
+        ],
+        "c": 2,
+        "e": [
+          "A vaga pode fechar antes. Você já atende ao que ela exige.",
+          "Uma pergunta simples mostra que não é verdade, e as três habilidades reais perdem crédito.",
+          "Você atende ao que é exigido. \"Desejável\" é bônus, e a honestidade evita surpresa na entrevista.",
+          "Listas de vaga costumam misturar o necessário com o ideal. Você deixaria de lado muitas que servem."
+        ],
+        "t": "vaga que pede mais do que você tem"
+      },
+      {
+        "id": "carreira-3",
+        "n": 1,
+        "q": "Quem recruta abre o seu projeto no GitHub e fica um minuto. O que mais ajuda?",
+        "o": [
+          "Muitos repositórios com exercícios de cursos",
+          "Um README com o problema, uma imagem e como rodar",
+          "Comentários em todas as linhas do código",
+          "Um gráfico de atividade com commits todos os dias"
+        ],
+        "c": 1,
+        "e": [
+          "O projeto que importa se perde no meio, e exercício igual ao de todos diz pouco sobre você.",
+          "Em um minuto, dá para entender para que serve e ver que funciona.",
+          "Em um minuto, a pessoa dificilmente chega ao código. A primeira tela é o README.",
+          "Mostra frequência, e não o que você sabe fazer. Não explica o projeto aberto."
+        ],
+        "t": "projeto que se entende rápido"
+      },
+      {
+        "id": "carreira-4",
+        "n": 2,
+        "q": "Na entrevista, pedem: \"Conte uma vez em que algo deu errado em um projeto seu.\" Supondo que todas sejam verdade, qual resposta é a mais forte?",
+        "o": [
+          "\"Sou muito perfeccionista, então às vezes demoro mais do que deveria para entregar.\"",
+          "\"Um colega fez a consulta errada e o trabalho atrasou, mas eu avisei desde o começo.\"",
+          "\"Não me lembro de nada sério, porque costumo planejar bem antes de começar.\"",
+          "\"O painel dobrou as vendas. Achei a junção que repetia linhas e hoje confiro o total antes.\""
+        ],
+        "c": 3,
+        "e": [
+          "É um elogio disfarçado. A pergunta pede uma situação, com começo e fim.",
+          "O foco vai para a culpa do outro. Falta o que você fez para resolver.",
+          "Quem entrevista entende que faltou experiência ou franqueza. Todo projeto tem um erro para contar.",
+          "Tem um erro concreto, como você achou e o que mudou no seu jeito de trabalhar."
+        ],
+        "t": "contar um erro"
+      },
+      {
+        "id": "carreira-5",
+        "n": 2,
+        "q": "O teste para casa vence hoje, e uma das quatro partes não funciona. O que entregar?",
+        "o": [
+          "As três prontas, com um texto dizendo o que falta e como faria",
+          "As quatro, torcendo para ninguém rodar a que não funciona",
+          "As quatro, com a última copiada de um projeto que você achou",
+          "Nada: é melhor desistir do que mostrar algo incompleto"
+        ],
+        "c": 0,
+        "e": [
+          "Mostra o que você sabe, que sabe priorizar e que avisa. Isso também está em avaliação.",
+          "Quem avalia costuma rodar. Achar a falha sem aviso pesa mais que a parte incompleta.",
+          "Podem pedir que você explique ou mude o código na conversa seguinte. E é apresentar como seu o que não é.",
+          "Você joga fora três partes que funcionam. Muita gente entrega incompleto, e o aviso faz diferença."
+        ],
+        "t": "teste para casa incompleto"
+      },
+      {
+        "id": "carreira-6",
+        "n": 2,
+        "q": "Você quer falar no LinkedIn com alguém que trabalha no time da vaga. Qual mensagem tem mais chance de resposta?",
+        "o": [
+          "\"Oi, tudo bem? Vi que você trabalha na empresa. Pode me indicar para a vaga?\"",
+          "\"Prezado profissional, admiro sua trajetória e gostaria de fazer parte da sua rede de contatos.\"",
+          "\"Segue meu currículo. Tenho 22 anos, comecei em 2023 e vou contar toda a minha história até aqui...\"",
+          "\"Li seu texto sobre os dados de ônibus e fiz um projeto parecido. Posso fazer duas perguntas sobre a vaga júnior?\""
+        ],
+        "c": 3,
+        "e": [
+          "Pede que alguém arrisque o próprio nome por quem nunca viu. A indicação vem depois da conversa.",
+          "Serve para qualquer pessoa, e quem recebe percebe. Não há pergunta para responder.",
+          "É longa e não diz o que você quer. Quem recebe precisa ler tudo para descobrir.",
+          "Mostra por que você escolheu essa pessoa e pede algo pequeno, fácil de aceitar."
+        ],
+        "t": "primeiro contato"
+      }
+    ],
+    "reforco": {
+      "ideia": "Candidatura é como vender um bolo. Dizer \"sou ótimo confeiteiro\" convence pouco. Um pedaço para provar convence mais. O projeto é o pedaço, o currículo é a vitrine que leva até ele, e a entrevista é a hora de contar como você fez, inclusive a fornada que queimou.",
+      "exemplo": "Antes: \"Conhecimento em Python e análise de dados.\"\n\nDepois: \"Programa em Python que junta as contas da casa de três bancos e mostra o gasto por categoria. Uso todo mês. Código e imagens no GitHub.\"\n\nO segundo cabe em três linhas, dá para conferir e já sugere uma pergunta de entrevista que você sabe responder.",
+      "exercicio": "Escolha um projeto seu. Escreva quatro frases: o problema, o que você fez, uma decisão com o motivo e o resultado verdadeiro, mesmo que pequeno. Leia em voz alta, com o relógio ligado, e grave.",
+      "confere": "A gravação tem até um minuto, e cada frase aguenta a pergunta \"como assim?\". Mostre a alguém e peça que repita o que você fez. Se a pessoa errar, a frase que falhou é a que você reescreve."
+    }
+  }
+}

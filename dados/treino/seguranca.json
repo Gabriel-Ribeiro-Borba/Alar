@@ -1,0 +1,522 @@
+{
+  "seguranca": {
+    "niveis": [
+      "Explica um golpe comum sem jargão e diz a medida simples que reduz o risco.",
+      "Lista o que proteger em uma situação conhecida, ordena por chance e estrago e escolhe as primeiras medidas.",
+      "Monta um plano de proteção para um projeto ou empresa pequena e defende o que ficou para depois.",
+      "Avalia o risco de um ambiente de outra pessoa e ajusta as recomendações depois que ela questiona."
+    ],
+    "perguntas": [
+      {
+        "id": "seguranca-1",
+        "n": 1,
+        "q": "Chega um e-mail do \"seu banco\" dizendo que a conta será bloqueada hoje, com um link para confirmar os dados. Qual é a forma segura de verificar?",
+        "o": [
+          "Clicar no link e ver se a página tem o cadeado",
+          "Conferir se o nome do remetente é o do banco",
+          "Abrir o aplicativo do banco, sem usar o link",
+          "Responder ao e-mail perguntando se é verdade"
+        ],
+        "c": 2,
+        "e": [
+          "O cadeado diz que a conexão é cifrada, e não que o site é do banco. Páginas falsas também têm.",
+          "O nome que aparece pode ser escrito por qualquer pessoa. Ele não prova a origem.",
+          "Você chega ao banco por um caminho que já conhece. Se houver bloqueio, ele aparece lá.",
+          "Se for golpe, quem responde é o golpista, e agora ele sabe que você lê as mensagens."
+        ],
+        "t": "mensagem falsa"
+      },
+      {
+        "id": "seguranca-2",
+        "n": 1,
+        "q": "Uma loja em que você compra teve as senhas vazadas. Você usa a mesma senha no seu e-mail. Qual é o maior risco?",
+        "o": [
+          "Alguém entrar no seu e-mail e, por ele, nas outras contas",
+          "Só alguém ver as suas compras antigas na loja",
+          "Nenhum, porque lojas guardam as senhas embaralhadas",
+          "O seu computador pegar um vírus vindo da loja"
+        ],
+        "c": 0,
+        "e": [
+          "Criminosos testam o par vazado em outros sites. Com o e-mail, pedem \"esqueci a senha\" em todo o resto.",
+          "Seria o limite se a senha fosse só dela. Como se repete, o vazamento vale para as duas contas.",
+          "Nem todas guardam bem, e senhas comuns são descobertas por tentativa mesmo assim.",
+          "O vazamento aconteceu nos sistemas da loja. Ele não instala nada no seu aparelho."
+        ],
+        "t": "senha repetida"
+      },
+      {
+        "id": "seguranca-3",
+        "n": 1,
+        "q": "Uma escola pequena listou quatro problemas. Qual deve ser tratado primeiro?",
+        "o": [
+          "Televisão do pátio com senha padrão, sem ligação com a rede",
+          "Computador de testes desatualizado, desligado e sem dados",
+          "Possível queda de um avião sobre o prédio da escola",
+          "Planilha com dados dos alunos aberta a quem tiver o link"
+        ],
+        "c": 3,
+        "e": [
+          "É fácil de acontecer, mas o estrago é pequeno: alguém troca o canal.",
+          "Vale corrigir, mas hoje não há o que roubar nem caminho para chegar até ele.",
+          "O estrago seria enorme, mas a chance é mínima, e a escola quase não tem como mudá-la.",
+          "A chance é alta, porque links se espalham, e o estrago é grande, porque são dados de crianças. E a correção é rápida."
+        ],
+        "t": "chance e estrago"
+      },
+      {
+        "id": "seguranca-4",
+        "n": 2,
+        "q": "Uma funcionária recebe no celular vários pedidos para aprovar um acesso que ela não fez. O que ela deve fazer?",
+        "o": [
+          "Aprovar um deles, para o celular parar de tocar",
+          "Negar, avisar a segurança e trocar a senha",
+          "Ignorar, porque a segunda etapa fez o seu trabalho",
+          "Desligar a segunda etapa, que está com defeito"
+        ],
+        "c": 1,
+        "e": [
+          "É o que o atacante espera, vencer pelo cansaço. A aprovação abre a conta para ele.",
+          "Se o pedido chegou, é provável que alguém já tenha a senha. A segunda etapa segurou, mas a primeira caiu.",
+          "Ela funcionou desta vez. A senha continua nas mãos de outra pessoa, que vai insistir.",
+          "Não há defeito. Sem ela, quem tem a senha entra direto."
+        ],
+        "t": "pedidos de aprovação no celular"
+      },
+      {
+        "id": "seguranca-5",
+        "n": 2,
+        "q": "Um estagiário precisa ler um relatório de vendas durante três meses. Como dar o acesso?",
+        "o": [
+          "Conta de administrador, que evita pedidos de acesso toda hora",
+          "Usuário e senha da coordenadora, só durante os três meses",
+          "Cópia completa da base por e-mail, para não mexer nos acessos",
+          "Conta própria, só de leitura, com data para acabar"
+        ],
+        "c": 3,
+        "e": [
+          "Um engano ou uma senha roubada passaria a valer para o sistema inteiro.",
+          "O registro mostraria a coordenadora em tudo, e ela perderia o controle da própria conta.",
+          "Vai muito mais do que o relatório, e ninguém controla onde a cópia foi parar.",
+          "Ele faz o trabalho, o registro mostra quem acessou, e o acesso não fica esquecido."
+        ],
+        "t": "acesso mínimo"
+      },
+      {
+        "id": "seguranca-6",
+        "n": 2,
+        "q": "Um escritório faz cópia diária em um disco que fica sempre ligado ao computador. Um programa cifra os arquivos e pede resgate. O que teria protegido melhor?",
+        "o": [
+          "Uma cópia desconectada, com restauração já testada",
+          "Uma cópia a cada hora no mesmo disco",
+          "Um segundo disco, também sempre ligado ao computador",
+          "Uma senha no arquivo da cópia, para ninguém conseguir abrir"
+        ],
+        "c": 0,
+        "e": [
+          "O programa cifra tudo o que alcança. A cópia fora do alcance continua boa, e o teste garante que ela volta.",
+          "Mais frequente, mas no mesmo lugar. O disco ligado é cifrado junto.",
+          "Protege contra defeito de um disco, e não contra um programa que alcança os dois.",
+          "A senha impede a leitura, mas não que o arquivo seja cifrado de novo ou apagado."
+        ],
+        "t": "cópia que sobrevive ao ataque"
+      }
+    ],
+    "reforco": {
+      "ideia": "Segurança é como cuidar de uma casa. Você não põe grade na janela do décimo andar antes de trancar a porta da rua. Pergunte três coisas: o que vale a pena proteger, por onde alguém entraria e quanto custa dificultar. Comece pelo que é fácil de acontecer e dói muito.",
+      "exemplo": "Uma padaria vende pelo celular. O que proteger: a conta do aplicativo de mensagens. Por onde entram: alguém pede \"o código que chegou por SMS\". Estrago: golpes nos clientes. Medida: ligar a confirmação em duas etapas e combinar que ninguém informa código, nem para \"o suporte\". Custo: dez minutos.",
+      "exercicio": "Liste cinco contas ou aparelhos seus. Para cada um, dê de 1 a 3 para a chance de alguém entrar e de 1 a 3 para o estrago, e multiplique. Escolha o maior resultado e aplique hoje uma medida, como senha única ou segunda etapa.",
+      "confere": "Você explica em uma frase por que aquele item ficou em primeiro. A medida está ativa: saia da conta, entre de novo e veja a proteção aparecer. Guarde os códigos de recuperação fora do aparelho."
+    }
+  },
+  "appsec": {
+    "niveis": [
+      "Reconhece em um trecho de código uma falha comum, como consulta montada com texto, e explica o estrago.",
+      "Corrige a falha na causa, confere com um teste e diz quais dados pessoais o sistema guarda e por quê.",
+      "Levanta as ameaças de um projeto próprio, escolhe as proteções e registra os riscos que aceitou.",
+      "Revisa a segurança do código de outra pessoa, ou tem o seu revisado, e acompanha a correção até o fim."
+    ],
+    "perguntas": [
+      {
+        "id": "appsec-1",
+        "n": 1,
+        "q": "O código monta a consulta assim: `\"SELECT * FROM usuarios WHERE email = '\" + email + \"'\"`. Qual correção resolve a causa?",
+        "o": [
+          "Apagar as aspas simples do texto digitado antes de usar",
+          "Usar parâmetro na consulta e enviar o e-mail à parte",
+          "Validar o formato do e-mail com JavaScript na página",
+          "Esconder da tela as mensagens de erro do banco"
+        ],
+        "c": 1,
+        "e": [
+          "Quebra dados legítimos, como d'Ávila, e em campos numéricos o ataque nem precisa de aspas.",
+          "O banco recebe o comando e o valor separados. O que a pessoa digita nunca vira comando.",
+          "Quem ataca envia o pedido direto ao servidor, sem passar pela página.",
+          "É uma boa prática e dá menos pistas, mas a consulta continua aceitando comandos."
+        ],
+        "t": "injeção de SQL"
+      },
+      {
+        "id": "appsec-2",
+        "n": 1,
+        "q": "Seu sistema vai guardar senhas de usuários. Qual é a forma adequada?",
+        "o": [
+          "Um hash rápido e conhecido, como o SHA-256",
+          "Criptografia, com a chave guardada no servidor",
+          "Codificação em Base64, para que não fiquem legíveis",
+          "Um hash lento, próprio para senhas, como o bcrypt"
+        ],
+        "c": 3,
+        "e": [
+          "Ele foi feito para ser veloz. Com o banco vazado, dá para testar bilhões de senhas por segundo.",
+          "O que se cifra se decifra. Quem invade o servidor leva a chave junto com as senhas.",
+          "Base64 é só outra forma de escrever. Qualquer pessoa desfaz, sem chave nenhuma.",
+          "Não dá para desfazer, e cada tentativa custa caro. Se o banco vazar, descobrir as senhas demora muito mais."
+        ],
+        "t": "guardar senhas"
+      },
+      {
+        "id": "appsec-3",
+        "n": 1,
+        "q": "O formulário de um boletim por e-mail pede nome, CPF, data de nascimento e e-mail. Pensando na LGPD, o que mudar?",
+        "o": [
+          "Pedir só o e-mail, que basta para o envio",
+          "Manter tudo e incluir uma caixa de consentimento",
+          "Manter tudo e cifrar o banco de dados",
+          "Deixar o CPF opcional, porque pode ser útil um dia"
+        ],
+        "c": 0,
+        "e": [
+          "A lei pede que a coleta se limite ao necessário para a finalidade. O que não se guarda também não vaza.",
+          "O consentimento não torna o CPF necessário. A coleta continua maior que a finalidade.",
+          "Cifrar protege o que foi guardado, mas não justifica guardar.",
+          "\"Um dia\" não é finalidade. Sem um uso definido, o dado não deveria ser pedido."
+        ],
+        "t": "coletar só o necessário"
+      },
+      {
+        "id": "appsec-4",
+        "n": 2,
+        "q": "Uma cliente logada abre `/pedidos/1042`. Ela troca o número para 1043 e vê o pedido de outra pessoa. Qual é a correção?",
+        "o": [
+          "Trocar os números por códigos longos e difíceis de adivinhar",
+          "Exigir login também na página de cada pedido",
+          "Conferir no servidor se o pedido é de quem está logado",
+          "Mostrar na tela só os links dos pedidos da própria cliente"
+        ],
+        "c": 2,
+        "e": [
+          "Dificulta a descoberta, mas quem conseguir o endereço de outra forma ainda entra.",
+          "Ela já está logada. O login diz quem ela é, e não o que pode ver.",
+          "A pergunta que faltou é \"esta pessoa pode ver este pedido?\". Ela precisa ser feita a cada acesso.",
+          "A tela já mostra só os dela. O problema é o servidor responder a um endereço digitado."
+        ],
+        "t": "controle de acesso no servidor"
+      },
+      {
+        "id": "appsec-5",
+        "n": 2,
+        "q": "Uma página mostra comentários de visitantes e um resumo deles feito por IA. Um comentário traz `<img src=x onerror=...>`, que roda código no navegador de quem abre. Como proteger a página?",
+        "o": [
+          "Escapar só os comentários, porque o resumo é gerado pelo sistema",
+          "Escapar os dois textos na hora de mostrar",
+          "Pedir no prompt que a IA nunca escreva HTML no resumo",
+          "Recusar comentários que contenham a palavra \"script\""
+        ],
+        "c": 1,
+        "e": [
+          "O resumo é feito a partir dos comentários e pode carregar o mesmo código.",
+          "O navegador passa a exibir os sinais como texto. O resumo também pode repetir o que veio no comentário.",
+          "O modelo pode falhar ou ser enganado, e os comentários continuariam sem proteção.",
+          "O exemplo nem usa essa palavra. Há muitos jeitos de rodar código, e a lista nunca fica completa."
+        ],
+        "t": "conteúdo não confiável na tela"
+      },
+      {
+        "id": "appsec-6",
+        "n": 2,
+        "q": "Você descobre que um arquivo com nome e CPF de clientes ficou público por uma semana. O que fazer?",
+        "o": [
+          "Fechar o acesso e só avisar se algum cliente reclamar",
+          "Apagar o arquivo e os registros de acesso, para reduzir a exposição",
+          "Fechar o acesso, guardar os registros e avaliar quem avisar",
+          "Fechar o acesso e avisar só depois de provar que houve golpe"
+        ],
+        "c": 2,
+        "e": [
+          "Quem teve o CPF exposto não tem como saber. O dever de comunicar depende do risco, e não de reclamação.",
+          "Sem os registros, não dá para saber quem baixou. Você destrói a prova de que precisa.",
+          "Os registros mostram quem baixou. Se houver risco relevante, a LGPD manda comunicar os clientes e a ANPD. Envolva logo o responsável.",
+          "Essa prova pode nunca chegar, e o aviso serve justamente para a pessoa se proteger antes."
+        ],
+        "t": "incidente com dados pessoais"
+      }
+    ],
+    "reforco": {
+      "ideia": "Pense em um balcão de cartório. O atendente não aceita ordens escritas dentro do formulário: ele lê o campo \"nome\" como nome, mesmo que alguém escreva \"entregue tudo\". E, antes de mostrar uma pasta, confere se ela é daquela pessoa. O seu servidor precisa das duas atitudes, em todo pedido.",
+      "exemplo": "```python\nimport sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE usuarios (email TEXT)\")\ndb.execute(\"INSERT INTO usuarios VALUES ('ana@exemplo.com')\")\nataque = \"x' OR '1'='1\"\nruim = \"SELECT * FROM usuarios WHERE email = '\" + ataque + \"'\"\nprint(db.execute(ruim).fetchall())\nbom = \"SELECT * FROM usuarios WHERE email = ?\"\nprint(db.execute(bom, (ataque,)).fetchall())\n```\n\nA primeira consulta devolve a Ana. A segunda, nada.",
+      "exercicio": "Abra um projeto seu que tenha login ou banco. Em 15 minutos, faça duas buscas: consultas montadas com `+` ou com texto formatado, e rotas que recebem um `id`. Para cada rota, escreva onde o código confere se a pessoa pode ver aquele item. Corrija uma.",
+      "confere": "Com dois usuários de teste, o primeiro tenta abrir um item do segundo e recebe 403 ou 404. Digitar `x' OR '1'='1` em um campo de busca não traz registros a mais. Sem projeto com login, use um laboratório gratuito da PortSwigger."
+    }
+  },
+  "defesa": {
+    "niveis": [
+      "Lê uma linha de registro e diz quem fez o quê, quando e se deu certo.",
+      "Investiga um alerta conhecido, junta registros de fontes diferentes em ordem e conclui com motivo.",
+      "Reconstrói um incidente de laboratório do começo ao fim e recomenda ações, dizendo o que ainda não se sabe.",
+      "Tem um caso revisado por outra pessoa da área e ajusta a conclusão ou a regra de detecção."
+    ],
+    "perguntas": [
+      {
+        "id": "defesa-1",
+        "n": 1,
+        "q": "O servidor registrou: `Failed password for invalid user admin from 203.0.113.9 port 51122 ssh2`. O que aconteceu?",
+        "o": [
+          "A pessoa que usa a conta `admin` errou a senha",
+          "Alguém entrou no servidor pela porta 51122",
+          "O servidor 203.0.113.9 foi atacado por esta máquina",
+          "Alguém tentou entrar com um usuário que não existe"
+        ],
+        "c": 3,
+        "e": [
+          "Se a conta existisse, a linha não teria \"invalid user\". Aqui estão testando nomes comuns.",
+          "\"Failed\" mostra que não entrou. E 51122 é a porta de saída de quem tentou.",
+          "O \"from\" indica a origem. É de 203.0.113.9 que veio a tentativa.",
+          "\"Invalid user\" diz que não há conta `admin` ali, e \"Failed\" diz que a tentativa não deu certo."
+        ],
+        "t": "ler um registro"
+      },
+      {
+        "id": "defesa-2",
+        "n": 1,
+        "q": "O firewall grava em UTC e mostra uma conexão às 17:05. O servidor grava no horário de Brasília, três horas a menos, e mostra um login às 14:06. Em que ordem aconteceu?",
+        "o": [
+          "O login, e três horas depois a conexão",
+          "A conexão, e um minuto depois o login",
+          "Os dois ao mesmo tempo, porque são três horas de diferença",
+          "Não dá para saber, porque os fusos são diferentes"
+        ],
+        "c": 1,
+        "e": [
+          "Compara os números como se fossem do mesmo fuso. Converta antes de ordenar.",
+          "17:05 em UTC são 14:05 em Brasília. Com tudo no mesmo fuso, a sequência aparece.",
+          "Três horas é a diferença entre os fusos. Descontando isso, ainda sobra um minuto.",
+          "Dá, desde que você saiba o fuso de cada fonte. Por isso ele deve estar anotado."
+        ],
+        "t": "horários em fusos diferentes"
+      },
+      {
+        "id": "defesa-3",
+        "n": 1,
+        "q": "Há sinais de que um computador da empresa foi invadido. Um colega quer formatá-lo agora. O que você propõe?",
+        "o": [
+          "Formatar agora, porque cada minuto aumenta o risco",
+          "Passar um antivírus e devolver a máquina ao uso",
+          "Isolar da rede e copiar as provas antes de reinstalar",
+          "Deixar tudo ligado na rede, para observar o invasor"
+        ],
+        "c": 2,
+        "e": [
+          "Isolar já contém o risco. Formatar apaga as provas, e a mesma porta pode continuar aberta.",
+          "Ele pode não achar tudo. Sem saber o que houve, ninguém garante que a máquina está limpa.",
+          "O ataque para de se espalhar, e ainda dá para descobrir por onde entraram e o que levaram.",
+          "Enquanto você observa, ele pode chegar a outras máquinas. Isso só cabe em equipes preparadas e com decisão da empresa."
+        ],
+        "t": "preservar as provas"
+      },
+      {
+        "id": "defesa-4",
+        "n": 2,
+        "q": "O alerta diz que o PowerShell baixou um arquivo em três computadores. A equipe de TI conta que faz atualizações assim às terças. Hoje é terça. O que fazer?",
+        "o": [
+          "Conferir origem do arquivo, usuário e horário com a TI",
+          "Fechar o alerta, porque a explicação da TI faz sentido",
+          "Isolar os três computadores antes de qualquer verificação",
+          "Criar uma regra que ignore todo download feito pelo PowerShell"
+        ],
+        "c": 0,
+        "e": [
+          "Se tudo bater com a atualização, você fecha com motivo. Se um deles não bater, o caso continua aberto.",
+          "Fazer sentido não é bater. Um ataque na terça passaria com a mesma explicação.",
+          "Pararia o trabalho de três pessoas por algo que uma consulta rápida pode explicar.",
+          "Atacantes também usam o PowerShell. A regra esconderia o próximo caso real."
+        ],
+        "t": "conferir o contexto do alerta"
+      },
+      {
+        "id": "defesa-5",
+        "n": 2,
+        "q": "A regra avisa a cada três senhas erradas. São 400 avisos por dia, quase todos de gente que digitou errado. Como melhorar?",
+        "o": [
+          "Subir o limite de três para mil senhas erradas por conta",
+          "Desligar a regra e olhar os registros uma vez por semana",
+          "Avisar sobre muitas falhas da mesma origem, em contas diferentes",
+          "Mandar cada aviso também por e-mail, para ninguém deixar passar"
+        ],
+        "c": 2,
+        "e": [
+          "Some o ruído e some o ataque: quem testa poucas senhas em muitas contas nunca chega a mil.",
+          "Um ataque teria dias para agir antes de alguém ver.",
+          "Quem digita errado falha na própria conta. Uma origem que tenta várias contas é outro comportamento.",
+          "Dobra o volume do que já é ignorado. O problema é a qualidade do aviso."
+        ],
+        "t": "regra que gera ruído"
+      },
+      {
+        "id": "defesa-6",
+        "n": 2,
+        "q": "Às 2h14, depois de 200 falhas, alguém entrou em uma conta e baixou uma lista de clientes. O acesso já foi cortado. Qual texto serve para a gestora?",
+        "o": [
+          "\"Houve um brute force no endpoint de login, seguido de exfiltração por uma sessão autenticada.\"",
+          "\"Às 2h14 entraram em uma conta e baixaram uma lista de clientes. O acesso foi cortado. Falta saber quais clientes.\"",
+          "\"Tivemos uma tentativa de acesso nesta madrugada, mas o problema já foi totalmente resolvido.\"",
+          "\"Um grupo estrangeiro nos atacou de madrugada. O endereço de origem era de outro país.\""
+        ],
+        "c": 1,
+        "e": [
+          "Está correto para a equipe técnica. A gestora teria de pedir a tradução antes de agir.",
+          "Conta o fato, o que foi feito e o que ainda não se sabe. Ela consegue decidir o próximo passo.",
+          "Não foi tentativa: entraram e levaram dados. Falar em resolvido impede que os clientes sejam avisados.",
+          "O endereço pode ser só um ponto de passagem. Sem prova, não se aponta autor."
+        ],
+        "t": "relato para quem decide"
+      }
+    ],
+    "reforco": {
+      "ideia": "Investigar um alerta é como ser síndico e ouvir um barulho à noite. Você não chama a polícia nem volta a dormir na hora. Olha a câmera, vê quem entrou, confere o horário com o porteiro e só então decide. E anota tudo, porque amanhã alguém vai perguntar.",
+      "exemplo": "Linha do tempo, tudo no horário de Brasília:\n\n```\n14:02 38 falhas de login em 12 contas\n14:05 login certo na conta carla, mesma origem\n14:07 regra nova encaminha e-mails da carla\n14:20 sessão encerrada e senha trocada\n```\n\nConclusão: conta invadida. Falta remover a regra e ver o que já foi encaminhado.",
+      "exercicio": "Em um Linux seu, rode `sudo ls` e erre a senha de propósito até ele desistir. Rode de novo e acerte. Ache essas linhas com `journalctl` ou em `/var/log/auth.log`. Escreva uma linha do tempo com horário, usuário, ação e resultado. Sem Linux, use uma sala gratuita do TryHackMe.",
+      "confere": "A sua linha do tempo tem a falha antes do acerto, com horários que batem com a hora em que você fez o teste. Outra pessoa lê e diz o que aconteceu sem ver os registros."
+    }
+  },
+  "invasao": {
+    "niveis": [
+      "Diz o que a autorização permite e o que ela proíbe, e explica o que uma varredura mostra.",
+      "Encontra uma falha conhecida em laboratório, prova com o mínimo de impacto e indica a correção.",
+      "Conduz um teste completo em ambiente próprio ou de laboratório, do escopo ao relatório, e ordena os achados.",
+      "Entrega um relatório revisado por alguém da área e repete o teste depois da correção."
+    ],
+    "perguntas": [
+      {
+        "id": "invasao-1",
+        "n": 1,
+        "q": "O contrato autoriza testar `loja.exemplo.com.br`. No caminho, você encontra `admin.exemplo.com.br`, que parece frágil. O que fazer?",
+        "o": [
+          "Não testar e perguntar por escrito se ele pode entrar",
+          "Testar, porque os dois endereços são da mesma empresa",
+          "Fazer só uma varredura leve, que não causa dano",
+          "Testar e contar ao cliente só se achar algo grave"
+        ],
+        "c": 0,
+        "e": [
+          "Autorização vale para o que está escrito. Com a resposta, o cliente decide e você fica protegido.",
+          "O dono pode ser o mesmo, mas a permissão é só para o primeiro. O segundo pode até estar em outro fornecedor.",
+          "Varredura também é teste, e pode derrubar um sistema frágil. Sem permissão, não se começa.",
+          "O aviso depois não cria a permissão que faltava antes."
+        ],
+        "t": "escopo"
+      },
+      {
+        "id": "invasao-2",
+        "n": 1,
+        "q": "Em um teste autorizado, a varredura mostra a porta 3306 aberta para a internet. O que dá para afirmar?",
+        "o": [
+          "Que o banco de dados da empresa foi invadido",
+          "Que há uma falha grave, pronta para o relatório",
+          "Que algo responde ali, talvez um banco MySQL",
+          "Que o banco aceita conexões sem senha"
+        ],
+        "c": 2,
+        "e": [
+          "Porta aberta é um caminho possível. Não mostra que alguém passou por ele.",
+          "Ainda é uma pista. Falta saber qual é o serviço, a versão e se ele pede senha.",
+          "3306 é a porta usual do MySQL, mas falta confirmar o serviço. Um banco exposto merece atenção no relatório.",
+          "A varredura mostra que a porta responde. Se o serviço pede senha, só outro passo diz."
+        ],
+        "t": "o que uma porta aberta diz"
+      },
+      {
+        "id": "invasao-3",
+        "n": 1,
+        "q": "Em um teste autorizado, você achou uma injeção de SQL em um sistema com dados reais de clientes. Como provar a falha?",
+        "o": [
+          "Baixar a tabela de clientes e anexar ao relatório",
+          "Mostrar a versão do banco, sem abrir dados de clientes",
+          "Apagar um registro sem importância, para mostrar o impacto",
+          "Descrever a falha sem prova, para não correr risco"
+        ],
+        "c": 1,
+        "e": [
+          "Você criaria um vazamento. O relatório passa por muitas mãos e não precisa desses dados.",
+          "Prova que a consulta aceita comandos e não expõe ninguém.",
+          "Mudar dados reais causa dano, e você não sabe o que depende daquele registro.",
+          "Sem prova, o cliente pode duvidar ou não conseguir repetir. Dá para provar sem estrago."
+        ],
+        "t": "provar com o mínimo"
+      },
+      {
+        "id": "invasao-4",
+        "n": 2,
+        "q": "A ferramenta marcou uma falha crítica com base só no número da versão do servidor. O que fazer antes de pôr no relatório?",
+        "o": [
+          "Copiar o achado, porque a ferramenta é usada no mercado inteiro",
+          "Descartar o achado, porque só o número da versão não prova nada",
+          "Rodar um ataque público no servidor real em horário de pico",
+          "Verificar se a falha existe mesmo naquela instalação"
+        ],
+        "c": 3,
+        "e": [
+          "Ferramentas boas também erram. Um alarme falso no topo da lista tira a confiança no resto.",
+          "Não prova, mas é uma pista de algo crítico. Descartar sem olhar pode deixar passar uma falha real.",
+          "Pode derrubar o sistema do cliente. Combine horário e método, ou confirme de forma passiva.",
+          "O fornecedor pode ter corrigido sem mudar o número da versão. A ferramenta levanta a hipótese, e você confirma."
+        ],
+        "t": "confirmar o achado da ferramenta"
+      },
+      {
+        "id": "invasao-5",
+        "n": 2,
+        "q": "Qual destes achados deve abrir o relatório de uma loja virtual?",
+        "o": [
+          "Trocar o número na URL mostra pedido e endereço de outro cliente",
+          "A página inicial não envia um cabeçalho de segurança recomendado",
+          "O servidor informa o nome e a versão do programa que usa",
+          "O formulário de contato aceita mensagens repetidas sem limite"
+        ],
+        "c": 0,
+        "e": [
+          "Qualquer pessoa com uma conta explora, sem ferramenta, e expõe dados de todos os clientes.",
+          "É uma camada a mais de proteção. Sozinha, a falta dela não dá acesso a nada.",
+          "Ajuda quem procura falhas, mas não é uma entrada. Fica como achado de baixa gravidade.",
+          "Causa incômodo e lixo na caixa de entrada. Deve entrar, mas abaixo do que expõe clientes."
+        ],
+        "t": "ordenar pela gravidade"
+      },
+      {
+        "id": "invasao-6",
+        "n": 2,
+        "q": "Você achou uma injeção de SQL na busca do site. Qual recomendação é a mais útil no relatório?",
+        "o": [
+          "\"Melhorar a segurança do site e treinar a equipe.\"",
+          "\"Instalar um firewall de aplicação na frente do site.\"",
+          "\"Bloquear o endereço de internet usado durante o teste.\"",
+          "\"Usar parâmetros na consulta de `/busca` e repetir este teste.\""
+        ],
+        "c": 3,
+        "e": [
+          "Vale para qualquer empresa. Ninguém sabe que linha mudar depois de ler.",
+          "Pode barrar parte dos ataques, mas a falha continua no código. Serve como camada extra.",
+          "Bloqueia você, e não a falha. Outra pessoa entra por outro endereço.",
+          "Diz onde, o que mudar e como confirmar. Quem for corrigir pode começar na hora."
+        ],
+        "t": "recomendação que se aplica"
+      }
+    ],
+    "reforco": {
+      "ideia": "Teste de invasão é como contratar um chaveiro para tentar abrir a sua casa. Ele combina quais portas pode tentar e em que horário. Se abrir uma, não mexe nas gavetas: tira uma foto da porta aberta, explica como abriu e diz qual fechadura trocar. Sem combinar antes, é invasão.",
+      "exemplo": "Achado: um cliente vê o pedido de outro. Onde: `/pedidos/<número>`, com qualquer conta. Como repetir: com a conta de teste A, abrir um pedido da conta B. Impacto: nome e endereço de todos os clientes. Correção: conferir no servidor se o pedido é de quem está logado. Confirmação: repetir o passo e receber 404.",
+      "exercicio": "Resolva um laboratório fácil de controle de acesso ou de injeção de SQL na Web Security Academy, da PortSwigger, que é um ambiente permitido. Depois escreva o achado em cinco linhas: onde, como repetir, impacto, correção e como confirmar.",
+      "confere": "O laboratório aparece como resolvido. Alguém que não o fez consegue repetir seguindo só as suas linhas. A correção muda a causa no código e não se resume a bloquear o ataque que você usou."
+    }
+  }
+}

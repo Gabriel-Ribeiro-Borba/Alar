@@ -1,0 +1,421 @@
+{
+ "data": "2026-12-24",
+ "total": 335,
+ "ok": 281,
+ "problemas": [
+  {
+   "chave": "agentes/effective-agents",
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "estado": "mudou",
+   "detalhe": "leitura: agora abre em https://www.anthropic.com/research/building-effective-agents"
+  },
+  {
+   "chave": "agentes/tools-agents",
+   "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+   "estado": "mudou",
+   "detalhe": "leitura: agora abre em https://www.anthropic.com/research/writing-tools-for-agents"
+  },
+  {
+   "chave": "evals/demystify",
+   "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+   "estado": "mudou",
+   "detalhe": "leitura: agora abre em https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  },
+  {
+   "chave": "llm/context-eng",
+   "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+   "estado": "mudou",
+   "detalhe": "leitura: agora abre em https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+  },
+  {
+   "chave": "nuvem/devops-docker",
+   "url": "https://devopswithdocker.com/",
+   "estado": "mudou",
+   "detalhe": "agora abre em https://courses.mooc.fi/org/uh-cs/courses/devops-with-docker-spring-2026"
+  },
+  {
+   "chave": "rag/contextual",
+   "url": "https://www.anthropic.com/engineering/contextual-retrieval",
+   "estado": "mudou",
+   "detalhe": "leitura: agora abre em https://www.anthropic.com/research/contextual-retrieval"
+  },
+  {
+   "chave": "abertos/unsloth",
+   "url": "https://github.com/mlabonne/llm-course",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "agentes/barry",
+   "url": "https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/awesome.md",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "agentes/hf-agents",
+   "url": "https://github.com/mlabonne/llm-course",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "arquitetura/primer",
+   "url": "https://github.com/donnemartin/system-design-primer",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "carreira/swyx",
+   "url": "https://www.swyx.io/learn-in-public",
+   "estado": "incerto",
+   "detalhe": "não foi possível conectar a partir desta rede"
+  },
+  {
+   "chave": "evals/evals-faq",
+   "url": "https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/awesome.md",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "evals/hamel-lista",
+   "url": "https://github.com/chiphuyen/aie-book/blob/main/resources.md",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "evals/lenny",
+   "url": "https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/awesome.md",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "final/deepml",
+   "url": "https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/interview/03-get-hired.md",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "final/field-guide",
+   "url": "https://github.com/alexeygrigorev/ai-engineering-field-guide",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "final/handbook-int",
+   "url": "https://github.com/bicced/ai-engineer-interview-handbook",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "final/neetcode",
+   "url": "https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/interview/03-get-hired.md",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "fonte:sod",
+   "url": "https://github.com/data-hackers-br/state-of-data-brazil",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "git/gh-skills",
+   "url": "https://github.com/skills/introduction-to-github",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "ingles/latent",
+   "url": "https://www.latent.space/podcast",
+   "estado": "incerto",
+   "detalhe": "não foi possível conectar a partir desta rede"
+  },
+  {
+   "chave": "jogo-pub/itch",
+   "url": "https://itch.io/docs/creators/getting-started",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "jogo-pub/jams",
+   "url": "https://itch.io/jams",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "livro:agiletest",
+   "url": "https://agiletester.ca/",
+   "estado": "incerto",
+   "detalhe": "não foi possível conectar a partir desta rede"
+  },
+  {
+   "chave": "livro:aie",
+   "url": "https://www.martinsfontespaulista.com.br/engenharia-de-ia-1200231/p",
+   "estado": "incerto",
+   "detalhe": "não foi possível conectar a partir desta rede"
+  },
+  {
+   "chave": "livro:algoritmos",
+   "url": "https://www.novatec.com.br/livros/entendendo-algoritmos/",
+   "estado": "incerto",
+   "detalhe": "não foi possível conectar a partir desta rede"
+  },
+  {
+   "chave": "livro:ddia",
+   "url": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "livro:dmls",
+   "url": "https://minhabiblioteca.com.br/catalogo/livro/86043/projetando-sistemas-de-machine-learning",
+   "estado": "incerto",
+   "detalhe": "não foi possível conectar a partir desta rede"
+  },
+  {
+   "chave": "livro:evals",
+   "url": "https://www.oreilly.com/library/view/evals-for-ai/9798341660717/",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "livro:fde",
+   "url": "https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "livro:handbook",
+   "url": "https://github.com/PacktPublishing/LLM-Engineers-Handbook",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "livro:holl",
+   "url": "https://www.oreilly.com/library/view/hands-on-large-language/9781098150952/",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "livro:homl",
+   "url": "https://github.com/ageron/handson-mlp",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "livro:javaef",
+   "url": "https://www.oreilly.com/library/view/effective-java/9780134686097/",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "livro:make",
+   "url": "https://www.makershed.com/products/make-electronics-3ed",
+   "estado": "incerto",
+   "detalhe": "não foi possível conectar a partir desta rede"
+  },
+  {
+   "chave": "livro:naofaca",
+   "url": "https://sensible.com/dont-make-me-think/",
+   "estado": "incerto",
+   "detalhe": "não foi possível conectar a partir desta rede"
+  },
+  {
+   "chave": "livro:raschka",
+   "url": "https://github.com/rasbt/LLMs-from-scratch",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "livro:robust",
+   "url": "https://www.oreilly.com/library/view/robust-python/9781098100650/",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "livro:sdi",
+   "url": "https://bytebytego.com/",
+   "estado": "incerto",
+   "detalhe": "não foi possível conectar a partir desta rede"
+  },
+  {
+   "chave": "livro:story",
+   "url": "https://www.storytellingwithdata.com/books",
+   "estado": "incerto",
+   "detalhe": "não foi possível conectar a partir desta rede"
+  },
+  {
+   "chave": "livro:tlcl",
+   "url": "https://linuxcommand.org/tlcl.php",
+   "estado": "incerto",
+   "detalhe": "não foi possível conectar a partir desta rede"
+  },
+  {
+   "chave": "livro:vibe",
+   "url": "https://www.oreilly.com/library/view/beyond-vibe-coding/9798341634749/",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "llm/cs230-8",
+   "url": "https://www.youtube.com/watch?v=k1njvbBmfsw",
+   "estado": "incerto",
+   "detalhe": "resposta 401 do YouTube: privado ou sem permissão para aparecer em outros sites"
+  },
+  {
+   "chave": "matematica/3b1b-linalg",
+   "url": "https://github.com/mlabonne/llm-course",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "matematica/statquest-stats",
+   "url": "https://github.com/mlabonne/llm-course",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "ml/ml-zoomcamp",
+   "url": "https://github.com/DataTalksClub/machine-learning-zoomcamp",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "mlops/zoomcamp-mlops",
+   "url": "https://github.com/DataTalksClub/mlops-zoomcamp",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "partida/janvi",
+   "url": "https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/awesome.md",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "partida/ng-carreira",
+   "url": "https://www.youtube.com/watch?v=AuZoDsNmG_s",
+   "estado": "incerto",
+   "detalhe": "resposta 401 do YouTube: privado ou sem permissão para aparecer em outros sites"
+  },
+  {
+   "chave": "partida/realidade",
+   "url": "https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/role/05-reality-vs-postings.md",
+   "estado": "incerto",
+   "detalhe": "leitura: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "pipelines/de-zoomcamp",
+   "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "producao/mlops-zoomcamp",
+   "url": "https://github.com/DataTalksClub/mlops-zoomcamp",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "projeto:python/primeiro-llm",
+   "url": "https://ai.google.dev/gemini-api/docs/pricing?hl=pt-br",
+   "estado": "incerto",
+   "detalhe": "não foi possível conectar a partir desta rede"
+  },
+  {
+   "chave": "projeto:python/primeiro-llm",
+   "url": "https://ai.google.dev/gemini-api/docs/quickstart?hl=pt-br",
+   "estado": "incerto",
+   "detalhe": "não foi possível conectar a partir desta rede"
+  },
+  {
+   "chave": "pyprof/pydantic",
+   "url": "https://docs.pydantic.dev/latest/concepts/models/",
+   "estado": "incerto",
+   "detalhe": "não foi possível conectar a partir desta rede"
+  },
+  {
+   "chave": "rag/jxnl",
+   "url": "https://jxnl.co/writing/2024/05/22/systematically-improving-your-rag/",
+   "estado": "incerto",
+   "detalhe": "leitura: não foi possível conectar a partir desta rede"
+  },
+  {
+   "chave": "rag/kamradt",
+   "url": "https://github.com/chiphuyen/aie-book/blob/main/resources.md",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "rag/llm-zoomcamp",
+   "url": "https://github.com/alexeygrigorev/ai-engineering-field-guide/blob/main/awesome.md",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "rag/llm-zoomcamp",
+   "url": "https://github.com/DataTalksClub/llm-zoomcamp",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "redes/3b1b-nn",
+   "url": "https://github.com/mlabonne/llm-course",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "redes/cme295",
+   "url": "https://www.youtube.com/watch?v=114i2Kz-LZA",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 401 do YouTube: privado ou sem permissão para aparecer em outros sites"
+  },
+  {
+   "chave": "redes/fastai",
+   "url": "https://github.com/mlabonne/llm-course",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "redes/hf-llm",
+   "url": "https://github.com/mlabonne/llm-course",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "redes/pytorch-bourke",
+   "url": "https://github.com/mrdbourke/pytorch-deep-learning",
+   "estado": "incerto",
+   "detalhe": "resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "redes/zero-hero",
+   "url": "https://github.com/chiphuyen/aie-book/blob/main/resources.md",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "seg-base/thm-pre",
+   "url": "https://tryhackme.com/hacktivities",
+   "estado": "incerto",
+   "detalhe": "resposta 429, o site limitou os pedidos"
+  },
+  {
+   "chave": "seguranca/owasp",
+   "url": "https://github.com/mlabonne/llm-course",
+   "estado": "incerto",
+   "detalhe": "indicação: resposta 403, o site ou esta rede recusou o acesso automático"
+  },
+  {
+   "chave": "soc/natalia-soc",
+   "url": "https://www.youtube.com/watch?v=i-zQZ1uVD8Q",
+   "estado": "incerto",
+   "detalhe": "resposta 401 do YouTube: privado ou sem permissão para aparecer em outros sites"
+  },
+  {
+   "chave": "soc/thm-soc",
+   "url": "https://tryhackme.com/path/outline/soclevel1",
+   "estado": "incerto",
+   "detalhe": "resposta 429, o site limitou os pedidos"
+  }
+ ]
+}

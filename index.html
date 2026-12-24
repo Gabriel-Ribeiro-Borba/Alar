@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <title>Alar</title>
-<meta name="claude:search" content="Trilhas de estudo em português para 20 áreas de tecnologia: front-end, back-end, full stack, mobile, dados, inteligência artificial, segurança, nuvem, DevOps, QA, UX, produto, jogos e outras. A pessoa pesquisa a área, vê o que estudar primeiro e depois, com cursos gratuitos, livros, projetos, ideias de post e de imagem para o LinkedIn, plano até a vaga e tutor de IA. Compara áreas, ajuda a escolher e guarda o progresso. Visual limpo, com capas reais. Também conhecido como roadmap ou guia de carreira em programação.">
-<meta name="description" content="20 áreas de tecnologia, do zero ao avançado: o que estudar, em que ordem, o que construir e como mostrar.">
+<meta name="claude:search" content="Plataforma gratuita, em português, para construir carreira em tecnologia. A pessoa escolhe entre 20 áreas (front-end, back-end, dados, inteligência artificial, segurança, nuvem, DevOps, QA, UX, produto, jogos e outras), testa o que já sabe, estuda poucos cursos na ordem, treina com perguntas, constrói projetos com rubrica e monta portfólio, currículo e posts de LinkedIn. Compara as competências demonstradas com o texto de uma vaga, treina entrevista e tem tutor de IA. Também conhecida como roadmap, trilha ou guia de carreira em programação.">
+<meta name="description" content="Descubra uma carreira em tecnologia, aprenda com uma trilha gratuita, prove o que sabe com projetos e prepare-se para a vaga.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400..600&display=swap">
+<link rel="preload" href="img/fonte/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+<a class="pula" href="#tela" onclick="event.preventDefault();document.getElementById('tela').focus()">Ir para o conteúdo</a>
 <header class="topo"><div>
   <a class="marca" href="#inicio" aria-label="Alar, início">alar</a>
   <a id="area" href="#areas" title="Trocar de área" hidden></a>
@@ -19,6 +20,7 @@
   <div class="ferramentas"><button id="sessao" class="simples" hidden></button><button id="abre-busca" class="campo"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.3"/><path d="M12.8 12.8L17 17"/></svg><span>Buscar</span></button><button id="abre-tutor" class="simples">Tutor</button><claude-share></claude-share></div>
 </div></header>
 <main id="tela" tabindex="-1"><p class="carregando">Carregando…</p></main>
+<footer class="rodape"><div><p>Alar. Grátis, sem cadastro e sem propaganda.</p><nav aria-label="Sobre a Alar"><a href="#sobre">Sobre e privacidade</a><a href="#mercado">Dados do mercado</a><a href="#editorial">Painel editorial</a><a href="#ajustes">Ajustes</a></nav></div></footer>
 <aside id="tutor" aria-label="Tutor" hidden></aside>
 <dialog id="dialogo"></dialog>
 <div id="aviso" role="status" aria-live="polite"></div>
@@ -29,10 +31,23 @@
 <script src="dados/rota.js"></script>
 <script src="dados/areas.js"></script>
 <script src="dados/mais.js"></script>
+<script src="dados/competencias.js"></script>
+<script src="dados/briefs.js"></script>
+<script src="dados/briefs-areas.js"></script>
+<script src="dados/fichas.js"></script>
+<script src="dados/fichas-areas.js"></script>
+<script src="dados/carreiras.js"></script>
+<script src="dados/entrevistas.js"></script>
+<script src="dados/termos.js"></script>
 <script src="js/conteudo.js"></script>
 <script src="js/estado.js"></script>
+<script src="js/dominio.js"></script>
 <script src="js/tutor.js"></script>
 <script src="js/areas.js"></script>
+<script src="js/treino.js"></script>
+<script src="js/portfolio.js"></script>
+<script src="js/carreira.js"></script>
+<script src="js/confianca.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

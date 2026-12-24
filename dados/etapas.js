@@ -52,7 +52,7 @@ window.ETAPAS = [
     { id: "cs50p", t: "curso", n: "CS50P: Introduction to Programming with Python", a: "David Malan, Harvard", l: "en", c: "grátis", h: 50, u: "https://cs50.harvard.edu/python/", y: "nLRL_NcnK-4", f: "Faça as dez semanas, com todos os exercícios. A correção é automática e há certificado gratuito de Harvard.", p: "Aulas excelentes e, principalmente, exercícios difíceis que obrigam você a pensar.", q: ["9,8 milhões de visualizações na versão em vídeo", yt("nLRL_NcnK-4")] }
   ],
   opcoes: [
-    { id: "helsinki", t: "pratica", n: "Python Programming MOOC 2026, partes 8 a 14", a: "Universidade de Helsinque", l: "en", c: "grátis", h: 35, u: "https://programming-26.mooc.fi/", f: "Pule o que já domina e concentre-se em objetos, arquivos e no projeto final.", g: "fundo", p: "Centenas de exercícios curtos com correção. É onde o conhecimento vira reflexo." },
+    { id: "helsinki", t: "pratica", n: "Python Programming MOOC 2026, partes 8 a 14", a: "Universidade de Helsinque", l: "en", c: "grátis", h: 35, u: "https://programming-26.mooc.fi/", f: "A edição de 2026 fica aberta até o fim do ano. Depois, procure a do ano seguinte. Pule o que já domina e concentre-se em objetos, arquivos e no projeto final.", g: "fundo", p: "Centenas de exercícios curtos com correção. É onde o conhecimento vira reflexo." },
     { id: "guanabara", f: "Os três Mundos, na ordem. Faça todos os desafios antes da correção.", m: [["Mundo 1", yt("", "PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6")], ["Mundo 2", yt("", "PLHz_AreHm4dk_nZHmxxf_J0WRAqy5Czye")], ["Mundo 3", yt("", "PLHz_AreHm4dksnH2jVTIVNviIMBVYyFnH")]], t: "curso", n: "Curso de Python 3, Mundos 1 a 3", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 45, u: yt("", "PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6"), y: "nJkVHusJp6E", g: "pt", p: "O caminho em português no lugar do CS50P. Faça todos os desafios antes de ver a correção." },
     { id: "ng-python", t: "curso", n: "AI Python for Beginners", a: "Andrew Ng, DeepLearning.AI", l: "en", c: "vídeos grátis", h: 10, u: "https://www.deeplearning.ai/courses/ai-python-for-beginners", y: "SA7S050n58s", p: "Mais leve, se o CS50P assustar no começo." },
     { id: "enap-python", sub: "cs50p", t: "curso", n: "Aprendendo com Python", a: "ENAP, Escola Virtual de Governo", l: "pt", c: "grátis", h: 20, u: "https://www.escolavirtual.gov.br/curso/629", g: "pt", f: "Digite todos os exemplos. Guarde o certificado para as horas complementares.", p: "Mais curto que os outros, em português e com certificado gratuito de 20 horas. É o indicado no plano da vaga." }
@@ -147,7 +147,7 @@ window.ETAPAS = [
   mercado: "48% dos desenvolvedores confiam na IA quando conseguem conferir a resposta, e só 7% confiam nela para decisões importantes. Empresas já testam em entrevista como você dirige e confere.",
   passos: [
     { id: "ng-prompt", t: "curso", n: "Full AI Prompting Course", a: "Andrew Ng, DeepLearning.AI", l: "en", c: "grátis", h: 5, u: yt("8ib4Qnh2HFE"), y: "8ib4Qnh2HFE", f: "Curso inteiro no YouTube. Aplique cada técnica em um problema seu.", p: "A base para pedir bem, por quem mais ensinou IA no mundo.", q: ["Quase 1 milhão de visualizações em sete meses", yt("8ib4Qnh2HFE")] },
-    { id: "cc-101", t: "curso", n: "Claude Code 101", a: "Claude Academy, Anthropic", l: "en", c: "grátis", h: 3, u: "https://academy.claude.com/courses/claude-code-101", f: "Faça as 12 aulas com um repositório seu aberto. Os conceitos valem para Codex, Cursor e Copilot.", p: "Curso oficial para quem está começando a programar com um agente. São 1,5 hora de aula, e o resto é prática." }
+    { id: "cc-101", t: "curso", n: "Claude Code 101", a: "Claude Academy, Anthropic", l: "en", c: "aulas grátis", h: 3, u: "https://academy.claude.com/courses/claude-code-101", f: "Faça as 12 aulas com um repositório seu aberto. Praticar com o Claude Code exige plano pago. Sem ele, use um agente com uso gratuito, como o GitHub Copilot: os conceitos são os mesmos.", p: "Curso oficial para quem está começando a programar com um agente. São 1,5 hora de aula, e o resto é prática." }
   ],
   opcoes: [
     { id: "sdd", t: "curso", n: "Spec-Driven Development with Coding Agents", a: "DeepLearning.AI e JetBrains", l: "en", c: "grátis", h: 4, u: yt("hy8UstR2NEg"), y: "hy8UstR2NEg", f: "Refaça um projeto pequeno começando pela especificação.", g: "fundo", p: "O método que substituiu o pedido solto: escrever o que se quer antes de gerar código." },
@@ -167,7 +167,7 @@ window.ETAPAS = [
   opcional: true,
   passos: [
     { id: "3b1b-linalg", t: "video", n: "Essence of Linear Algebra", a: "3Blue1Brown", l: "en", c: "grátis", h: 4, u: yt("", "PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab"), y: "fNk_zzaMoSs", f: "Os capítulos 1 a 5. Pause e desenhe.", p: "Faz você enxergar vetores e matrizes, em vez de decorar contas.", q: LAB },
-    { id: "3b1b-calc", t: "video", n: "Essence of Calculus", a: "3Blue1Brown", l: "en", c: "grátis", h: 2, u: yt("", "PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr"), y: "WUvTyaaNkzM", f: "Os capítulos 1 a 3. O objetivo é entender o que é uma derivada.", p: "É tudo o que você precisa para entender como uma rede aprende." }
+    { id: "3b1b-calc", t: "video", n: "Essence of Calculus", a: "3Blue1Brown", l: "en", c: "grátis", h: 2, u: yt("", "PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr"), y: "WUvTyaaNkzM", f: "Os capítulos 1 a 4. O objetivo é entender o que é uma derivada e a regra da cadeia.", p: "É tudo o que você precisa para entender como uma rede aprende." }
   ],
   opcoes: [
     { id: "statquest-stats", t: "video", n: "Statistics Fundamentals", a: "StatQuest, Josh Starmer", l: "en", c: "grátis", h: 10, u: yt("", "PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9"), y: "qBigTkBLU6g", f: "Distribuições, média, variância, p-valor e intervalos de confiança.", g: "fundo", p: "Estatística explicada com calma. Você vai usar em toda avaliação de modelo.", q: LAB },
@@ -224,7 +224,7 @@ window.ETAPAS = [
     { id: "cs230-8", t: "video", n: "Agents, Prompts, and RAG", a: "CS230, Stanford", l: "en", c: "grátis", h: 2, u: yt("k1njvbBmfsw"), y: "k1njvbBmfsw", p: "Uma aula que amarra as próximas quatro etapas." }
   ],
   leituras: [
-    { id: "context-eng", n: "Effective context engineering for AI agents", a: "Anthropic", l: "en", u: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents", p: "Por que contexto curto e certo vence contexto longo." },
+    { id: "context-eng", n: "Effective context engineering for AI agents", a: "Anthropic", l: "en", u: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents", p: "Por que contexto curto e certo vence contexto longo." },
     { id: "promptingguide", n: "Prompt Engineering Guide", a: "DAIR.AI", l: "pt", u: "https://www.promptingguide.ai/pt", p: "Catálogo de técnicas com exemplos, em português." }
   ],
   livros: ["aie:Capítulos 2 a 5. É o livro da profissão. Leia com calma."],
@@ -242,10 +242,10 @@ window.ETAPAS = [
     { id: "llm-zoomcamp", t: "curso", n: "LLM Zoomcamp 2026", a: "Alexey Grigorev, DataTalks.Club", l: "en", c: "grátis", h: 50, u: "https://github.com/DataTalksClub/llm-zoomcamp", y: "7TuZTVwnmhk", f: "Módulos 1, 2 e 4 agora: RAG com agentes, busca vetorial e avaliação. Do 6, veja busca híbrida e reranker. O 3, de orquestração, é opcional, e o 5 fica para a etapa Produção.", g: "fundo", p: "O curso gratuito mais próximo do trabalho real, com projeto final. O autor analisou milhares de vagas para montá-lo.", q: GUIA },
     { id: "bergum", t: "video", n: "Back to Basics for RAG", a: "Jo Kristian Bergum", l: "en", c: "grátis", h: 1.5, u: yt("nc0BupOkrhI"), y: "nc0BupOkrhI", f: "Compare a busca por palavras com a vetorial no seu projeto.", g: "fundo", p: "Um especialista em busca mostra por que o simples costuma ganhar." },
     { id: "clavie", t: "video", n: "Beyond the Basics of RAG", a: "Ben Clavié", l: "en", c: "grátis", h: 1.5, u: yt("0nA5QG3087g"), y: "0nA5QG3087g", f: "Acrescente reranker e busca híbrida, medindo cada mudança.", g: "fundo", p: "O caminho do protótipo ao sistema bom, sem hype." },
-    { id: "dlai-rag", t: "curso", n: "Retrieval Augmented Generation", a: "Zain Hasan, DeepLearning.AI", l: "en", c: "vídeos grátis", h: 20, u: "https://www.deeplearning.ai/courses/retrieval-augmented-generation", y: "dFHEgsJTmDI", p: "Alternativa mais didática e estruturada ao Zoomcamp." }
+    { id: "dlai-rag", t: "curso", n: "Retrieval Augmented Generation", a: "Zain Hasan, DeepLearning.AI", l: "en", c: "primeiro módulo grátis, resto pago", h: 20, u: "https://www.deeplearning.ai/courses/retrieval-augmented-generation", y: "dFHEgsJTmDI", p: "Alternativa mais didática e estruturada ao Zoomcamp." }
   ],
   leituras: [
-    { id: "contextual", n: "Contextual Retrieval", a: "Anthropic", l: "en", u: "https://www.anthropic.com/engineering/contextual-retrieval", p: "Técnica que cortou falhas de busca em 49%, com números." },
+    { id: "contextual", n: "Contextual Retrieval", a: "Anthropic", l: "en", u: "https://www.anthropic.com/research/contextual-retrieval", p: "Técnica que cortou falhas de busca em 49%, com números." },
     { id: "jxnl", n: "Systematically Improving Your RAG", a: "Jason Liu", l: "en", u: "https://jxnl.co/writing/2024/05/22/systematically-improving-your-rag/", p: "Um método para melhorar em vez de tentar a esmo." }
   ],
   livros: ["aie:Capítulo 6, sobre RAG e agentes.", "handbook:Um projeto completo de ponta a ponta, útil daqui até Produção."],
@@ -266,7 +266,7 @@ window.ETAPAS = [
     { id: "hawk-juiz", sub: "hamel-15", t: "video", n: "LLM as a Judge: seu agente é bom mesmo?", a: "Ronnald Hawk", l: "pt", c: "grátis", h: 1, u: yt("Xr-IWF4GIiU"), y: "Xr-IWF4GIiU", g: "pt", f: "Comece por aqui para pegar o vocabulário.", p: "Avaliação com juiz automático, em português." }
   ],
   leituras: [
-    { id: "demystify", n: "Demystifying evals for AI agents", a: "Anthropic", l: "en", u: "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", p: "Como avaliar agentes por resultado, não por caminho." },
+    { id: "demystify", n: "Demystifying evals for AI agents", a: "Anthropic", l: "en", u: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents", p: "Como avaliar agentes por resultado, não por caminho." },
     { id: "hf-guidebook", n: "Evaluation Guidebook", a: "Hugging Face", l: "en", u: "https://huggingface.co/spaces/OpenEvals/evaluation-guidebook", p: "Guia prático de quem mantém os rankings de modelos." }
   ],
   livros: ["evals:O primeiro livro dedicado ao tema, de 2026.", "aie:Capítulos 3 e 4."],
@@ -288,8 +288,8 @@ window.ETAPAS = [
     { id: "hashtag-agente", t: "video", n: "Agente de IA completo com Python", a: "Hashtag Programação", l: "pt", c: "grátis", h: 2, u: yt("0M8iO5ykY-E"), y: "0M8iO5ykY-E", g: "pt", f: "Siga o projeto e troque os documentos pelos seus.", p: "Um projeto guiado em português." }
   ],
   leituras: [
-    { id: "effective-agents", n: "Building effective agents", a: "Anthropic", l: "en", u: "https://www.anthropic.com/engineering/building-effective-agents", p: "O texto que definiu a diferença entre fluxo e agente." },
-    { id: "tools-agents", n: "Writing effective tools for AI agents", a: "Anthropic", l: "en", u: "https://www.anthropic.com/engineering/writing-tools-for-agents", p: "A maioria das falhas vem de ferramentas mal descritas." }
+    { id: "effective-agents", n: "Building effective agents", a: "Anthropic", l: "en", u: "https://www.anthropic.com/research/building-effective-agents", p: "O texto que definiu a diferença entre fluxo e agente." },
+    { id: "tools-agents", n: "Writing effective tools for AI agents", a: "Anthropic", l: "en", u: "https://www.anthropic.com/research/writing-tools-for-agents", p: "A maioria das falhas vem de ferramentas mal descritas." }
   ],
   livros: ["aie:Releia o capítulo 6."],
   pronto: ["Escrevi o ciclo de um agente sem framework.", "Ações sem volta pedem aprovação humana.", "Rodei cada tarefa várias vezes e sei a taxa de sucesso."] },
@@ -312,7 +312,7 @@ window.ETAPAS = [
     { id: "llmops-db", n: "LLMOps Database", a: "ZenML", l: "en", u: "https://www.zenml.io/llmops-database", p: "Centenas de casos reais de empresas." }
   ],
   livros: ["dmls:O clássico sobre levar modelos à produção.", "aie:Capítulos 9 e 10."],
-  pronto: ["Meu sistema ficou duas semanas no ar com gente usando.", "Encontro qualquer resposta ruim pelo rastro.", "Sei meu custo por usuário e como reduzi-lo."] },
+  pronto: ["Meu sistema ficou uma semana no ar com gente usando.", "Encontro qualquer resposta ruim pelo rastro.", "Sei meu custo por usuário e como reduzi-lo."] },
 
 { id: "seguranca", fase: 8, nome: "Segurança e LGPD", titulo: "Proteja o sistema e as pessoas",
   porque: "Um agente com dados e ferramentas pode ser enganado por um e-mail. Saber disso já coloca você à frente.",
@@ -320,7 +320,7 @@ window.ETAPAS = [
   passos: [
     { id: "guardsi", t: "video", n: "Prompt injection: o ataque e a remediação", a: "Guardsi Cybersecurity", l: "pt", c: "grátis", h: 0.4, u: yt("JENUuD1RjoE"), y: "JENUuD1RjoE", g: "pt", f: "Assista antes dos laboratórios.", p: "Dez minutos para entender o ataque." },
     { id: "portswigger", t: "pratica", n: "Web LLM Attacks", a: "PortSwigger Web Security Academy", l: "en", c: "grátis", h: 4, u: "https://portswigger.net/web-security/llm-attacks", y: "WGZFlvObRvk", f: "Leia e resolva os laboratórios. Você ataca aplicações de verdade, feitas para isso.", p: "Nada ensina defesa tão rápido quanto atacar em um ambiente permitido." },
-    { id: "owasp", t: "leitura", n: "OWASP Top 10 para aplicações com LLM", a: "OWASP", l: "en", c: "grátis", h: 2, u: "https://genai.owasp.org/llm-top-10/", f: "Para cada item, escreva se o seu projeto está exposto.", p: "A lista que o mercado usa como referência.", q: LAB }
+    { id: "owasp", t: "leitura", n: "OWASP Top 10 para aplicações com LLM", a: "OWASP", l: "en", c: "grátis", h: 2, u: "https://genai.owasp.org/top-10-for-llm-applications-2026/", f: "Para cada item, escreva se o seu projeto está exposto.", p: "A lista que o mercado usa como referência.", q: LAB }
   ],
   opcoes: [
     { id: "enap-lgpd", t: "curso", n: "Fundamentos da Lei Geral de Proteção de Dados (LGPD)", a: "Escola Virtual de Governo, ENAP", l: "pt", c: "grátis", h: 15, u: "https://www.escolavirtual.gov.br/cursos/fundamentos-da-lei-geral-de-protecao-de-dados-lgpd", f: "Faça o curso inteiro e anote o que se aplica ao seu projeto. Tem certificado.", g: "fundo", p: "Oficial, gratuito e em português." },
@@ -451,10 +451,10 @@ window.PORTFOLIO = [
   { id: "api", n: "Uma API com dados públicos, no ar", d: "Você responde a uma pergunta da sua cidade, transforma a resposta em API, coloca na nuvem e dá uma interface a ela.",
     p: "Que você é uma pessoa desenvolvedora: dados, testes, deploy e revisão de código feito com IA. Serve para vagas de estágio, back-end e dados, por onde muita gente entra.",
     partes: ["dados/dados-publicos", "apis/api-publica", "nuvem/pacote", "dev-ia/com-agente"] },
-  { id: "rag", n: "Um RAG medido, atacado e em produção", d: "Um assistente sobre documentos públicos brasileiros que você mede, coloca no ar, opera por duas semanas e tenta quebrar.",
+  { id: "rag", n: "Um RAG medido, atacado e em produção", d: "Um assistente sobre documentos públicos brasileiros que você mede, coloca no ar, opera por uma semana e tenta quebrar.",
     p: "Que você faz engenharia de IA, e não demonstração. RAG é o tema mais comum dos testes para casa, e 62% das vagas focadas em IA pedem avaliação ou monitoramento.",
     partes: ["rag/rag-publico", "evals/eval-rag", "producao/no-ar", "seguranca/ataque"] },
-  { id: "final", n: "Um produto com usuários reais", d: "Você descobre um problema em conversas, constrói a solução e a mantém no ar para pelo menos 30 pessoas.",
+  { id: "final", n: "Um produto com usuários reais", d: "Você descobre um problema em conversas, constrói a solução e a mantém no ar para pelo menos 10 pessoas.",
     p: "Que você sabe escolher o problema, decidir e entregar. É a história principal da sua entrevista.",
     partes: ["produto/descoberta", "final/capstone"] }
 ];

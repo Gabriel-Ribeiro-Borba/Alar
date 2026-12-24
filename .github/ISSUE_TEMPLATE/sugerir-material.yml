@@ -1,0 +1,57 @@
+name: Sugerir material
+description: Um curso, vídeo, livro ou prática que merece entrar.
+title: "Sugestão de material: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Esta issue é pública e fica na internet. Não escreva nome completo, e-mail, telefone, currículo nem outro dado pessoal, seu ou de outra pessoa.
+  - type: input
+    id: link
+    attributes:
+      label: Link da fonte original
+    validations:
+      required: true
+  - type: input
+    id: etapa
+    attributes:
+      label: Em qual etapa ele entraria
+      placeholder: Git e GitHub
+    validations:
+      required: true
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Por que ele é melhor do que o que já está lá
+      description: A Alar mantém poucos materiais por etapa. Diga o que ele ensina que falta hoje.
+    validations:
+      required: true
+  - type: dropdown
+    id: custo
+    attributes:
+      label: Custo
+      options:
+        - Gratuito, sem conta
+        - Gratuito, com conta
+        - Gratuito, com certificado pago
+        - Pago
+        - Não sei
+    validations:
+      required: true
+  - type: dropdown
+    id: relacao
+    attributes:
+      label: Você tem relação com quem fez o material
+      description: Ter relação não impede a sugestão. Só precisa estar claro.
+      options:
+        - Não
+        - Sim, é meu ou de onde trabalho
+    validations:
+      required: true
+  - type: checkboxes
+    id: publico
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Li que esta issue é pública e não coloquei dado pessoal.
+          required: true

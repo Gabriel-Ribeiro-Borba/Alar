@@ -214,7 +214,7 @@ Imagem: O desenho do sistema, limpo e com poucas caixas. Destaque só a parte da
 
 **Passos**
 1. Escolha algo que você use na rua.
-2. Guarde tudo localmente primeiro.
+2. Guarde tudo localmente primeiro. Para sincronizar, use um serviço pronto com plano grátis ou exporte um arquivo.
 3. Trate a falta de permissão e de sinal.
 4. Entregue para três pessoas usarem.
 
@@ -520,7 +520,7 @@ Imagem: Uma lista de verificação curta, com os itens marcados. Nunca mostre co
 - O relatório cabe em duas páginas e um gestor entende.
 - Nada saiu da sua rede.
 
-:::post soc | soc/post | 400 alertas, um ataque
+:::post soc | soc/post | Muitos alertas, um ataque
 Gancho: Simulei um ataque no meu laboratório. Achar foi mais difícil que atacar.
 Conte: O sinal que entregou ; O que parecia ataque e não era ; A regra que você escreveu
 Imagem: Linha do tempo com cinco pontos, do primeiro sinal até a resposta.
@@ -709,7 +709,7 @@ Imagem: Vídeo de 10 segundos do jogo ainda com quadrados. Movimento chama mais 
 - Tem menu, pausa e fim.
 - Três pessoas terminaram.
 
-:::post unity | unity/post | 47 versões do mesmo pulo
+:::post unity | unity/post | Muitas versões do mesmo pulo
 Gancho: Ajustei o pulo do meu jogo [N] vezes.
 Conte: O que estava errado ; Os números que mudaram ; Como você soube que ficou bom
 Imagem: Vídeo com o primeiro pulo e o último, lado a lado.
@@ -1010,7 +1010,7 @@ Imagem: A tabela bagunçada e a arrumada, lado a lado.
 Quando: estudo
 
 :::post estatistica | estatistica/ensina | A média que não existe
-Gancho: A família média tem 1,7 filho. Ninguém tem 1,7 filho.
+Gancho: A média da minha turma deu [número quebrado] irmãos. Ninguém tem um pedaço de irmão.
 Conte: Quando a média engana ; O que usar no lugar ; Um exemplo do seu dia
 Imagem: Bonequinhos em fila com um cortado ao meio.
 Quando: estudo

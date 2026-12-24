@@ -1,0 +1,45 @@
+# Toda segunda, confere os links do catálogo e mantém uma única issue com o que precisa de revisão.
+# Não muda conteúdo: quem decide a troca é uma pessoa, por pull request.
+name: Links
+on:
+  schedule:
+    - cron: "17 11 * * 1" # segunda, 8h17 em Brasília
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: links
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Conferir os links
+        run: |
+          node ferramentas/links.mjs --issue > relatorio.md
+          cat relatorio.md >> "$GITHUB_STEP_SUMMARY"
+          echo "quebrados=$(jq '[.problemas[] | select(.estado == "quebrado")] | length' dados/links.json)" >> "$GITHUB_OUTPUT"
+        id: links
+      - name: Abrir ou atualizar a issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          QUEBRADOS: ${{ steps.links.outputs.quebrados }}
+        run: |
+          titulo="Links para revisar"
+          # Só vale a issue aberta por esta automação: outra pessoa pode criar uma com o mesmo título
+          numero=$(gh issue list --state open --app github-actions --limit 100 --json number,title --jq "[.[] | select(.title == \"$titulo\")][0].number // empty")
+          if [ -n "$numero" ]; then
+            gh issue edit "$numero" --body-file relatorio.md
+          elif [ "$QUEBRADOS" -gt 0 ]; then
+            gh issue create --title "$titulo" --body-file relatorio.md
+          else
+            echo "Nenhum link quebrado."
+          fi

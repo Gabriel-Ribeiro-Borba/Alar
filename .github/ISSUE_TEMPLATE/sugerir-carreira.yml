@@ -1,0 +1,46 @@
+name: Sugerir carreira
+description: Uma área de tecnologia que ainda não tem trilha.
+title: "Sugestão de carreira: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Esta issue é pública e fica na internet. Não escreva nome completo, e-mail, telefone, currículo nem outro dado pessoal, seu ou de outra pessoa.
+  - type: input
+    id: carreira
+    attributes:
+      label: Nome da carreira
+    validations:
+      required: true
+  - type: textarea
+    id: tarefas
+    attributes:
+      label: O que a pessoa faz no dia a dia
+      description: Três a cinco tarefas, e não uma lista de ferramentas.
+    validations:
+      required: true
+  - type: textarea
+    id: vagas
+    attributes:
+      label: Vagas de entrada no Brasil
+      description: Links de duas ou mais vagas, com a data em que você viu.
+  - type: textarea
+    id: materiais
+    attributes:
+      label: Materiais gratuitos que você conhece
+  - type: dropdown
+    id: revisao
+    attributes:
+      label: Você trabalha na área e toparia revisar a trilha
+      options:
+        - Não
+        - Sim
+    validations:
+      required: true
+  - type: checkboxes
+    id: publico
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Li que esta issue é pública e não coloquei dado pessoal.
+          required: true
