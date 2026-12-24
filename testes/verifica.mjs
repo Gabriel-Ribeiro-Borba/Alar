@@ -50,9 +50,25 @@ for (const a of w.AREAS) {
   const h = L => w.P.soma(L.filter(e => !e.opcional)).total, N = w.FASES.map(f => h(w.ETAPAS.filter(e => e.fase === f.id))); horas.push(`${a.id} ${h(w.ETAPAS)} (${N.join(" ")})`);
   exige(h(w.ETAPAS) <= 330, `${a.id}: trilha com ${h(w.ETAPAS)} horas, o limite é 330`); exige(N.every(n => n >= 10 && n <= 75), `${a.id}: nível longo demais: ${N}`);
 }
+// Ajustes por área: nada pode depender do que a pessoa ainda não viu, nem cobrar programação de quem não programa.
+for (const a of w.AREAS) {
+  Z.usar(a.id); const aj = w.AJUSTES[a.id], E = w.ETAPAS, onde = id => E.findIndex(e => e.id === id), tem = k => E.findIndex(e => e.passos.some(p => p.k === k)); exige(aj, a.id + ": falta em AJUSTES"); if (!aj) continue;
+  const ch = [...(aj.mais || []), ...(aj.sem || []).filter(k => !k.startsWith("livro:")), ...Object.values(aj.com || {}).flat()]; exige(ch.every(k => Z.item[k]) && Object.keys(aj.com || {}).every(id => onde(id) >= 0), `${a.id}: ajuste com item ou etapa inexistente`);
+  exige(E.every(e => e.passos.length && new Set([...e.passos, ...e.opcoes]).size === e.passos.length + e.opcoes.length), a.id + ": etapa vazia ou item repetido depois do ajuste");
+  exige((aj.mais || []).every(k => tem(k) >= 0), a.id + ": item promovido que não apareceu");
+  const pd = tem("dados/kaggle-pandas"); exige(pd < 0 || onde("python") >= 0 && onde("python") <= pd, a.id + ": pandas antes do Python");
+  if (aj.codigo === false) exige(!E.filter(e => !e.opcional).some(e => e.passos.some(p => /leet|neetcode|carreira\/kich/.test(p.k))), a.id + ": cobra código de quem não programa");
+  if (onde("chegada") >= 0) exige(aj.treino?.length === 3, a.id + ": treino de entrevista com três itens"); if (onde("git") < 0 || onde("git") > onde(w.MARCO.depois)) exige(!w.MARCO.precisa.includes("git/perfil"), a.id + ": marco pede GitHub sem ensinar");
+  exige(w.MARCO.precisa.every(id => !Z.projeto[id] || E.some(e => e.id === Z.projeto[id].est) || w.TRILHAS.some(e => e.id === Z.projeto[id].est)), a.id + ": marco com projeto de fora da trilha");
+}
+for (const a of w.AREAS) if (a.vagas) exige(a.vagas.n >= 25 && a.vagas.pede.length >= 6 && a.vagas.pede.every(([t, n], i, L) => t && n >= 0 && n <= a.vagas.n && (!i || n <= L[i - 1][1])) && a.vagas.onde && a.vagas.quando && a.vagas.leia, a.id + ": contagem de vagas fora de ordem ou incompleta");
 for (const e of w.EXTRA) exige(w.AREAS.some(a => a.etapas.includes(e)), "etapa sem área: " + e.id);
-exige(w.ESCOLHA.every(q => q[1].every(o => o[1].every(x => w.AREAS.some(a => a.id === x)))), "ajuda para escolher: área inexistente");
-exige(w.AREAS.every(a => w.ESCOLHA.filter(q => q[1].some(o => o[1].includes(a.id))).length >= 2), "ajuda para escolher: área quase nunca sugerida: " + w.AREAS.filter(a => w.ESCOLHA.filter(q => q[1].some(o => o[1].includes(a.id))).length < 2).map(a => a.id));
+// Experimente: pesos, textos e uma simulação de respostas ao acaso. Toda área precisa poder sair em primeiro, e nenhuma pode dominar.
+const ID = w.AREAS.map(a => a.id), { ORDEM, pontos, CENAS } = w.Exp; exige([...ORDEM].sort().join() === w.DESAFIOS.map(d => d.id).sort().join() && ORDEM.every(d => CENAS[d]), "desafio sem cena ou fora da ordem");
+for (const d of w.DESAFIOS) { for (const k of ["nome", "papel", "situacao", "tarefa", "trabalho"]) exige(d[k], `desafio ${d.id}: falta ${k}`); exige(Object.keys(d.areas).every(a => ID.includes(a)) && d.depois[1].every(o => o[1].every(a => d.areas[a])), `desafio ${d.id}: área inexistente ou resposta sem peso`); }
+for (const a of ID) { const s = w.DESAFIOS.reduce((t, d) => t + (d.areas[a] || 0), 0); exige(s >= 4 && s <= 6, `${a}: pesos somam ${s}`); for (const k of ["cena", "chata", "se", "codigo"]) exige(w.LADO[a]?.[k], `${a}: falta ${k} na comparação`); }
+{ let z = 7; const acaso = () => (z = z * 16807 % 2147483647) / 2147483647, um = {}, N = 12000; for (let i = 0; i < N; i++) { const r = {}, d = {}; for (const x of w.DESAFIOS) { const p = acaso(), q = p < .3 ? 2 : p < .6 ? 1 : -1; r[x.id] = { q, ok: acaso() < .6 }; if (q > 0) d[x.id] = Math.floor(acaso() * x.depois[1].length); } const a = pontos({ r, d })[0].a; um[a] = (um[a] || 0) + 1; }
+  for (const a of ID) exige((um[a] || 0) / N > .01 && (um[a] || 0) / N < .12, `experimente: ${a} sai em primeiro em ${(100 * (um[a] || 0) / N).toFixed(1)}% das respostas ao acaso`); if (process.argv[2]) console.log(ID.map(a => `${a} ${(100 * um[a] / N).toFixed(1)}`).join(" | ")); }
 exige(w.ESCADA.length === 5 && w.ESCADA.every((d, i) => d.dias.length === 5 && d.agora && (i === 4 || d.subir.length)), "escada de inglês");
 for (const c of w.CERTIFICADOS) exige(c.n && c.i && c.h > 0 && /^https:/.test(c.u), "certificado " + c.n);
 for (const f of fs.readdirSync(raiz + "img/v")) exige(usadas.has(f), "imagem sem uso: " + f);

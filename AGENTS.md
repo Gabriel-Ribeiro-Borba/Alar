@@ -18,6 +18,9 @@ Os papéis estão em `.claude/agents/`: `pedagogia`, `curadoria`, `projetos`, `c
 - Ver um material não sobe nível. Nível 1: 5 de 6 no treino, etapa explicada ou diagnóstico. Nível 2: projeto pronto. Nível 3: projeto de vitrine apresentável, com rubrica sem ponto inicial e lista de publicação completa. Nível 4: revisão de outra pessoa. O 5 não se concede.
 - O diagnóstico dispensa os cursos, e nunca o projeto.
 - Projeto `pronto` quer dizer que funciona. Apresentável, em revisão e revisado são calculados.
+- Endereços: `#a-` área, `#e-` etapa, `#p-` projeto, `#k-` competência, `#t-` treino, `#d-` diagnóstico, `#c-` comparação de áreas, `#x-` desafio.
+- Passo novo em etapa que já existe leva `desde: "AAAA-MM-DD"`, para não reabrir a etapa de quem já concluiu.
+- Progresso colado passa por `aceita`, em `js/estado.js`. Chave ou formato novo precisa entrar lá.
 - Uma ação principal por tela. O dono já rejeitou excesso de carga e de informação.
 
 ## Como as áreas funcionam
@@ -29,8 +32,15 @@ Os papéis estão em `.claude/agents/`: `pedagogia`, `curadoria`, `projetos`, `c
 - A área é o contexto de tudo, e não uma aba. Sem área escolhida, só aparece a escolha. Texto, projeto ou post de etapa compartilhada não pode supor uma área: o que for só de IA vai em `SO_IA`.
 - Ciclo de cada etapa: estude, treine, construa, conte. `P.proximo` segue essa ordem. O post tem `Quando: estudo` ou projeto, e só aparece quando a pessoa já tem o que contar.
 - **Carga curta.** Trilha de até 330 horas e nível de até 75, conferidos no teste. Curso longo vira opção "para ir mais fundo", e `f` diz qual parte ver. Não esconda horas: corte.
+- **Etapa compartilhada muda por área em `AJUSTES`** (`dados/areas.js`): promover, tirar ou mover um passo, dizer que a área não entrega código, por onde se entra (`ponte`) e o ensaio de entrevista (`treino`). O teste barra pandas antes do Python e LeetCode para quem não programa.
+- Projeto de etapa compartilhada não pode supor a etapa anterior ("a sua API"): diga o que fazer se a pessoa não tiver.
+- Não indique aula solta de uma série como passo obrigatório. Prefira a série inteira ou o guia oficial.
+- Material sem `q` aparece como "Escolha da Alar, sem indicação de terceiros conferida". Só ponha `q` depois de abrir a página e ler o nome nela. Texto dos próprios autores não conta.
 - Todo projeto essencial precisa de uma linha em `dados/mais.js`.
 - Post: ideia (gancho, o que contar e imagem), e não texto pronto.
+- **Escolher é experimentar.** Não há questionário: quem nunca programou não sabe dizer se gosta. A pessoa faz oito situações de trabalho (`DESAFIOS`), diz se quer repetir, e o resultado mostra o que ela fez, a parte chata e o que não combinou. O gosto pesa mais que o acerto. O teste simula respostas ao acaso: toda área precisa poder sair em primeiro, e nenhuma passa de 12%.
+- Comparar (`#c-<área>-<área>`) usa a mesma cena nas duas áreas (`LADO`). Área nova precisa de uma linha em `LADO` e de peso 4 a 6 nos desafios.
+- **Vaga decide o peso.** Antes de aprofundar uma área, leia pelo menos 25 anúncios de entrada, tire repetidos, conte o que pedem e guarde em `vagas` (`dados/areas.js`). Leia os trechos: palavra solta engana ("rede de hotéis" não é rede). Diga que a amostra é pequena. Feito em `infra`; o que mais aparece vem antes do marco, e o que quase não aparece fica opcional.
 - Salário só com fonte e tamanho da amostra. Sem dado bom, diga que não há.
 
 ## Decisões já tomadas
@@ -70,7 +80,9 @@ HTML, CSS e JavaScript puros. Sem framework, sem build, sem dependências. Todos
 |---|---|
 | `dados/etapas.js` | `FASES`, `ETAPAS`, `TRILHAS`, `LIVROS`, `PORTFOLIO` e `MARCO`. O formato está no comentário do topo |
 | `dados/perguntas.js` | `PERGUNTAS`: o que a pessoa explica para concluir a etapa e nas revisões |
-| `dados/areas.js` | `AREAS`, `ESCOLHA`, `IMAGENS` e `FONTES` |
+| `dados/areas.js` | `AREAS`, `AJUSTES`, `IMAGENS` e `FONTES` |
+| `dados/escolha.js` | `DESAFIOS`, `CENA` e `LADO`: o "Experimente" e a comparação |
+| `js/experimente.js` | As cenas dos desafios, a conta e o resultado |
 | `dados/*-areas.*` | Etapas, perguntas, projetos e posts das outras áreas |
 | `js/areas.js` | Telas de área e criador de imagem |
 | `dados/rota.js` | `ROTA`, `ESTAGIO`, `ESCADA` (inglês) e `CERTIFICADOS` |
@@ -122,6 +134,7 @@ O último precisa do Playwright. Além dele, no navegador (`python3 -m http.serv
 
 - larguras de 360, 700, 1081 e 1400 px, sem rolagem lateral, nos temas claro e escuro;
 - marcar um passo, recarregar e ver que continua marcado;
+- os oito desafios (`#experimente`) até o resultado, e a comparação (`#c-seg-qa`), também em 360 px;
 - "Priorizar português", projeto pronto só com link, post com `[ ]` não pode ser marcado como publicado;
 - console sem erros.
 
@@ -136,4 +149,6 @@ Diga o que testou e o que não testou.
 ## O que falta
 
 - [ ] Testar o tutor respondendo dentro do claude.ai na versão atual.
+- [ ] Aprofundar, com contagem de vagas: back-end, análise de dados, front-end, QA e IA. Suporte está feito.
+- [ ] Achar indicação de terceiros para os materiais que ainda não têm, a começar pelos obrigatórios.
 - [ ] Repetir a conferência dos links de tempos em tempos. A última lista pendente foi conferida em 24/12/2026. A O'Reilly bloqueia acesso automático: confira os livros dela no navegador.

@@ -561,5 +561,20 @@ Object.assign(window.BRIEFS ||= {}, {
 "suporte/video": { tipo: "texto", cena: "Toda segunda, alguém da secretaria de uma escola em Marabá liga porque a impressora sumiu. A pessoa que ajuda explica por telefone, e na outra segunda começa de novo.", decide: ["Que passo a pessoa mais erra, e como o vídeo mostra isso?", "O que você faz quando a tela do sistema mudar?"] },
 "dba/modelo": { tipo: "dados", cena: "Uma clínica fictícia de Divinópolis guarda tudo em uma planilha. A mesma paciente aparece com três grafias, e há uma consulta marcada para 31 de fevereiro.", decide: ["Que regra fica no banco, e qual fica no programa?", "Quando um médico sai da clínica, o que acontece com as consultas antigas dele?"] },
 "automacao/lembrete": { tipo: "codigo", cena: "O time de vôlei de Lorena, em Cabo Frio, esquece o dia de pagar a quadra. O último lembrete automático mandou a mesma mensagem cinco vezes, e três pessoas saíram do grupo.", decide: ["Qual é a hora certa, e como você descobriu?", "Se o envio falhar no meio, como evitar que alguém receba duas vezes?"] },
-"rpa/relatorio": { tipo: "codigo", cena: "Toda segunda, Márcio recebe planilhas de três lojas de Aracaju, junta e manda o resumo antes das 9h. Um dia uma loja atrasou, o resumo saiu sem ela e ninguém percebeu.", decide: ["Se faltar uma planilha, o resumo sai incompleto com aviso ou não sai?", "O que você confere antes de enviar, além do total?"] }
+"rpa/relatorio": { tipo: "codigo", cena: "Toda segunda, Márcio recebe planilhas de três lojas de Aracaju, junta e manda o resumo antes das 9h. Um dia uma loja atrasou, o resumo saiu sem ela e ninguém percebeu.", decide: ["Se faltar uma planilha, o resumo sai incompleto com aviso ou não sai?", "O que você confere antes de enviar, além do total?"] },
+"dominio/empresa": {
+  tipo: "infra",
+  cena: "Um escritório de contabilidade em Uberlândia passou de quatro para dez pessoas. Cada computador tem a própria senha, todo mundo abre a pasta de todo mundo, e um estagiário apagou sem querer a planilha de um cliente. A dona quer saber quem pode abrir o quê.",
+  quer: ["Como dona do escritório, quero que cada setor abra só a própria pasta para proteger os clientes.", "Como quem atende, quero desbloquear uma conta em minutos para a pessoa voltar a trabalhar.", "Como quem vai cuidar disso depois, quero um guia para não depender da sua memória."],
+  cuida: ["O acesso é dado a grupos, e nunca a uma pessoa.", "Você entrou com três contas e registrou o que cada uma abriu e o que foi recusado.", "A política aparece no resultado do gpresult de um computador, e não só no servidor."],
+  fora: ["Ligar o laboratório à rede de uma empresa de verdade.", "Nuvem e e-mail.", "Um segundo servidor."],
+  decide: ["Por que estes grupos e não outros, se um setor novo aparecer?", "Quem pode desbloquear conta, e o que mais essa pessoa consegue fazer?", "Se o servidor parar às 8h, o que continua funcionando e por quanto tempo?"],
+  entrega: ["Desenho da rede e das unidades.", "Tabela de quem acessa o quê, com o teste.", "Três chamados, com sintoma, causa, conserto e prova."],
+  risco: "Use só máquinas virtuais suas e nomes inventados. A versão de avaliação do Windows Server tem prazo."
+},
+"dominio/dez-contas": {
+  tipo: "infra",
+  cena: "Uma escola técnica de Anápolis recebe dez estagiários no mesmo dia. Criar as contas à mão levou uma tarde da última vez, e duas saíram no setor errado.",
+  decide: ["O que o comando faz se a conta já existir?", "Como a primeira senha chega à pessoa sem ficar escrita na planilha?"]
+}
 });

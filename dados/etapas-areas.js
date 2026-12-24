@@ -4,7 +4,7 @@ window.EXTRA = [
 { id: "logica", nome: "Lógica de programação", titulo: "Aprenda a pensar em passos",
   porque: "Todo programa é uma lista de decisões e repetições. Quem aprende isso primeiro aprende qualquer linguagem mais rápido.",
   passos: [
-    { id: "logica-cev", t: "curso", n: "Curso de lógica de programação", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 12, u: "https://www.youtube.com/playlist?list=PLHz_AreHm4dmSj0MHol_aoNYCSGFqvfXV", f: "Todas as aulas, resolvendo os exercícios antes da correção.", p: "O começo mais usado por quem parte do zero no Brasil.", y: "8mei6uVttho" }
+    { id: "logica-cev", t: "curso", n: "Curso de lógica de programação", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 12, u: "https://www.youtube.com/playlist?list=PLHz_AreHm4dmSj0MHol_aoNYCSGFqvfXV", f: "Todas as aulas, resolvendo os exercícios antes da correção.", p: "O começo mais usado por quem parte do zero no Brasil.", y: "8mei6uVttho", q: ["Relato de quem aprendeu com o canal, no TabNews", "https://www.tabnews.com.br/GRFreire/canais-de-tecnologia-sensacionais"] }
   ],
   opcoes: [
     { id: "scratch", t: "pratica", n: "Scratch", a: "MIT", l: "pt", c: "grátis", h: 4, u: "https://scratch.mit.edu/", f: "Monte um jogo simples com blocos.", p: "Se a primeira aula parecer difícil, comece por aqui." }
@@ -14,8 +14,8 @@ window.EXTRA = [
 { id: "web", nome: "HTML e CSS", titulo: "Construa páginas que funcionam em qualquer tela",
   porque: "É a base de tudo o que aparece no navegador. Sem ela, os frameworks viram decoreba.",
   passos: [
-    { id: "html-cev1", t: "curso", n: "HTML5 e CSS3, módulo 1", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 12, u: "https://www.youtube.com/playlist?list=PLHz_AreHm4dkZ9-atkcmcBaMZdmLHft8n", f: "Refaça cada exemplo sem copiar.", p: "Completo, em português e com exercícios.", y: "Ejkb_YpuHWs" },
-    { id: "html-cev2", t: "curso", n: "HTML5 e CSS3, módulo 2", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 8, u: "https://www.youtube.com/playlist?list=PLHz_AreHm4dlUpEXkY1AyVLQGcpSgVF8s", f: "Só até publicar o seu primeiro site. O resto fica como consulta.", p: "Aqui você chega ao primeiro site de verdade.", y: "vPNIAJ9B4hg" },
+    { id: "html-cev1", t: "curso", n: "HTML5 e CSS3, módulo 1", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 12, u: "https://www.youtube.com/playlist?list=PLHz_AreHm4dkZ9-atkcmcBaMZdmLHft8n", f: "Refaça cada exemplo sem copiar.", p: "Completo, em português e com exercícios.", y: "Ejkb_YpuHWs", q: ["Relato de quem aprendeu com o canal, no TabNews", "https://www.tabnews.com.br/GRFreire/canais-de-tecnologia-sensacionais"] },
+    { id: "html-cev2", t: "curso", n: "HTML5 e CSS3, módulo 2", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 8, u: "https://www.youtube.com/playlist?list=PLHz_AreHm4dlUpEXkY1AyVLQGcpSgVF8s", f: "Só até publicar o seu primeiro site. O resto fica como consulta.", p: "Aqui você chega ao primeiro site de verdade.", y: "vPNIAJ9B4hg", q: ["Relato de quem aprendeu com o canal, no TabNews", "https://www.tabnews.com.br/GRFreire/canais-de-tecnologia-sensacionais"] },
     { id: "flex-kich", t: "video", n: "Flexbox para iniciantes", a: "Larissa Kich", l: "pt", c: "grátis", h: 1, u: "https://www.youtube.com/watch?v=Z4CbaGCEsTY", f: "Recrie três menus de sites que você usa.", p: "Alinhamento é onde mais gente trava.", y: "Z4CbaGCEsTY" }
   ],
   opcoes: [
@@ -27,7 +27,7 @@ window.EXTRA = [
 { id: "js", nome: "JavaScript", titulo: "Dê vida à página",
   porque: "É a única linguagem que roda em todos os navegadores e serve também para servidor e aplicativo.",
   passos: [
-    { id: "js-cev", t: "curso", n: "Curso de JavaScript", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 12, u: "https://www.youtube.com/playlist?list=PLHz_AreHm4dlsK3Nr9GVvXCbpQyHQl1o1", f: "Todas as aulas e exercícios.", p: "A base da linguagem, sem pressa.", y: "BXqUH86F-kA" },
+    { id: "js-cev", t: "curso", n: "Curso de JavaScript", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 12, u: "https://www.youtube.com/playlist?list=PLHz_AreHm4dlsK3Nr9GVvXCbpQyHQl1o1", f: "Todas as aulas e exercícios.", p: "A base da linguagem, sem pressa.", y: "BXqUH86F-kA", q: ["Relato de quem aprendeu com o canal, no TabNews", "https://www.tabnews.com.br/GRFreire/canais-de-tecnologia-sensacionais"] },
     { id: "mdn-fetch", desde: "2026-12-25", t: "leitura", n: "Usando Fetch", a: "MDN Web Docs", l: "pt", c: "grátis", h: 1, u: "https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API/Using_Fetch", f: "Leia os primeiros exemplos e busque um dado de uma API pública na sua página.", p: "O curso não ensina a buscar dados, e o projeto precisa disso." }
   ],
   opcoes: [
@@ -182,7 +182,7 @@ window.EXTRA = [
 { id: "historias", nome: "Contar histórias com dados", titulo: "Faça alguém decidir",
   porque: "Análise que ninguém entende não muda nada. Aqui você aprende a mostrar.",
   passos: [
-    { id: "hashtag-story", t: "video", n: "Storytelling com dados: como escolher os gráficos", a: "Hashtag Treinamentos", l: "pt", c: "grátis", h: 2, u: "https://www.youtube.com/watch?v=IA3L1r2It78", y: "IA3L1r2It78", f: "Assista e refaça um gráfico seu em seguida.", p: "Meia hora de aula que já muda o seu próximo gráfico." },
+    { id: "hashtag-story", t: "video", n: "Curso básico de storytelling com dados", a: "Hashtag Treinamentos", l: "pt", c: "grátis", h: 4, u: "https://www.hashtagtreinamentos.com/curso-basico-de-storytelling-com-dados-power-bi", y: "IA3L1r2It78", m: [["Escolher os gráficos", "https://www.youtube.com/watch?v=IA3L1r2It78"], ["Simplicidade e organização", "https://www.youtube.com/watch?v=xiWvKo6Chv8"], ["Consistência, contexto e escala", "https://www.youtube.com/watch?v=P-B_pe4QVCA"], ["Saturação, inspiração e ícones", "https://www.youtube.com/watch?v=q_kks-il7sM"], ["Plano de fundo, capa e cores", "https://www.youtube.com/watch?v=BVTjQmmoL8k"]], f: "As cinco aulas, na ordem. Depois de cada uma, melhore o mesmo gráfico seu. A página traz as aulas também em texto.", p: "Vai da escolha do gráfico ao acabamento, com exemplos no Power BI." },
     { id: "fromdata", t: "leitura", n: "From Data to Viz", a: "Yan Holtz e Conor Healy", l: "en", c: "grátis", h: 1, u: "https://www.data-to-viz.com/", f: "Abra antes de escolher um gráfico. É visual, então o inglês não atrapalha.", p: "Mostra qual gráfico serve para cada dado, com os erros comuns." }
   ],
   opcoes: [
@@ -195,9 +195,10 @@ window.EXTRA = [
   passos: [
     { id: "vblu-projeto", t: "video", n: "Projeto completo de engenharia de dados", a: "vbluuiza", l: "pt", c: "grátis", h: 4, u: "https://www.youtube.com/watch?v=I8qPqbXQBDU", f: "Construa junto e troque a fonte de dados.", p: "Um projeto inteiro, do zero.", y: "I8qPqbXQBDU" },
     { id: "dataway-airflow", t: "video", n: "Apache Airflow na prática", a: "DataWay", l: "pt", c: "grátis", h: 3, u: "https://www.youtube.com/watch?v=cET2DwVhnc4", f: "Agende o seu pipeline. A tela mudou um pouco nas versões novas.", p: "A ferramenta de agendamento mais citada na área.", y: "cET2DwVhnc4" },
-    { id: "jornada-dbt", t: "video", n: "dbt com PostgreSQL na prática", a: "Jornada de Dados", l: "pt", c: "grátis", h: 1, u: "https://www.youtube.com/watch?v=UF1PaO87FvM", f: "Transforme suas tabelas com dbt e escreva um teste.", p: "O jeito atual de organizar transformações.", y: "UF1PaO87FvM" }
+    { id: "dbt-fund", t: "curso", n: "dbt Fundamentals", a: "dbt Labs", l: "en", c: "grátis", h: 6, u: "https://learn.getdbt.com/courses/dbt-fundamentals", m: [["Na plataforma do dbt", "https://learn.getdbt.com/courses/dbt-fundamentals"], ["No seu computador, com VS Code", "https://learn.getdbt.com/courses/dbt-fundamentals-vs-code"]], f: "Escolha uma das duas versões. Refaça com as tabelas do seu pipeline e escreva dois testes. Pede cadastro.", p: "O curso oficial: modelos, fontes, testes e documentação, do começo ao fim." }
   ],
   opcoes: [
+    { id: "jornada-dbt", t: "video", n: "dbt com PostgreSQL em dez minutos", a: "Jornada de Dados", l: "pt", c: "grátis", h: 1, u: "https://www.youtube.com/watch?v=UF1PaO87FvM", f: "Veja antes do curso oficial, para entender a ideia em português.", g: "pt", p: "Uma demonstração rápida. Não substitui o curso.", y: "UF1PaO87FvM" },
     { id: "de-zoomcamp", t: "curso", n: "Data Engineering Zoomcamp", a: "DataTalks.Club", l: "en", c: "grátis", h: 80, u: "https://github.com/DataTalksClub/data-engineering-zoomcamp", f: "Faça quando seu inglês permitir.", p: "O curso gratuito mais completo da área, com projeto.", g: "fundo" }
   ],
   livros: ["fde:O mapa da profissão."],
@@ -216,10 +217,11 @@ window.EXTRA = [
 { id: "mlops", nome: "MLOps", titulo: "Coloque modelos para trabalhar",
   porque: "Treinar é uma parte pequena. O resto é versionar, publicar, medir e trocar o modelo com segurança.",
   passos: [
-    { id: "mlflow-palanca", t: "video", n: "O que é MLflow", a: "PalancaCode", l: "pt", c: "grátis", h: 1, u: "https://www.youtube.com/watch?v=QvBaLBAdXYM", f: "Registre três treinos do seu classificador.", p: "A ideia de registrar experimentos, em português.", y: "QvBaLBAdXYM" },
-    { id: "mlflow-deploy", t: "video", n: "MLflow: projeto e deploy", a: "Data Review", l: "pt", c: "grátis", h: 1, u: "https://www.youtube.com/watch?v=pyyszPiL3zg", f: "Publique o melhor modelo como serviço.", p: "Continua até o modelo no ar.", y: "pyyszPiL3zg" }
+    { id: "mlflow-palanca", t: "video", n: "O que é MLflow", a: "PalancaCode", l: "pt", c: "grátis", h: 1, u: "https://www.youtube.com/watch?v=QvBaLBAdXYM", f: "Só esta aula, para entender a ideia. A prática vem no guia oficial.", p: "Por que registrar experimentos, em português.", y: "QvBaLBAdXYM" },
+    { id: "mlflow-oficial", t: "pratica", n: "MLflow: registrar, guardar e servir um modelo", a: "Documentação oficial", l: "en", c: "grátis", h: 6, u: "https://mlflow.org/docs/latest/ml/getting-started/quickstart/", m: [["Registrar treinos", "https://mlflow.org/docs/latest/ml/getting-started/quickstart/"], ["Guardar versões do modelo", "https://mlflow.org/docs/latest/ml/model-registry/tutorial/"], ["Servir o modelo", "https://mlflow.org/docs/latest/ml/deployment/deploy-model-locally/"]], f: "As três partes, na ordem, com o seu classificador no lugar do exemplo. No fim, volte para a versão anterior do modelo. Use o tradutor.", p: "O mesmo projeto do treino ao modelo respondendo, sem pular etapa." }
   ],
   opcoes: [
+    { id: "mlflow-deploy", t: "video", n: "MLflow: projeto e deploy", a: "Data Review", l: "pt", c: "grátis", h: 1, u: "https://www.youtube.com/watch?v=pyyszPiL3zg", f: "É a aula 7 de uma série. Veja depois do guia oficial, como mais um exemplo.", g: "pt", p: "Mostra um projeto em português.", y: "pyyszPiL3zg" },
     { id: "zoomcamp-mlops", t: "curso", n: "MLOps Zoomcamp", a: "DataTalks.Club", l: "en", c: "grátis", h: 60, u: "https://github.com/DataTalksClub/mlops-zoomcamp", f: "Quando seu inglês permitir.", p: "O curso gratuito mais completo do tema.", g: "fundo" }
   ],
   livros: ["dmls:A referência da área."],
@@ -262,7 +264,7 @@ window.EXTRA = [
     { id: "gasparoto", t: "curso", n: "Curso de Terraform com AWS", a: "Cleber Gasparoto", l: "pt", c: "grátis", h: 4, u: "https://www.youtube.com/playlist?list=PLWQmZVQayUUIgSmOj3GPH2BJcn0hOzIaP", f: "As primeiras aulas, até estado e variáveis. Confira as versões atuais.", p: "Vinte e quatro aulas em português.", y: "bIPF_hzmQGE" }
   ],
   opcoes: [
-    { id: "hashi-tf", t: "pratica", n: "Terraform tutorials", a: "HashiCorp", l: "en", c: "grátis", h: 6, u: "https://developer.hashicorp.com/terraform/tutorials", f: "Faça a trilha Get Started.", p: "A prática oficial." }
+    { id: "hashi-tf", t: "pratica", n: "Terraform tutorials", a: "HashiCorp", l: "en", c: "grátis", h: 6, u: "https://developer.hashicorp.com/terraform/tutorials", f: "Faça a trilha Get Started.", p: "A prática oficial.", q: ["roadmap.sh, na trilha de Terraform", "https://roadmap.sh/terraform"] }
   ],
   livros: [],
   pronto: ["Crio e destruo um ambiente por código.", "Leio o plano antes de aplicar.", "Não deixo gasto esquecido."] },
@@ -291,7 +293,7 @@ window.EXTRA = [
   porque: "Antes de ferramenta, vem o raciocínio: o que proteger, de quem e a que custo.",
   passos: [
     { id: "lockshield", t: "video", n: "Como eu aprenderia cibersegurança", a: "Douglas Lockshield", l: "pt", c: "grátis", h: 1, u: "https://www.youtube.com/watch?v=3MAUxZyEu3M", f: "Compare com este roteiro e ajuste o seu.", p: "Um plano realista, de quem trabalha na área.", y: "3MAUxZyEu3M" },
-    { id: "thm-pre", t: "pratica", n: "Pre Security e Cyber Security 101", a: "TryHackMe", l: "en", c: "grátis", h: 12, u: "https://tryhackme.com/hacktivities", f: "Só a trilha Pre Security, nas salas gratuitas. O texto é curto e aceita tradutor.", p: "Laboratório no navegador, em ambiente permitido." }
+    { id: "thm-pre", t: "pratica", n: "Salas gratuitas de rede, web e defesa", a: "TryHackMe", l: "en", c: "grátis", h: 12, u: "https://tryhackme.com/resources/blog/free-tryhackme-training-to-learn-cyber-security-in-2026", f: "A página lista só as salas gratuitas. Nesta ordem: What Is Networking, DNS in Detail, HTTP in Detail, Web Application Basics, Web Security Essentials e Defensive Security Intro. O texto é curto e aceita tradutor.", p: "Laboratório no navegador, em ambiente permitido." }
   ],
   opcoes: [
     { ref: "seguranca/enap-lgpd" },
@@ -303,7 +305,7 @@ window.EXTRA = [
   porque: "É a porta de entrada mais comum em segurança: ler alertas e decidir o que é real.",
   passos: [
     { id: "natalia-soc", t: "video", n: "Como iniciar em SOC", a: "CYBERDIMENSION", l: "pt", c: "grátis", h: 2, u: "https://www.youtube.com/watch?v=i-zQZ1uVD8Q", f: "Anote o que uma pessoa faz no primeiro nível.", p: "Conversa com quem trabalha na área.", y: "i-zQZ1uVD8Q" },
-    { id: "thm-soc", t: "pratica", n: "SOC Level 1", a: "TryHackMe", l: "en", c: "grátis", h: 12, u: "https://tryhackme.com/path/outline/soclevel1", f: "Só as salas gratuitas. A trilha completa é paga.", p: "A prática mais próxima do dia a dia." },
+    { id: "thm-soc", t: "pratica", n: "Salas gratuitas de monitoramento", a: "TryHackMe", l: "en", c: "grátis", h: 12, u: "https://tryhackme.com/resources/blog/free-tryhackme-training-to-learn-cyber-security-in-2026", f: "Nesta ordem: Intro to Logs, Intro to SIEM, Introduction to EDRs, Windows Logging for SOC, Pyramid of Pain e Phishing Emails 1. A trilha SOC Level 1, com tudo em sequência, é paga e não é necessária aqui.", p: "A prática mais próxima do dia a dia." },
     { id: "wazuh", t: "pratica", n: "Wazuh, guia de início", a: "Wazuh", l: "en", c: "grátis", h: 4, u: "https://documentation.wazuh.com/current/quickstart.html", f: "Instale em casa e gere alertas de propósito.", p: "Ferramenta aberta, usada por empresas." }
   ],
   opcoes: [],
@@ -313,7 +315,7 @@ window.EXTRA = [
   porque: "Quem sabe atacar defende melhor. Só em ambiente seu ou com autorização por escrito.",
   passos: [
     { id: "solyd", t: "curso", n: "Introdução ao Hacking e Pentest 3.0", a: "Solyd Offensive Security", l: "pt", c: "grátis", h: 5, u: "https://www.youtube.com/watch?v=MdRN7CRkEF4", f: "Faça nos laboratórios indicados.", p: "Curso gratuito e recente, em português.", y: "MdRN7CRkEF4" },
-    { id: "portswigger-ac", t: "pratica", n: "Web Security Academy", a: "PortSwigger", l: "en", c: "grátis", h: 14, u: "https://portswigger.net/web-security", f: "Injeção de SQL, XSS e controle de acesso, nos níveis fáceis.", p: "O melhor laboratório gratuito de segurança web." }
+    { id: "portswigger-ac", t: "pratica", n: "Web Security Academy", a: "PortSwigger", l: "en", c: "grátis", h: 14, u: "https://portswigger.net/web-security", f: "Injeção de SQL, XSS e controle de acesso, nos níveis fáceis.", p: "O melhor laboratório gratuito de segurança web.", q: ["roadmap.sh, na trilha de segurança", "https://roadmap.sh/cyber-security"] }
   ],
   opcoes: [],
   livros: ["webhack:Clássico. Use como consulta."],
@@ -325,7 +327,7 @@ window.EXTRA = [
     { id: "many-postman", t: "video", n: "Testes de API com Postman", a: "Many, QA", l: "pt", c: "grátis", h: 1, u: "https://www.youtube.com/watch?v=p5qoiuFA4hs", f: "Monte a sua coleção.", p: "A ferramenta mais comum nas vagas de entrada.", y: "p5qoiuFA4hs" }
   ],
   opcoes: [
-    { id: "julio-api", t: "curso", n: "Testes de API REST", a: "Julio de Lima", l: "pt", c: "grátis", h: 12, u: "https://www.youtube.com/playlist?list=PLf8x7B3nFTl17WeEVj405tHlstiq1kNBX", f: "Repita com uma API pública.", g: "fundo", p: "De uma referência brasileira na área.", y: "VqVQ7vHY32o" }
+    { id: "julio-api", t: "curso", n: "Testes de API REST", a: "Julio de Lima", l: "pt", c: "grátis", h: 12, u: "https://www.youtube.com/playlist?list=PLf8x7B3nFTl17WeEVj405tHlstiq1kNBX", f: "Repita com uma API pública.", g: "fundo", p: "De uma referência brasileira na área.", y: "VqVQ7vHY32o", q: ["Trilha de QA publicada na DIO", "https://www.dio.me/articles/trilha-quality-assurance-qa"] }
   ],
   livros: ["agiletest:Para entender o papel do QA no time."],
   pronto: ["Escrevo casos de teste a partir de uma regra.", "Testo uma API sem tela.", "Priorizo por risco."] },
@@ -344,7 +346,7 @@ window.EXTRA = [
   porque: "Design começa com pergunta, não com cor. É pesquisa, conversa e teste.",
   passos: [
     { id: "chief-ux", t: "curso", n: "UX Design na prática", a: "Chief of Design", l: "pt", c: "grátis", h: 7, u: "https://www.youtube.com/playlist?list=PLwgL9IEA0PxVxs3z5_q0Sl4zV7YkM8AAH", f: "Aplique cada ferramenta em um problema seu.", p: "Métodos de UX em português, um por aula.", y: "uXmPTG8tfBo" },
-    { id: "laws", t: "leitura", n: "Laws of UX", a: "Jon Yablonski", l: "en", c: "grátis", h: 1, u: "https://lawsofux.com/", f: "Ache um exemplo de cada lei em um app que você usa.", p: "Curto, visual e fácil de traduzir." }
+    { id: "laws", t: "leitura", n: "Laws of UX", a: "Jon Yablonski", l: "en", c: "grátis", h: 1, u: "https://lawsofux.com/", f: "Ache um exemplo de cada lei em um app que você usa.", p: "Curto, visual e fácil de traduzir.", q: ["Blog da Adobe", "https://blog.adobe.com/en/publish/2018/04/17/ux-designers-need-check-laws-ux"] }
   ],
   opcoes: [],
   livros: ["naofaca:O melhor primeiro livro sobre usabilidade."],
@@ -381,7 +383,7 @@ window.EXTRA = [
   passos: [
     { id: "tera-pm", t: "video", n: "O que faz um Product Manager", a: "Tera", l: "pt", c: "grátis", h: 1, u: "https://www.youtube.com/watch?v=MsSywiiCBMk", f: "Anote o que você já faz em outro papel.", p: "O papel, as entregas e os limites.", y: "MsSywiiCBMk" },
     { id: "saibala", t: "video", n: "Product Manager e Product Owner", a: "Saibalá", l: "pt", c: "grátis", h: 0.5, u: "https://www.youtube.com/watch?v=YrjdmjpOJKI", f: "Compare com três vagas reais.", p: "Tira a confusão entre os cargos.", y: "YrjdmjpOJKI" },
-    { id: "svpg", t: "leitura", n: "Artigos do SVPG", a: "Marty Cagan", l: "en", c: "grátis", h: 2, u: "https://www.svpg.com/articles/", f: "Três artigos: descoberta, risco e resultado. Use o tradutor.", p: "De quem mais influenciou a área." }
+    { id: "svpg", t: "leitura", n: "Artigos do SVPG", a: "Marty Cagan", l: "en", c: "grátis", h: 2, u: "https://www.svpg.com/articles/", f: "Três artigos: descoberta, risco e resultado. Use o tradutor.", p: "De quem mais influenciou a área.", q: ["Guia de leituras de produto da Tempo", "https://www.tempo.io/guides/product-management-blogs-publications-product-managers"] }
   ],
   opcoes: [],
   livros: ["inspired:O livro mais citado da profissão.", "momtest:Curto. Ensina a conversar com usuários."],
@@ -430,7 +432,7 @@ window.EXTRA = [
     { id: "souza-tinkercad", t: "video", n: "Arduino com Tinkercad", a: "Fabio Souza", l: "pt", c: "grátis", h: 5, u: "https://www.youtube.com/watch?v=3c8mXZUHCQY", f: "Monte tudo no simulador gratuito.", p: "Três horas, sem comprar nada.", y: "3c8mXZUHCQY" }
   ],
   opcoes: [
-    { id: "lobo", t: "video", n: "Arduino para iniciantes", a: "Lobo da Robótica", l: "pt", c: "grátis", h: 2, u: "https://www.youtube.com/watch?v=ie0RlrApkdk", f: "Refaça com componentes de verdade, se puder.", g: "fundo", p: "Para passar do simulador à bancada.", y: "ie0RlrApkdk" }
+    { id: "lobo", t: "video", n: "Arduino para iniciantes", a: "Lobo da Robótica", l: "pt", c: "grátis", h: 2, u: "https://www.youtube.com/watch?v=ie0RlrApkdk", f: "É a primeira aula de um curso. Refaça com componentes de verdade, se puder.", g: "fundo", p: "Para passar do simulador à bancada.", y: "ie0RlrApkdk" }
   ],
   livros: ["make:Consulta para eletrônica básica."],
   pronto: ["Leio um esquema simples.", "Uso sensor e atuador juntos.", "Sei o limite de corrente da placa."] },
@@ -446,10 +448,10 @@ window.EXTRA = [
   livros: [],
   pronto: ["Envio dados com segurança.", "Trato queda de rede.", "Meço o consumo de energia."] },
 { id: "hardware", nome: "Computadores por dentro", titulo: "Descubra o que está errado",
-  porque: "É a base do suporte técnico, uma das portas mais abertas da área.",
+  porque: "Consertar computador, impressora e conexão é o que mais aparece nas vagas de entrada em suporte.",
   passos: [
     { id: "cisp", t: "curso", n: "Manutenção de computadores", a: "AndreCisp", l: "pt", c: "grátis", h: 10, u: "https://www.youtube.com/playlist?list=PLrhGs9QBzk74jE4AZDprI7ZV9c2qQ7QIZ", f: "Pratique em um computador velho.", p: "Vinte e cinco aulas práticas.", y: "In5auxp51Xs" },
-    { id: "ms-win", t: "leitura", n: "Ajuda e solução de problemas do Windows", a: "Microsoft", l: "pt", c: "grátis", h: 2, u: "https://support.microsoft.com/pt-br/windows", f: "Aprenda o caminho de cinco problemas comuns.", p: "A fonte que você vai consultar no trabalho." }
+    { id: "ms-win", t: "leitura", n: "Impressora, Wi-Fi e ajuda à distância no Windows", a: "Microsoft", l: "pt", c: "grátis", h: 3, u: "https://support.microsoft.com/pt-br/windows", m: [["Impressora que não imprime", "https://support.microsoft.com/pt-br/windows/hardware/printer/fix-printer-connection-and-printing-problems-in-windows"], ["Wi-Fi que não conecta", "https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows"], ["Assistência Rápida, para ajudar de longe", "https://support.microsoft.com/pt-br/windows/apps/solve-pc-problems-remotely-using-quick-assist"]], f: "Faça os três caminhos em um computador de verdade. Limpe a fila de impressão, rode os comandos de rede e ajude alguém de longe com o código de seis dígitos.", p: "A fonte que você vai consultar no trabalho, com os pedidos que mais se repetem." }
   ],
   opcoes: [],
   livros: [],
@@ -457,18 +459,35 @@ window.EXTRA = [
 { id: "suporte", nome: "Suporte e atendimento", titulo: "Resolva e deixe a pessoa tranquila",
   porque: "Suporte é onde muita carreira de infraestrutura começa. Educação e registro contam tanto quanto técnica.",
   passos: [
-    { id: "ms-entra", t: "curso", n: "Tarefas básicas de identidade e acesso no Microsoft Entra", a: "Microsoft Learn", l: "pt", c: "grátis", h: 4, u: "https://learn.microsoft.com/pt-br/training/paths/perform-basic-identity-access-tasks/", f: "Faça os módulos de usuários, grupos e licenças.", p: "Contas e acessos são o pedido mais comum." },
+    { id: "glpi-guia", t: "leitura", n: "GLPI: chamados, equipamentos e base de respostas", a: "Documentação oficial", l: "en", c: "grátis", h: 2, u: "https://help.glpi-project.org/documentation/modules/assistance/tickets", m: [["Chamados", "https://help.glpi-project.org/documentation/modules/assistance/tickets"], ["Equipamentos", "https://help.glpi-project.org/documentation/modules/assets/computers"], ["Base de respostas", "https://help.glpi-project.org/documentation/modules/tools/knowledgebase"]], f: "Leia cada parte na hora de usar no projeto, com o tradutor. O programa tem tela em português.", p: "Registrar chamado aparece em 20 dos 33 anúncios que lemos. O GLPI é aberto e usado no Brasil." },
+    { id: "m365-admin", t: "curso", n: "Explore a administração do Microsoft 365", a: "Microsoft Learn", l: "pt", c: "grátis", h: 5, u: "https://learn.microsoft.com/pt-br/training/paths/explore-microsoft-365-administration/", f: "Comece pelo módulo de serviços e controles, onde se cuida de pessoas e grupos. Depois faça os outros dois.", p: "E-mail, Teams e contas são pedidos de todo dia em empresa que usa Microsoft." },
     { id: "rota-suporte", t: "video", n: "Guia de suporte técnico para iniciantes", a: "ROTA CLOUD", l: "pt", c: "grátis", h: 1, u: "https://www.youtube.com/watch?v=XfpRhLY2L1M", f: "Anote os termos que não conhece.", p: "Hardware, manutenção e atendimento em um lugar.", y: "XfpRhLY2L1M" }
   ],
-  opcoes: [],
+  opcoes: [
+    { ref: "dados/excel-hashtag" },
+    { id: "google-ti", t: "curso", n: "Certificado Profissional de Suporte em TI", a: "Google, no Coursera", l: "pt", c: "pago, com teste grátis", h: 120, u: "https://www.coursera.org/professional-certificates/google-it-support", f: "Só se você quiser um certificado conhecido e puder pagar. A trilha não depende dele.", g: "fundo", p: "Seis cursos, do computador à segurança, também em português.", q: ["2,2 milhões de inscritos", "https://www.coursera.org/professional-certificates/google-it-support"] },
+    { id: "cisco-suporte", t: "curso", n: "IT Customer Support Basics", a: "Cisco Networking Academy", l: "en", c: "grátis", h: 6, u: "https://www.netacad.com/courses/it-customer-support-basics", f: "Quando seu inglês permitir. Pede cadastro.", g: "fundo", p: "Atendimento e central de ajuda, com o selo da Cisco." }
+  ],
   livros: [],
-  pronto: ["Atendo com calma e registro tudo.", "Crio usuários e permissões.", "Transformo problema repetido em guia."] },
+  pronto: ["Atendo com calma e registro tudo.", "Crio usuários e permissões.", "Transformo problema repetido em guia.", "Sei quais equipamentos existem, com quem estão e em que estado."] },
+{ id: "dominio", nome: "Contas e servidores Windows", titulo: "Cuide de quem entra e do que cada um pode",
+  porque: "Em empresa, ninguém cria conta de máquina em máquina. O servidor decide quem entra e o que cada um abre. Saber isso separa quem atende de quem administra.",
+  passos: [
+    { id: "ad-ms", t: "curso", n: "Administrar o Active Directory", a: "Microsoft Learn", l: "pt", c: "grátis", h: 5, u: "https://learn.microsoft.com/pt-br/training/paths/administer-active-directory-domain-services/", f: "Os quatro primeiros módulos, na ordem. O quinto é o projeto guiado, que você faz na parte Construa.", p: "A trilha oficial, em português: contas, grupos, políticas e segurança." },
+    { id: "dhcp-dns", t: "curso", n: "DHCP e DNS no Windows Server", a: "Microsoft Learn", l: "pt", c: "grátis", h: 3, u: "https://learn.microsoft.com/pt-br/training/modules/deploy-manage-dynamic-host-configuration-protocol/", m: [["DHCP: quem recebe qual endereço", "https://learn.microsoft.com/pt-br/training/modules/deploy-manage-dynamic-host-configuration-protocol/"], ["DNS: quem é quem na rede", "https://learn.microsoft.com/pt-br/training/modules/implement-windows-server-dns/"]], f: "Os dois módulos, na ordem. Explique cada um com as suas palavras antes de seguir.", p: "Quando \"a rede caiu\", muitas vezes o problema está em um destes dois." }
+  ],
+  opcoes: [
+    { id: "pwsh", t: "curso", n: "Introdução ao Windows PowerShell", a: "Microsoft Learn", l: "pt", c: "grátis", h: 4, u: "https://learn.microsoft.com/pt-br/training/paths/get-started-windows-powershell/", f: "Os três módulos. Depois crie dez contas de teste com um comando só.", g: "fundo", p: "Faz em um comando o que levaria uma tarde de cliques." },
+    { id: "intune", t: "curso", n: "Conceitos básicos do Microsoft Intune", a: "Microsoft Learn", l: "pt", c: "grátis", h: 5, u: "https://learn.microsoft.com/pt-br/training/paths/endpoint-manager-fundamentals/", f: "Faça se as vagas que você quer citam Intune.", g: "fundo", p: "Cuidar de notebook e celular da empresa pela internet." }
+  ],
+  livros: [],
+  pronto: ["Crio pessoa, grupo e pasta com a permissão certa.", "Aplico uma política e provo que funcionou.", "Descubro por que um computador não recebe endereço ou não entra na rede da empresa."] },
 { id: "dba", nome: "Administração de banco de dados", titulo: "Guarde, acelere e recupere",
   porque: "Quando o banco para, a empresa para. Quem cuida dele precisa ser metódico.",
   passos: [
     { id: "codigoroxo", t: "video", n: "PostgreSQL para iniciantes", a: "Código Roxo", l: "pt", c: "grátis", h: 1.5, u: "https://www.youtube.com/watch?v=1eGk62AyVmU", f: "Instale e crie seu banco.", p: "Do zero, em português.", y: "1eGk62AyVmU" },
     { id: "pg-doc", t: "leitura", n: "PostgreSQL: administração do servidor", a: "Documentação oficial", l: "en", c: "grátis", h: 5, u: "https://www.postgresql.org/docs/current/admin.html", f: "Só os capítulos de cópias de segurança, usuários e manutenção.", p: "O manual é a principal ferramenta de quem administra banco." },
-    { id: "indexes", t: "leitura", n: "Use The Index, Luke", a: "Markus Winand", l: "en", c: "grátis", h: 4, u: "https://use-the-index-luke.com/", f: "Leia com um banco aberto e teste cada exemplo.", p: "O melhor material gratuito sobre índices." }
+    { id: "indexes", t: "leitura", n: "Use The Index, Luke", a: "Markus Winand", l: "en", c: "grátis", h: 4, u: "https://use-the-index-luke.com/", f: "Leia com um banco aberto e teste cada exemplo.", p: "O melhor material gratuito sobre índices.", q: ["Blog de Bart Wullems, desenvolvedor", "https://bartwullems.blogspot.com/2023/11/use-index-luke.html"] }
   ],
   opcoes: [],
   livros: [],
@@ -496,12 +515,12 @@ window.EXTRA = [
 { id: "chegada", nome: "Projeto final e contratação", titulo: "Junte tudo e se apresente",
   porque: "Um projeto seu, com gente usando, e o preparo para contar essa história.",
   passos: [
-    { ref: "carreira/kich" },
-    { ref: "final/galego-leet" }
+    { ref: "carreira/kich" }
   ],
   opcoes: [
+    { ref: "final/galego-leet" },
     { ref: "final/neetcode-2026" }
   ],
   livros: [],
-  pronto: ["Conto meu projeto em 60 segundos.", "Fiz três entrevistas simuladas.", "Meu perfil e meu GitHub mostram a mesma história."] },
+  pronto: ["Conto meu projeto em 60 segundos.", "Fiz três entrevistas simuladas.", "Meu perfil e meus projetos contam a mesma história."] },
 ];

@@ -58,6 +58,7 @@ iac|Infraestrutura como código|infra|Criar, mudar e destruir ambientes por arqu
 observ|Observabilidade|infra|Medir, alertar e investigar um sistema no ar.|conteiner/linux
 hardware|Diagnóstico de computadores|infra|Encontrar a peça ou configuração que causa o problema.|
 suporte|Atendimento técnico|infra|Entender, resolver, registrar e evitar que o chamado volte.|comunicar
+contas|Contas e acessos em Windows|infra|Cuidar de quem entra, do que cada pessoa acessa e de como voltar atrás.|suporte
 banco|Administração de bancos|infra|Fazer cópia, recuperar, acelerar e proteger um banco.|sql/linux
 automacao|Automação de processos|infra|Mapear um processo e tirar dele a parte repetida.|logica
 robos|Robôs de processo|infra|Automatizar telas e arquivos com registro, retomada e aviso.|python/automacao
@@ -149,6 +150,7 @@ arduino|eletronica:2|
 esp32|iot:2|arduino
 hardware|hardware:2|
 suporte|suporte:2|
+dominio|contas:2|suporte redes-comp
 dba|banco:2|dados
 automacao|automacao:2|
 rpa|robos:2|python automacao

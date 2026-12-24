@@ -206,7 +206,7 @@ infra: {
   cuidado: "Você vê telas, arquivos e senhas de outras pessoas. Peça permissão, olhe só o necessário e nunca peça a senha de alguém.",
   especial: [["Redes", "Cuida de cabos, Wi-Fi, endereços e ligação entre lugares."], ["Servidores", "Mantém serviços, contas e cópias funcionando."], ["Dispositivos da empresa", "Configura e protege muitos computadores e celulares de uma vez."]],
   prova: { nome: NOME, passos: ["Uma pessoa liga: a internet não funciona, e eu tenho reunião em 20 minutos. Escreva as cinco primeiras perguntas que você faria, em ordem.", "Peça a alguém que faça o papel dela. A pessoa escolhe em segredo uma causa: Wi-Fi desligado, senha trocada, cabo solto ou site fora do ar.", "Faça as perguntas por voz, sem olhar a tela, até descobrir. Anote quantas usou.", "Transforme o que funcionou em um roteiro de uma página, com perguntas de sim ou não.", "Escreva o registro do chamado em quatro linhas: o que houve, o que você testou, a causa e o que evita repetir."], sinal: "Veja se você manteve a calma e se gostou de ver a pessoa aliviada. Se o que mais interessou foi a causa técnica, redes e servidores são um bom próximo passo." },
-  centrais: ["suporte", "hardware", "redes", "linux", "seguranca", "nuvem", "comunicar"],
+  centrais: ["suporte", "hardware", "redes", "contas", "linux", "seguranca", "comunicar"],
   fontes: [uk("Service desk", "it-operations/service-desk-manager"), uk("End user computing engineer", "it-operations/end-user-computing-engineer"), uk("Infrastructure operations engineer", "it-operations/infrastructure-operations-engineer"), ["Microsoft Learn: guia da prova MD-102, administração de dispositivos", MS + "md-102"]], v: V
 },
 cloud: {

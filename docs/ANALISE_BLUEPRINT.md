@@ -10,19 +10,19 @@ A Alar tinha bom conteúdo e bons projetos, mas media horas e passos. O blueprin
 
 | Blueprint | Antes | Agora |
 |---|---|---|
-| Competências e níveis (3.2, 3.3) | Não existiam | 70 competências, com comportamento por nível e regras escritas em `js/dominio.js` |
+| Competências e níveis (3.2, 3.3) | Não existiam | 71 competências, com comportamento por nível e regras escritas em `js/dominio.js` |
 | Conteúdo visto não é domínio (3.5) | Marcar o curso contava como progresso | Ver não sobe nível. Sobe quem responde, constrói, publica e é revisado |
 | Pré-requisitos como grafo (11.4) | Só a ordem da lista | Grafo com alternativas, sem ciclos, conferido no teste |
 | Diagnóstico e entrada flexível (3.4, 8.1) | Todo mundo começava do zero | Quatro perguntas no início, e prova com tarefa para pular cursos |
-| Recuperação e lacuna específica (8.4, 8.5) | Uma pergunta por etapa | 420 perguntas com explicação para cada alternativa e reforço só do que faltou |
+| Recuperação e lacuna específica (8.4, 8.5) | Uma pergunta por etapa | 426 perguntas com explicação para cada alternativa e reforço só do que faltou |
 | Ficha do recurso (4.5) | Autor, custo, idioma, motivo | Também obstáculos, o que cobre, o que não cobre, licença e data da conferência |
 | Manutenção do catálogo (4.6, 12.3) | À mão | Conferência semanal de links, fila de revisão por assunto e painel editorial |
 | Especificação e rubrica (5.3, 5.4) | Passos e critérios | Situação, histórias, cuidados, limites, decisões e 10 rubricas por tipo de trabalho |
 | Estados do projeto (6.1, 6.2) | Fazendo ou pronto | Em construção, implementado, em revisão, apresentável e arquivado |
 | Portfólio (6.7) | Uma lista na página de projetos | Página própria, que a pessoa baixa ou copia quando quiser |
 | Matriz por vaga (7.2) | Não existia | Compara o texto de um anúncio com as evidências, sem prever aprovação |
-| Entrevistas (7.3) | Só pelo tutor | 210 perguntas que funcionam sem IA, com defesa dos próprios projetos |
-| Explorador de carreiras (10.1) | 20 descrições curtas | Tarefas, níveis, limites, especializações, fontes e uma prova de 30 minutos. Mais 37 carreiras com ponto de partida |
+| Entrevistas (7.3) | Só pelo tutor | 212 perguntas que funcionam sem IA, com defesa dos próprios projetos |
+| Explorador de carreiras (10.1) | 20 descrições curtas | Tarefas, níveis, limites, especializações, fontes, oito desafios de dois minutos e uma prova de 30 minutos por área. Mais 37 carreiras com ponto de partida |
 | IA com salvaguardas (9) | Tutor com contexto | O tutor só indica o catálogo conferido e mostra o link de lá. Nunca decide o progresso |
 | Confiança (13) | Nada explicado | Página sobre dados e limites, botão de apagar tudo, fonte servida pelo próprio site |
 | Governança (15) | Um guia para agentes | Oito papéis em `.claude/agents`, fluxo editorial, modelos de ficha e definição de pronto |

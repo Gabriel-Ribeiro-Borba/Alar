@@ -36,13 +36,13 @@ async function fimTreino(ids, res, volta) {
   tela().innerHTML = `<div class="pagina estreita treino"><p class="onde"><a href="${volta[1]}">${esc(volta[0])}</a></p><h1 tabindex="-1">${ok} de ${res.length} em ${esc(c.n)}</h1>
     <p class="lide">${!erradas.length ? "Você sabe explicar a base. O próximo passo é mostrar isso em um projeto." : a >= 5 ? "A base está firme. Vale reler só o que escapou." : `O que escapou: ${lac.map(esc).join(", ")}. Você não precisa rever o curso inteiro.`}</p>
     <p>${traços(n.n)} <b>${nome(n.n)}</b>. ${esc(NIVEIS[n.n][1])}</p>${r}
-    <div class="acoes">${erradas.length ? `<button class="cheio" data-denovo>Responder de novo</button><a class="botao" href="${ac[1]}">${esc(ac[0])}</a>` : `<a class="botao cheio" href="${ac[1]}">${esc(ac[0])}</a>`}<a class="botao simples" href="#c-${id}">Ver a competência</a></div>
+    <div class="acoes">${erradas.length ? `<button class="cheio" data-denovo>Responder de novo</button><a class="botao" href="${ac[1]}">${esc(ac[0])}</a>` : `<a class="botao cheio" href="${ac[1]}">${esc(ac[0])}</a>`}<a class="botao simples" href="#k-${id}">Ver a competência</a></div>
     ${erradas.length ? `<section class="novidades"><p>Ainda não fez sentido? Peça ao tutor uma explicação só sobre isso.</p><button data-outro>Explicar de outro jeito</button><div class="retorno texto" hidden></div></section>` : ""}</div>`;
   scrollTo(0, 0); $("h1", tela()).focus({ preventScroll: true });
   $("[data-denovo]")?.addEventListener("click", () => vTreino(id));
   $("[data-outro]")?.addEventListener("click", ev => Tutor.responder(ev.target, $(".retorno"), `A pessoa errou perguntas sobre ${c.n}. Assuntos: ${lac.join("; ")}.\n\nPergunta que ela errou: ${erradas[0][0].q}\nExplicação já vista: ${erradas[0][0].e[erradas[0][0].c]}\n\nExplique a mesma ideia de um jeito diferente, com uma comparação do cotidiano, em até 120 palavras. Termine com uma pergunta curta para ela responder.`));
 }
-function vTreino(id) { const c = D.comp(id); if (!c) return UI.ir("competencias"); Tutor.contexto({ titulo: c.n, texto: c.d }); return roda({ ids: [id], quantas: 6, volta: [c.n, "#c-" + id] }); }
+function vTreino(id) { const c = D.comp(id); if (!c) return UI.ir("competencias"); Tutor.contexto({ titulo: c.n, texto: c.d }); return roda({ ids: [id], quantas: 6, volta: [c.n, "#k-" + id] }); }
 
 // ---------- "já sei isto" ----------
 function vDiagnostico(id) {
@@ -57,14 +57,14 @@ async function fimEtapa(e, res) {
   const pior = Object.entries(porC).sort((a, b) => a[1].filter(x => x[1]).length / a[1].length - b[1].filter(x => x[1]).length / b[1].length)[0][0], t = (await D.treinoDe(pior)).reforco, lac = [...new Set(res.filter(r => !r[1]).map(r => r[0].t))];
   tela().innerHTML = `<div class="pagina estreita treino"><p class="onde"><a href="#e-${e.id}">${esc(e.nome)}</a></p><h1 tabindex="-1">${ok} de ${res.length} certas</h1>
     ${passou ? `<p class="lide">Falta só a tarefa. Faça sem copiar de lugar nenhum.</p><section class="reforco"><h2>Tarefa curta</h2><p>${linha(t.exercicio)}</p><p class="meta"><b>Como conferir:</b> ${linha(t.confere)}</p><label class="liga"><input type="checkbox" id="fiz"><span>Fiz sozinho e conferi</span></label></section><div class="acoes"><button class="cheio" data-rec disabled>Pular os cursos desta etapa</button><a class="botao" href="#e-${e.id}">Prefiro estudar mesmo assim</a></div>`
-      : `<p class="lide">Você já tem parte do caminho. Para pular a etapa, são necessárias ${Math.ceil(res.length * .8)} certas. ${lac.length ? `Ao estudar, preste atenção em: ${lac.map(esc).join(", ")}.` : ""}</p><div class="acoes"><a class="botao cheio" href="#e-${e.id}">Ir para a etapa</a><a class="botao" href="#c-${pior}">Treinar ${esc(D.comp(pior).n)}</a></div>`}</div>`;
+      : `<p class="lide">Você já tem parte do caminho. Para pular a etapa, são necessárias ${Math.ceil(res.length * .8)} certas. ${lac.length ? `Ao estudar, preste atenção em: ${lac.map(esc).join(", ")}.` : ""}</p><div class="acoes"><a class="botao cheio" href="#e-${e.id}">Ir para a etapa</a><a class="botao" href="#k-${pior}">Treinar ${esc(D.comp(pior).n)}</a></div>`}</div>`;
   scrollTo(0, 0); $("h1", tela()).focus({ preventScroll: true });
   $("#fiz")?.addEventListener("change", ev => $("[data-rec]").disabled = !ev.target.checked);
   $("[data-rec]")?.addEventListener("click", () => { D.reconhece(e, ok, res.length); UI.ir("nivelar"); UI.aviso(`Cursos de ${e.nome} dispensados. O projeto fica esperando na trilha.`); });
 }
 
 // ---------- mapa de competências ----------
-const linhaC = c => { const s = D.situa(c, c.alvo), ac = D.acao(c.id, c.n); return `<li><a href="#c-${c.id}"><div><h3>${esc(c.n0)}</h3><p>${esc(c.d)}</p></div><span class="nivel-c">${traços(c.n, c.alvo)}<b class="${s}">${c.n ? nome(c.n) : c.visto ? "Só visto" : nome(0)}</b></span></a><p class="prox-c"><a href="${ac[1]}">${esc(ac[0])}</a></p></li>`; };
+const linhaC = c => { const s = D.situa(c, c.alvo), ac = D.acao(c.id, c.n); return `<li><a href="#k-${c.id}"><div><h3>${esc(c.n0)}</h3><p>${esc(c.d)}</p></div><span class="nivel-c">${traços(c.n, c.alvo)}<b class="${s}">${c.n ? nome(c.n) : c.visto ? "Só visto" : nome(0)}</b></span></a><p class="prox-c"><a href="${ac[1]}">${esc(ac[0])}</a></p></li>`; };
 function vCompetencias() {
   const L = D.doArea().map(c => ({ ...c, n0: D.comp(c.id).n })), dem = L.filter(c => D.situa(c, c.alvo) === "demonstrada"), cen = L.filter(c => c.central), out = L.filter(c => !c.central), fora = COMPETENCIAS.filter(c => !L.some(x => x.id === c.id)).map(c => ({ ...c, n0: c.n, alvo: 2, ...D.nivel(c.id) })).filter(c => c.n);
   const bloco = (t, sub, l) => l.length ? `<section><h2>${t}</h2>${sub ? `<p>${sub}</p>` : ""}<ul class="lista-c">${l.map(linhaC).join("")}</ul></section>` : "";
@@ -80,7 +80,7 @@ async function vCompetencia(id) {
     ${lac.length ? `<p class="meta">Do último treino, falta firmar: ${[...new Set(lac)].map(esc).join(", ")}.</p>` : ""}
     <section><h2>Suas evidências</h2>${n.ev.length ? `<ul class="simples-l">${n.ev.map(e => `<li><a href="${e.href}">${esc(e.txt)}</a> <span class="meta">${nome(e.n)}, ${data(e.t)}</span></li>`).join("")}</ul>` : "<p class='nota'>Nenhuma ainda. A primeira pode ser um treino de cinco minutos.</p>"}</section>
     <section><h2>O que se espera em cada nível</h2><ol class="niveis-l" id="comp-n"><li class="nota">Carregando…</li></ol></section>
-    <section><h2>Onde você desenvolve</h2><ul class="simples-l">${es.map(e => `<li><a href="#e-${e.id}">${esc(e.nome)}</a>${ETAPAS.includes(e) || e.trilha ? "" : ' <span class="meta">fora da sua trilha</span>'}</li>`).join("")}</ul>${c.pre.length ? `<p>Fica mais fácil com ${c.pre.map(p => `<a href="#c-${p}">${esc(D.comp(p).n)}</a>`).join(" ou ")}.</p>` : ""}</section>
+    <section><h2>Onde você desenvolve</h2><ul class="simples-l">${es.map(e => `<li><a href="#e-${e.id}">${esc(e.nome)}</a>${ETAPAS.includes(e) || e.trilha ? "" : ' <span class="meta">fora da sua trilha</span>'}</li>`).join("")}</ul>${c.pre.length ? `<p>Fica mais fácil com ${c.pre.map(p => `<a href="#k-${p}">${esc(D.comp(p).n)}</a>`).join(" ou ")}.</p>` : ""}</section>
     ${ar.length ? `<section><h2>Quem usa</h2><p>${ar.map(a => `<a href="#a-${a.id}">${esc(a.nome)}</a>`).join(", ")}.</p></section>` : ""}</div>`;
   Tutor.contexto({ titulo: c.n, texto: c.d });
   try { const t = await D.treinoDe(id), o = $("#comp-n"); if (o) o.innerHTML = [...t.niveis, "Assume sistemas, pessoas e consequências no trabalho. Só vem com experiência."].map((x, i) => `<li class="${n.n > i ? "ja" : ""}"><b>${i + 1}. ${NIVEIS[i + 1][0]}</b><p>${linha(x)}</p></li>`).join(""); } catch { const o = $("#comp-n"); if (o) o.innerHTML = "<li class='nota'>Não consegui carregar agora.</li>"; }

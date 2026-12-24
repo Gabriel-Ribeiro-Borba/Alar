@@ -36,7 +36,7 @@ Quem muda uma situação para feito diz no pull request como testou. `T` quer di
 | Id | Requisito | Critério de aceitação | Como testar | Situação |
 |---|---|---|---|---|
 | M1 | Cada item diz o que fazer e por que está ali | Autor, idioma, custo, horas e motivo preenchidos | T | feito |
-| M2 | Ficha do material | Obstáculos, o que cobre, o que falta, licença e data real de conferência | Abrir dez fichas e comparar com a fonte | parcial: 242 de 256 materiais conferidos; muitos vídeos avulsos só têm a data |
+| M2 | Ficha do material | Obstáculos, o que cobre, o que falta, licença e data real de conferência | Abrir dez fichas e comparar com a fonte | parcial: 251 de 265 materiais conferidos; muitos vídeos avulsos só têm a data |
 | M3 | Conferência automática de links | Toda segunda; site que bloqueia robô nunca conta como quebrado; o conteúdo não muda sozinho | `node ferramentas/links.mjs`, e acionar o fluxo Links no GitHub | parcial: a ferramenta roda; o fluxo ainda não rodou no GitHub |
 | M4 | Avisar de um material com problema | A pessoa abre um formulário já com a chave do item | N: usar o botão e conferir o campo `chave` | feito |
 | M5 | Painel editorial | Mostra o que está vencido, sem ficha ou com link em dúvida, só para consulta | N: comparar três itens com os arquivos | feito |

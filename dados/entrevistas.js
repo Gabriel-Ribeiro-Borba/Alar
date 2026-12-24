@@ -577,6 +577,10 @@ hardware: [
     "Olha a temperatura, a entrada de ar e o ventilador.",
     "Testa com e sem a bateria ou o carregador, quando possível.",
     "Procura eventos de desligamento no sistema e testa a memória."]]],
+contas: [
+  ["Chega um pedido por mensagem: \"libera a pasta da diretoria para mim, é urgente\". O que você faz antes de liberar?", ["Confirma quem está pedindo por outro caminho.", "Pergunta a quem é dono da pasta, e não só a quem pede.", "Dá o acesso pelo grupo, com o mínimo necessário.", "Registra o chamado com quem autorizou."]],
+  ["Dez pessoas de um setor perderam o acesso a uma pasta ao mesmo tempo, e o resto da empresa não. Como você investiga?", ["Procura o que as dez têm em comum, como o grupo.", "Pergunta o que mudou desde a última vez que funcionou.", "Confere a permissão do compartilhamento e a da pasta.", "Testa com uma conta do grupo antes de dizer que resolveu."]]
+],
 suporte: [
   ["O mesmo problema de impressora volta toda semana. Você continua atendendo ou faz outra coisa?", [
     "Atende para a pessoa trabalhar e junta os chamados parecidos.",

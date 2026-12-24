@@ -75,7 +75,6 @@ Object.assign(window.FICHAS ||= {}, {
   "esp32/julia-esp": { v: "2026-12-24", ok: 1 },
   "hardware/cisp": { v: "2026-12-24", ok: 1, cobre: "Gabinete, placa-mãe, processador, memória, disco, vídeo, fonte, montagem, computador que não liga, formatação e drivers.", falta: "A instalação vai do Windows XP ao 10. Não há aula sobre o Windows 11 nem uma só sobre cópia dos dados." },
   "hardware/ms-win": { v: "2026-12-24", ok: 1, cobre: "Instalação, atualização, rede, impressora, Bluetooth, armazenamento, segurança e desempenho do Windows 11." },
-  "suporte/ms-entra": { v: "2026-12-24", ok: 1, cobre: "Usuários, grupos e licenças no Microsoft Entra, em cerca de 4 horas." },
   "suporte/rota-suporte": { v: "2026-12-24", ok: 1, cobre: "Pelo título: hardware, manutenção e atendimento, com base na certificação CompTIA A+." },
   "dba/codigoroxo": { v: "2026-12-24", ok: 1 },
   "dba/pg-doc": { v: "2026-12-24", ok: 1, antes: "Os primeiros capítulos não pedem base. Os de ajuste supõem que você já usa o PostgreSQL.", cobre: "Instalação, configuração, autenticação, papéis, manutenção, cópia e recuperação, replicação e monitoramento. Está na versão 19." },
@@ -114,5 +113,15 @@ Object.assign(window.FICHAS ||= {}, {
   "godot/godot-doc": { v: "2026-12-24", ok: 1 },
   "unity/csharp-fredi": { v: "2026-12-24", ok: 1 },
   "arduino/lobo": { v: "2026-12-24", ok: 1, cobre: "É a aula 1 de um curso de 2023." },
-  "esp32/espressif": { v: "2026-12-24", ok: 1, cobre: "Placas, instalação no Windows, Linux e macOS, e o primeiro projeto." }
+  "esp32/espressif": { v: "2026-12-24", ok: 1, cobre: "Placas, instalação no Windows, Linux e macOS, e o primeiro projeto." },
+  "pipelines/dbt-fund": { v: "2026-12-24", ok: 1 },
+  "mlops/mlflow-oficial": { v: "2026-12-24", ok: 1 },
+  "suporte/glpi-guia": { v: "2026-12-24", ok: 1 },
+  "suporte/m365-admin": { v: "2026-12-24", ok: 1 },
+  "dominio/ad-ms": { v: "2026-12-24", ok: 1 },
+  "dominio/dhcp-dns": { v: "2026-12-24", ok: 1 },
+  "dominio/pwsh": { v: "2026-12-24", ok: 1 },
+  "dominio/intune": { v: "2026-12-24", ok: 1 },
+  "suporte/google-ti": { v: "2026-12-24", ok: 1, barra: "Pago, com período de teste grátis." },
+  "suporte/cisco-suporte": { v: "2026-12-24", ok: 1, barra: "Exige cadastro." }
 });
