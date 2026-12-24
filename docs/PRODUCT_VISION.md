@@ -45,8 +45,8 @@ A Alar separa fundamentos, preparação para tarefas de entrada e aprofundamento
 
 Medida principal: pessoas que publicaram um projeto novo nos últimos 30 dias.
 
-Hoje não dá para calcular isso, porque a Alar não coleta uso. É uma escolha. Por enquanto, as fontes são o [piloto](PILOTO.md), as issues e a situação dos links. Tempo de tela, cursos marcados e visualizações no LinkedIn não servem como medida de sucesso.
+Hoje não dá para calcular isso, porque a Alar não coleta uso. É uma escolha. Por enquanto, as fontes são as issues e a situação dos links. Tempo de tela, cursos marcados e visualizações no LinkedIn não servem como medida de sucesso.
 
 ## O que fica para depois
 
-Conta e login, comunidade, revisão entre estudantes dentro da plataforma, publicação automática em redes, análise automática de repositórios e áreas novas. Antes disso vem o piloto: provar o método com as áreas que já existem.
+Conta e login, comunidade, revisão entre estudantes dentro da plataforma, publicação automática em redes, análise automática de repositórios e áreas novas. Antes disso vem melhorar as áreas que já existem.

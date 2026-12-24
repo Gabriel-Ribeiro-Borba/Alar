@@ -44,7 +44,7 @@ Quem não usa Git participa pelos formulários de issue.
 - [ ] Um profissional da área leu a trilha
 - [ ] Responsável e data da próxima revisão registrados
 
-As 20 áreas atuais foram publicadas antes desta lista. Nenhuma cumpre ainda os dois últimos itens. Elas devem ser revisadas aos poucos, começando pela área do piloto.
+As 20 áreas atuais foram publicadas antes desta lista. Nenhuma cumpre ainda os dois últimos itens. Elas devem ser revisadas aos poucos, começando pela área com mais interesse.
 
 ## Revisão periódica
 
@@ -87,5 +87,5 @@ Se faltar um item, a carreira pode aparecer como "por onde começar" em uma fam�
   - **De terceiros, fora das duas:** capas de vídeos e livros em `img/`, a fonte Hanken Grotesk, os cursos indicados e os números tirados do State of Data Brazil, que usa CC BY-NC-SA 4.0. O arquivo de licença precisa dizer isso.
   - Licença aberta não se retira de quem já copiou. Na dúvida, consulte um profissional.
 - **Proteção da `main`.** Exigir pull request e o teste antes de integrar, nas configurações do GitHub.
-- **Revisor humano** da área do piloto.
+- **Revisor humano** para a primeira área.
 - **Relato privado de falha de segurança.** Ativar nas configurações do GitHub, para ninguém precisar abrir issue pública.

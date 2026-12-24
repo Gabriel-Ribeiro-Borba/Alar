@@ -68,5 +68,4 @@ Quem muda uma situação para feito diz no pull request como testou. `T` quer di
 | C4 | Tutor opcional | Tudo funciona sem ele; no site público, a pergunta e o contexto só vão ao Claude quando a pessoa clica | N: percorrer a trilha sem abrir o tutor e olhar a aba de rede | feito |
 | C5 | Acessibilidade WCAG 2.2, nível AA | Teclado, foco, contraste, leitor de tela, zoom de 200% e 360 px sem rolagem lateral | Roteiro manual em celular e computador | parcial: conferida por ferramenta e teclado em 24/12/2026, falta leitor de tela com pessoa que usa |
 | C6 | Testes a cada mudança | O teste de dados roda em push e pull request | Ver a aba Actions | feito |
-| C7 | Testes com estudantes | De 5 a 8 pessoas seguem o [roteiro](PILOTO.md) | Resumo sem dado pessoal | plano |
 | C8 | Conta e servidor | Só com os sinais de [`ARCHITECTURE.md`](ARCHITECTURE.md) | | plano |

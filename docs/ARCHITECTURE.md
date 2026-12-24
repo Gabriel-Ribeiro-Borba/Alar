@@ -36,9 +36,9 @@ O preço disso: limpar o navegador apaga o progresso de quem não guardou uma c�
 
 ## Sinais que justificariam um servidor
 
-Os números são pontos de partida, a rever depois do piloto. Um sinal pede estudo. Dois, com responsável e orçamento definidos, justificam o projeto.
+Os números são pontos de partida, a rever com o uso. Um sinal pede estudo. Dois, com responsável e orçamento definidos, justificam o projeto.
 
-1. Pelo menos 3 de 8 pessoas do piloto, ou 10 relatos em 90 dias, perderam progresso ou precisaram estudar em dois aparelhos.
+1. Pelo menos 10 relatos em 90 dias de pessoas que perderam progresso ou precisaram estudar em dois aparelhos.
 2. Pelo menos 20 pessoas querem revisar projetos umas das outras, e fazer isso pelo GitHub não resolve.
 3. Mais de 3 pessoas que não usam Git precisam editar o catálogo toda semana.
 4. Uma parceria pede acompanhamento de turma, com base legal e contrato definidos.
