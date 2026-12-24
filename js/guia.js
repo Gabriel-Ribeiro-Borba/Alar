@@ -13,7 +13,7 @@ function vAssuntos() {
     ${bloco("Os que mais pesam na área", cen)}${bloco(cen.length ? "Os que completam" : "Da sua trilha", out)}</div>`;
 }
 function vAssunto(id) {
-  const c = D.comp(id); if (!c) return UI.ir("competencias"); const f = D.feito(id), es = D.etapasPara(id), minhas = es.filter(e => ETAPAS.includes(e) || e.trilha), usa = minhas.length ? minhas : es, ar = AREAS.filter(a => a.etapas.some(e => es.includes(e)));
+  const c = D.comp(id); if (!c) return UI.ir("competencias", null, true); const f = D.feito(id), es = D.etapasPara(id), minhas = es.filter(e => ETAPAS.includes(e) || e.trilha), usa = minhas.length ? minhas : es, ar = AREAS.filter(a => a.etapas.some(e => es.includes(e)));
   // Cursos na ordem da trilha, sem repetir o que aparece em duas etapas
   const vistos = new Set(), cursos = usa.map(e => [e, P.passos(e).filter(x => !vistos.has(x.p.k) && vistos.add(x.p.k))]).filter(x => x[1].length), ps = usa.flatMap(e => e.projetos).filter(p => D.mapa(p)[id]).sort((a, b) => (D.mapa(b)[id] > 1) - (D.mapa(a)[id] > 1) || !!b.port - !!a.port || (b.nivel === "essencial") - (a.nivel === "essencial")).slice(0, 4), [ac, h, sec] = D.acao(id);
   tela().innerHTML = `<div class="pagina estreita"><p class="onde"><a href="#competencias">Assuntos</a></p><h1>${esc(c.n)}</h1><p class="lide">${esc(EXPLICA[id])}</p>

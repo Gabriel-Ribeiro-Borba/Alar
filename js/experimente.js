@@ -139,18 +139,22 @@ function montar(el, id, { seguir, rotulo = "Próximo desafio", sobre = "" } = {}
 }
 
 // ---------- a página ----------
+// Cada desafio tem endereço (#x-<letra>), e o resultado é #x-fim. É isso que faz "voltar" andar um desafio por vez.
 let agora = null, verRes = false;
+const abre = id => { if (location.hash === "#experimente") UI.fixa(verRes ? "x-fim" : "x-" + agora); UI.ir("x-" + id); };
+// Apaga só as respostas do teste. A área e o progresso ficam como estão.
+function refazer() { const est = E.ler("cfg:exp"), h = location.hash.slice(1); E.gravar("cfg:exp", 0, true); agora = null; UI.ir("x-" + ORDEM[0], null, h === "experimente" || h === "x-fim"); UI.aviso("Respostas do teste apagadas. Seu progresso continua igual.", () => { E.gravar("cfg:exp", est, true); const t = location.hash.slice(1); if (/^x-|^experimente$/.test(t)) UI.ir("experimente", null, true); else if (/^(areas|ajustes)$/.test(t)) UI.ir(t); }); }
 const trilho = () => { const g = guardado().r; return `<ol class="trilho" aria-label="Desafios">${ORDEM.map((id, i) => `<li><button type="button" data-vai="${id}" class="${g[id] ? "feito" : ""}" ${id === agora ? 'aria-current="step"' : ""} aria-label="Desafio ${i + 1}: ${esc(D(id).nome)}${g[id] ? ", feito" : ""}">${i + 1}</button></li>`).join("")}</ol>`; };
-const liga = () => $$("[data-vai]").forEach(b => b.onclick = () => { agora = b.dataset.vai; verRes = false; tela(); });
-const segue = () => { const falta = ORDEM.filter(id => !guardado().r[id]); if (falta.length) agora = falta.find(id => ORDEM.indexOf(id) > ORDEM.indexOf(agora)) || falta[0]; else verRes = true; tela(); };
+const liga = () => $$("[data-vai]").forEach(b => b.onclick = () => abre(b.dataset.vai));
+const segue = () => { const falta = ORDEM.filter(id => !guardado().r[id]); abre(falta.find(id => ORDEM.indexOf(id) > ORDEM.indexOf(agora)) || falta[0] || "fim"); };
 function vExperimente(id) {
-  verRes = !id && feitos().length === ORDEM.length; if (id && D(id)) agora = id; else if (!agora || guardado().r[agora]) agora = ORDEM.find(x => !guardado().r[x]) || ORDEM[0]; tela();
+  const n = feitos().length; verRes = id === "fim" ? n > 0 : !id && n === ORDEM.length; if (id && D(id)) agora = id; else if (!agora || guardado().r[agora]) agora = ORDEM.find(x => !guardado().r[x]) || ORDEM[0]; tela();
 }
 function tela() {
   if (verRes) return resultado(); const n = feitos().length, i = ORDEM.indexOf(agora);
   $("#tela").innerHTML = `<div class="pagina experimente ${n ? "meio" : ""}"><header class="cab-exp"><div><h1>Experimente antes de escolher</h1>${n ? "" : '<p class="lide">Oito situações de trabalho, de uns dois minutos cada. Não precisa saber nada: o que conta é do que você gosta.</p>'}</div>${trilho()}</header><div id="exp"></div>${n > 2 ? `<p class="ja"><button type="button" data-res>Ver meu resultado com ${n} desafios</button></p>` : `<p class="meta ja">Com três desafios já dá para ver um resultado.</p>`}<p class="ja"><button type="button" class="texto-b" data-pula>Pular este</button></p></div>`;
   montar($("#exp"), agora, { seguir: segue, rotulo: () => ORDEM.every(x => x === agora || guardado().r[x]) ? "Ver meu resultado" : "Próximo desafio", sobre: `<p class="meta">Desafio ${i + 1} de ${ORDEM.length}</p>` });
-  liga(); $("[data-res]")?.addEventListener("click", () => { verRes = true; tela(); }); $("[data-pula]").onclick = () => { const L = [...ORDEM.slice(i + 1), ...ORDEM.slice(0, i)].filter(x => !guardado().r[x]); if (L.length) { agora = L[0]; tela(); } else { verRes = true; tela(); } };
+  liga(); $("[data-res]")?.addEventListener("click", () => abre("fim")); $("[data-pula]").onclick = () => { const L = [...ORDEM.slice(i + 1), ...ORDEM.slice(0, i)].filter(x => !guardado().r[x]); abre(L[0] || "fim"); };
   scrollTo(0, 0);
 }
 const tempo = s => s < 90 ? `${s} segundos` : `${Math.round(s / 60)} minutos`;
@@ -170,13 +174,13 @@ function resultado() {
   const est = guardado(), n = Object.keys(est.r).length, top = melhores(est), nao = ORDEM.filter(id => est.r[id]?.q < 0), falta = ORDEM.length - n, el = $("#tela"); agora = null;
   el.innerHTML = `<div class="pagina experimente res"><header class="cab-exp"><div><h1>${top.length ? "O que prendeu você" : "Nada prendeu você ainda"}</h1><p class="lide">${top.length ? `Você fez ${n} ${n === 1 ? "desafio" : "desafios"}. Estas áreas têm mais do que você quis continuar fazendo.` : "Isso também é uma resposta. Tecnologia tem muita coisa que não coube aqui, e outras áreas podem combinar mais com você."}</p></div>${trilho()}</header>
   ${top.map((a, i) => { const p = provas(a, est), l = LADO[a]; return `<section class="achei"><h2><a href="#a-${a}">${esc(nomeDe(a))}</a></h2><div><ul>${p.bom.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${p.ruim.length ? `<p class="aten"><b>Atenção:</b> você não gostou de ${esc(lista(p.ruim.map(t => `“${t}”`)))}, que também faz parte.</p>` : ""}</div><div><p><b>A parte chata.</b> ${esc(l.chata)}</p><p><b>Programar:</b> ${esc(minusc(l.codigo))}.</p><a class="botao ${i ? "" : "cheio"}" href="#a-${a}">Ver a trilha</a></div></section>`; }).join("")}
-  <div class="acoes prox-r">${top.length > 1 ? `<a class="botao" href="#c-${top[0]}-${top[1]}">Comparar as duas primeiras</a>` : ""}${falta ? `<button type="button" data-mais>${falta === 1 ? "Fazer o que falta" : `Fazer os ${falta} que faltam`}</button>` : ""}<a class="botao" href="#areas">Ver as 20 áreas</a></div>
+  <div class="acoes prox-r">${top.length > 1 ? `<a class="botao" href="#c-${top[0]}-${top[1]}">Comparar as duas primeiras</a>` : ""}${falta ? `<button type="button" data-mais>${falta === 1 ? "Fazer o que falta" : `Fazer os ${falta} que faltam`}</button>` : ""}<button type="button" data-refaz>Refazer o teste</button><a class="botao" href="#areas">Ver as 20 áreas</a></div>
   ${nao.length ? `<section><h2>O que não combinou</h2><p>${esc(lista(nao.map(id => `“${D(id).nome}”`)))}. Saber do que você não gosta também ajuda a escolher.</p></section>` : ""}
   <section class="chama"><div><h2>Desafie alguém</h2><p id="convite">${esc(convida(est, top)).replace("\n", "<br>")}</p></div><button type="button" data-copia-r>Copiar</button></section>
-  <p class="fonte">São ${ORDEM.length} situações curtas, e não um teste vocacional. O gosto pesa muito mais que o acerto. Faça a primeira etapa da trilha antes de decidir. <button type="button" class="texto-b" data-zera>Apagar e começar de novo</button></p></div>`;
-  liga(); $("[data-mais]")?.addEventListener("click", () => { verRes = false; agora = ORDEM.find(x => !est.r[x]); tela(); });
+  <p class="fonte">São ${ORDEM.length} situações curtas, e não um teste vocacional. O gosto pesa muito mais que o acerto. Faça a primeira etapa da trilha antes de decidir.</p></div>`;
+  liga(); $("[data-mais]")?.addEventListener("click", () => abre(ORDEM.find(x => !est.r[x])));
   $("[data-copia-r]").onclick = async () => { try { await navigator.clipboard.writeText(convida(est, top)); UI.aviso("Copiado. Mande para quem está em dúvida."); } catch { UI.aviso("Não consegui copiar. Selecione o texto e copie."); } };
-  $("[data-zera]").onclick = () => { E.gravar("cfg:exp", 0, true); verRes = false; agora = ORDEM[0]; tela(); UI.aviso("Respostas apagadas.", () => { E.gravar("cfg:exp", est, true); verRes = true; tela(); }); };
+  $("[data-refaz]").onclick = refazer;
   scrollTo(0, 0);
 }
 
@@ -184,8 +188,8 @@ function resultado() {
 const principal = a => [...DESAFIOS].sort((x, y) => (y.areas[a] || 0) - (x.areas[a] || 0))[0].id;
 function entrada(el) {
   const est = guardado(), n = feitos().length, top = n > 2 ? melhores(est) : [];
-  if (n) { el.innerHTML = `<div class="volta-exp"><p>${top.length ? `Do que você experimentou, combinou mais: <b>${esc(nomes(top))}</b>.` : `Você já fez ${n} de ${ORDEM.length} desafios.`}</p><a class="botao" href="#experimente">${n < ORDEM.length ? "Continuar experimentando" : "Ver por quê"}</a></div>`; return; }
+  if (n) { el.innerHTML = `<div class="volta-exp"><p>${top.length ? `Do que você experimentou, combinou mais: <b>${esc(nomes(top))}</b>.` : `Você já fez ${n} de ${ORDEM.length} desafios.`}</p><div class="acoes"><a class="botao" href="#experimente">${n < ORDEM.length ? "Continuar experimentando" : "Ver por quê"}</a><button type="button" data-refaz>Refazer o teste</button></div></div>`; $("[data-refaz]", el).onclick = refazer; return; }
   el.innerHTML = `<div class="em-duvida"></div>`; montar($(".em-duvida", el), "A", { seguir: () => { agora = null; location.hash = "experimente"; }, rotulo: "Experimentar mais sete", sobre: '<p class="meta">Não sabe qual área? Experimente uma agora</p>' });
 }
-window.Exp = { vExperimente, entrada, principal, pontos, melhores, ORDEM, CENAS };
+window.Exp = { vExperimente, refazer, feitos, entrada, principal, pontos, melhores, ORDEM, CENAS };
 }

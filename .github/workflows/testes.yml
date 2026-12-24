@@ -31,3 +31,4 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
       - run: node testes/navegador.mjs
       - run: node testes/caminhos.mjs
+      - run: node testes/voltar.mjs
