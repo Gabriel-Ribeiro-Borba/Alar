@@ -26,6 +26,14 @@ Os papéis estão em `.claude/agents/`: `pedagogia`, `curadoria`, `projetos`, `c
 - Refazer o teste de área apaga só `cfg:exp`. Nunca mexe no progresso nem na área.
 - Uma ação principal por tela. O dono já rejeitou excesso de carga e de informação.
 
+## Como a conta funciona
+
+- É opcional, pedida pelo dono em 24/12/2026. Tudo precisa funcionar sem ela. O passo a passo e os cuidados estão em `docs/CONTAS.md`.
+- `dados/conta.js` vazio desliga as contas: nada de login aparece. No artefato do claude.ai, o banco é o do Claude, e o login não aparece.
+- Progresso de uma pessoa nunca entra na conta de outra. Quem mexer em `abre`, `sair` ou `fecha`, em `js/conta.js`, roda `testes/conta.mjs`.
+- Tabela nova precisa de RLS e de `grant` explícito em `banco/esquema.sql`, e de uma linha em `testes/banco.sql`.
+- O perfil (`#perfil`) mostra só o que a pessoa marcou. Sem nota, nível ou comparação com os outros.
+
 ## Como as áreas funcionam
 
 - Uma área (`dados/areas.js`) é só uma ordem de etapas. As etapas são compartilhadas, e o progresso é da pessoa, não da área.
@@ -71,7 +79,7 @@ Não reverta sem pedido explícito do dono do projeto.
 
 O pedido é: profissional, limpo, fluido, natural, sem cara de feito por IA.
 
-- Fundo branco, texto quase preto, cinzas neutros. Tema escuro via `light-dark()`.
+- Fundo branco, texto quase preto, cinzas neutros. Tema escuro via `light-dark()`. O botão do topo troca claro e escuro; seguir o aparelho fica em Ajustes.
 - O verde (`--verde`) indica progresso, conclusão e foco. Não use como decoração.
 - A cor da página vem das capas reais de vídeos e livros. O único 3D está nos livros.
 - Uma família tipográfica: Hanken Grotesk.
@@ -97,6 +105,9 @@ HTML, CSS e JavaScript puros. Sem framework, sem build, sem dependências. Todos
 | `dados/competencias.js`, `dados/explica.js` | Assuntos, o que ajuda saber antes e a explicação básica de cada um. Formatos em `docs/DATABASE.md` |
 | `dados/briefs*.js`, `dados/fichas*.js` | Situação e rubrica dos projetos; ficha de cada material |
 | `dados/carreiras.js`, `entrevistas.js`, `termos.js` | Fichas de carreira, perguntas de entrevista e palavras de anúncio de vaga |
+| `dados/conta.js`, `banco/esquema.sql` | Endereço e tabelas do banco das contas (Supabase) |
+| `js/conta.js` | `Conta`: entrar, sair e sincronizar com o banco |
+| `js/perfil.js` | Perfil com o progresso e telas de login |
 | `js/dominio.js` | `D`: regras de assunto, projeto, próximo passo, marcos e situação de cada material |
 | `js/vaga.js` | `Vaga.ler`: acha os termos de um anúncio, o trecho e se parece requisito ou desejável |
 | `js/guia.js`, `portfolio.js`, `carreira.js`, `confianca.js` | Telas de assuntos e primeiro acesso, portfólio, vaga e transparência |
@@ -110,7 +121,7 @@ HTML, CSS e JavaScript puros. Sem framework, sem build, sem dependências. Todos
 
 A mesma base roda em dois lugares:
 
-- **GitHub Pages ou local:** o progresso fica no `localStorage`, e o tutor abre a pergunta em uma conversa do Claude.
+- **GitHub Pages ou local:** o progresso fica no `localStorage` (e no banco, para quem entra na conta), e o tutor abre a pergunta em uma conversa do Claude.
 - **Artefato no claude.ai:** `window.claude` existe, o progresso vai para a conta e o tutor responde na página. Não remova esses caminhos nem a tag `<claude-share>`. O artefato não se atualiza a partir do GitHub: é por ele que a pessoa estuda, então publique lá também, só os arquivos que mudaram.
 
 ## Regras que protegem o progresso de quem já usa
@@ -137,9 +148,10 @@ node testes/regras.mjs
 node testes/navegador.mjs 360 820 1280
 node testes/caminhos.mjs
 node testes/voltar.mjs
+node testes/conta.mjs
 ```
 
-Os três últimos precisam do Playwright. Além deles, no navegador (`python3 -m http.server`), confira também:
+Os quatro últimos precisam do Playwright. Além deles, no navegador (`python3 -m http.server`), confira também:
 
 - larguras de 360, 700, 1081 e 1400 px, sem rolagem lateral, nos temas claro e escuro;
 - marcar um passo, recarregar e ver que continua marcado;
@@ -153,10 +165,11 @@ Diga o que testou e o que não testou.
 
 - Comece com `git pull`. Trabalhe em um branch próprio e proponha a mudança por pull request.
 - Um agente por vez em `js/app.js` e `css/app.css`.
-- O repositório é público: nenhuma chave, senha ou dado pessoal em arquivos ou commits.
+- O repositório é público: nenhuma chave, senha ou dado pessoal em arquivos ou commits. A única exceção é a chave publishable do Supabase, em `dados/conta.js`, que é feita para ser pública.
 
 ## O que falta
 
+- [ ] Terminar de ligar as contas no painel do Supabase: endereço do site, senha de 8 caracteres e SMTP próprio (a lista está em `docs/CONTAS.md`). Antes de divulgar, decidir idade mínima e canal para pedidos sobre dados.
 - [ ] Testar o tutor respondendo dentro do claude.ai na versão atual.
 - [ ] Aprofundar, com contagem de vagas: back-end, front-end, QA e IA. Suporte e análise de dados estão feitos.
 - [ ] Abrir e conferir o conteúdo dos 142 materiais com conferência pendente, a começar pelos obrigatórios. A lista está no painel editorial.

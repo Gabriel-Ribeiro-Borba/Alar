@@ -1,6 +1,6 @@
 # Modelo de dados da Alar
 
-A Alar não tem servidor. O catálogo são arquivos versionados no Git, e o progresso é um mapa de chaves no aparelho da pessoa (ou na conta dela, na versão do claude.ai). A tabela mostra onde está cada entidade.
+O catálogo são arquivos versionados no Git, e o progresso é um mapa de chaves no aparelho da pessoa. Quem cria conta também o guarda no banco descrito em [`CONTAS.md`](CONTAS.md). Na versão do claude.ai, ele fica na conta do Claude. A tabela mostra onde está cada entidade.
 
 | Entidade | Onde fica |
 |---|---|
@@ -91,7 +91,7 @@ window.TERMOS = { react: ["react", "reactjs", "next.js", "hooks"] }; // como a c
 
 ## Progresso
 
-Mapa plano `{ chave: { v, t } }` em `localStorage["linha-zero-v1"]`. Em conflito entre aparelhos vence o `t` mais novo.
+Mapa plano `{ chave: { v, t } }` em `localStorage["linha-zero-v1"]`. Em conflito entre aparelhos vence o `t` mais novo. No banco, cada chave é uma linha de `progresso`. `alar-sessao` guarda o acesso da conta, `alar-dono` diz de quem é o progresso deste navegador, e `linha-zero-v1:<dono>` é progresso posto de lado em uma troca de conta.
 
 | Prefixo | Conteúdo |
 |---|---|
@@ -105,6 +105,6 @@ Mapa plano `{ chave: { v, t } }` em `localStorage["linha-zero-v1"]`. Em conflito
 | `treino:` | respostas do treino que existiu até 24/12/2026. Nada lê, mas fica guardado e entra nas cópias |
 | `cfg:` `ses:` `dia:` `cand:` `cert:` `post:` `txt:` `chat:` | preferências, sessões, dias, candidaturas, certificados, posts, textos e conversas. `cfg:copia` é o dia da última cópia, `cfg:lembra` é até quando o lembrete fica quieto e `cfg:cv` marca que o currículo foi montado |
 
-## Se um dia houver servidor
+## Se o catálogo for para o banco
 
-O caminho é trocar `js/estado.js` por um adaptador, mantendo a mesma interface (`E.ler`, `E.gravar`, `E.chaves`). As tabelas sugeridas estão em `docs/ARCHITECTURE.md`.
+Hoje só o progresso está lá. As tabelas sugeridas estão em `docs/ARCHITECTURE.md`.

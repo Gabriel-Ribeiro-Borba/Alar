@@ -13,10 +13,12 @@ Revisto em 24/12/2026. Prioridade considera a chance e o estrago.
 | média | A pessoa achar que a Alar ensina ou garante | Reclamação de que faltou conteúdo | Sobre a Alar diz o que ela não faz; não há aula, prova nem nota | Conferir textos novos em cada revisão |
 | média | Dependência de IA | Entrega que a pessoa não sabe defender | Tutor pergunta antes de responder | Perguntas de decisão em cada projeto |
 | média | Promessa exagerada | Texto que sugere vaga garantida | Regra de honestidade em `AGENTS.md` | Conferir textos novos em cada revisão |
-| média | Privacidade | Dado pessoal em issue ou commit, pedido novo a terceiros | Sem conta e sem rastreador, aviso nos formulários | Servir a fonte do próprio site |
+| alta | Dados pessoais de quem cria conta | Pedido de exclusão sem resposta, acesso estranho, chave secreta no repositório | Conta opcional, regras por pessoa no banco, excluir a conta apaga tudo, testes dessas regras | Idade mínima, canal particular, cópia de segurança e plano de incidente |
+| média | Banco pausado ou cheio no plano grátis | Pessoas sem conseguir entrar | O site funciona sem o banco, limite por conta | Alguém que olhe o painel toda semana |
+| média | Privacidade | Dado pessoal em issue ou commit, pedido novo a terceiros | Sem rastreador, aviso nos formulários | Conferir pedidos novos a terceiros em cada revisão |
 | média | Direitos autorais | Pedido de retirada, cópia de conteúdo | Link para a fonte e autoria visível | Decisão sobre licença e uso das capas |
 | baixa | Dependência do GitHub | Site ou Actions fora do ar | Arquivos simples, que rodam em qualquer servidor | Nada por agora |
-| baixa | Custo fora de controle | Serviço pago entra sem decisão | Não há servidor, e o tutor usa a conta da pessoa | Manter a decisão com o dono do produto |
+| baixa | Custo fora de controle | Serviço pago entra sem decisão | Banco no plano grátis, e o tutor usa a conta da pessoa | Manter a decisão com o dono do produto |
 
 O GitHub pode pausar fluxos agendados em repositórios públicos sem atividade. Se não houver conferência em duas segundas seguidas, reative o fluxo Links na aba Actions.
 

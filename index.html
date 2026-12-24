@@ -6,6 +6,7 @@
 <meta name="claude:search" content="Plataforma gratuita, em português, para construir carreira em tecnologia. A pessoa escolhe entre 20 áreas (front-end, back-end, dados, inteligência artificial, segurança, nuvem, DevOps, QA, UX, produto, jogos e outras), experimenta oito situações de trabalho, compara áreas, vê quais cursos fazer e em que ordem, entende o básico de cada assunto, escolhe projetos para o GitHub e recebe ideias de post para o LinkedIn. Também monta portfólio e currículo, compara os projetos com o texto de uma vaga, ensaia entrevista e tira dúvidas com um tutor de IA. Também conhecida como roadmap, trilha ou guia de carreira em programação.">
 <meta name="description" content="Descubra uma carreira em tecnologia, veja quais cursos fazer e em que ordem, e o que publicar no GitHub e no LinkedIn para chamar atenção.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{var t=JSON.parse(localStorage["linha-zero-v1"]||"{}")["cfg:tema"];if(t&&t.v)document.documentElement.dataset.theme=t.v}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preload" href="img/fonte/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,12 +18,12 @@
   <a class="marca" href="#inicio" aria-label="Alar, início">alar</a>
   <a id="area" href="#areas" title="Trocar de área" hidden></a>
   <nav id="nav" aria-label="Principal"></nav>
-  <div class="ferramentas"><button id="sessao" class="simples" hidden></button><button id="abre-busca" class="campo" aria-label="Buscar"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.3"/><path d="M12.8 12.8L17 17"/></svg><span>Buscar</span></button><button id="abre-tutor" class="simples">Tutor</button><claude-share></claude-share></div>
+  <div class="ferramentas"><button id="sessao" class="simples" hidden></button><button id="abre-busca" class="campo" aria-label="Buscar"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.3"/><path d="M12.8 12.8L17 17"/></svg><span>Buscar</span></button><button id="abre-tutor" class="simples">Tutor</button><button id="tema" class="simples icone" aria-label="Mudar o tema"><svg class="lua" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.6 12.1A7 7 0 0 1 7.9 3.4a7 7 0 1 0 8.7 8.7z"/></svg><svg class="sol" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.2v1.7M10 16.1v1.7M2.2 10h1.7M16.1 10h1.7M4.5 4.5l1.2 1.2M14.3 14.3l1.2 1.2M4.5 15.5l1.2-1.2M14.3 5.7l1.2-1.2"/></svg></button><a id="conta" class="botao simples icone" href="#perfil" aria-label="Meu perfil"></a><claude-share></claude-share></div>
 </div></header>
 <div class="volta" hidden><button id="voltar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M8.6 5.2L3.8 10l4.8 4.8"/></svg>Voltar</button></div>
 <main id="tela" tabindex="-1"><p class="carregando">Carregando…</p></main>
 <div class="volta fim" hidden><button id="voltar-fim"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M8.6 5.2L3.8 10l4.8 4.8"/></svg>Voltar</button></div>
-<footer class="rodape"><div><p>Alar. Grátis, sem cadastro e sem propaganda.</p><nav aria-label="Sobre a Alar"><a href="#sobre">Sobre e privacidade</a><a href="#mercado">Dados do mercado</a><a href="#editorial">Painel editorial</a><a href="#ajustes">Ajustes</a></nav></div></footer>
+<footer class="rodape"><div><p>Alar. Grátis e sem propaganda. Funciona sem cadastro.</p><nav aria-label="Sobre a Alar"><a href="#sobre">Sobre e privacidade</a><a href="#mercado">Dados do mercado</a><a href="#editorial">Painel editorial</a><a href="#ajustes">Ajustes</a></nav></div></footer>
 <aside id="tutor" aria-label="Tutor" hidden></aside>
 <dialog id="dialogo"></dialog>
 <div id="aviso" role="status" aria-live="polite"></div>
@@ -41,8 +42,10 @@
 <script src="dados/entrevistas.js"></script>
 <script src="dados/termos.js"></script>
 <script src="dados/escolha.js"></script>
+<script src="dados/conta.js"></script>
 <script src="js/conteudo.js"></script>
 <script src="js/estado.js"></script>
+<script src="js/conta.js"></script>
 <script src="js/dominio.js"></script>
 <script src="js/vaga.js"></script>
 <script src="js/tutor.js"></script>
@@ -52,6 +55,7 @@
 <script src="js/portfolio.js"></script>
 <script src="js/carreira.js"></script>
 <script src="js/confianca.js"></script>
+<script src="js/perfil.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -238,3 +238,20 @@ main:has(+.fim:not([hidden]))>:is(.pagina,.etapa){padding-bottom:40px}.volta.fim
 @media(min-width:1280px){.com-tutor .volta{margin-left:max(0px,calc(50% - 835px))}.com-tutor .volta:has(+main>.estreita:first-child),.com-tutor main:has(>.estreita)+.volta{margin-left:max(0px,calc(50% - 645px))}.com-tutor .volta:has(+main>.etapa),.com-tutor main:has(>.etapa)+.volta{padding-left:28px}}
 @media(max-width:800px){.volta{padding:6px 20px 0}.volta.fim{padding:0 20px 44px}.volta:not([hidden])+main>.pagina{padding-top:8px}}
 .volta:not([hidden])+main>.visita~.etapa :is(.topo-etapa,.indice){padding-top:32px}
+/* tema e conta no topo: o desenho mostra para onde o botão leva */
+.icone{padding:8px 11px}.icone svg{width:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#tema .sol{display:none}:root[data-theme=dark] #tema .sol{display:block}:root[data-theme=dark] #tema .lua{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme]) #tema .sol{display:block}:root:not([data-theme]) #tema .lua{display:none}}
+#conta b{display:grid;place-items:center;width:28px;height:28px;margin:0 -4px;border-radius:50%;background:var(--tinta);color:var(--papel);font-size:.92rem;font-weight:600}
+@media(min-width:561px){#conta.entra svg{display:none}}
+@media(max-width:560px){#area{max-width:calc(100vw - 264px)}#conta span{display:none}.ferramentas .icone{padding-inline:7px}.topo>div:has(#sessao:not([hidden])) #area{display:none}}
+@media(min-width:1081px) and (max-width:1280px){#nav a{padding-inline:7px}.campo span{display:none}}
+/* perfil */
+.perfil .pf-convite{margin-top:22px}.perfil .acoes{margin-top:24px}.pf-total{font-size:1.16rem}.pf-total b{font-size:1.9rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-right:2px}
+.pf-niveis{margin-top:20px}.pf-niveis li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 52px 104px;gap:6px 18px;align-items:center;padding:11px 0;border-top:1px solid var(--linha)}.pf-niveis i{height:6px;border-radius:3px;background:var(--linha);overflow:hidden}.pf-niveis u{display:block;height:100%;background:var(--verde);border-radius:3px}.pf-niveis b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.pf-niveis small{color:var(--apoio);font-size:.94rem}
+.pf-feitos{margin:28px 0 14px}.pf-feitos li{display:flex;justify-content:space-between;gap:4px 24px;padding:11px 0;border-top:1px solid var(--linha)}.pf-feitos span{color:var(--apoio);font-size:.94rem;flex:none}.pf-vazio{margin:20px 0 10px}
+.pf-conta form{margin-top:18px;max-width:460px}.linha-f{display:flex;gap:10px;margin-top:6px}.linha-f button{flex:none}.pf-conta .meta{margin-top:12px}
+@media(max-width:560px){.pf-niveis li{grid-template-columns:minmax(0,1fr) auto}.pf-niveis i{grid-column:1/-1;grid-row:2}.pf-niveis small{grid-column:1/-1;grid-row:3}.pf-feitos li{flex-direction:column}.linha-f{flex-wrap:wrap}}
+/* entrar e criar conta */
+.conta-f form{display:grid;gap:7px;max-width:420px;margin-top:30px}.conta-f form>label:not(:first-child):not(.liga){margin-top:12px}.conta-f .cheio{margin-top:8px}.conta-f form~p{max-width:420px;margin-top:20px}.outros{display:flex;flex-wrap:wrap;gap:4px 24px}.outros a{padding:9px 0}.erro-f{color:light-dark(#a33325,#f08c7d);font-weight:500}.erro-f:empty{display:none}.conta-f .lide+p{margin-top:16px}.conta-f .acoes{margin-top:24px}.conta-f h1:focus{outline:none}
+#dialogo p+p{margin-top:10px}

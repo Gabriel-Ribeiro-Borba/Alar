@@ -12,7 +12,9 @@ Um guia em português para entrar em 20 áreas de tecnologia: quais cursos fazer
 - Comparação do texto de uma vaga com os seus projetos, e ensaio de entrevista
 - Tutor de IA para tirar dúvidas
 - Plano até a primeira vaga, inglês em degraus, horas complementares e diário
-- Sem cadastro, sem rastreador e sem anúncio. Dá para copiar e apagar tudo
+- Perfil com o progresso, e tema claro ou escuro com um clique
+- Funciona sem cadastro. A conta é opcional e serve para continuar em outro aparelho ([como ligar](docs/CONTAS.md))
+- Sem rastreador e sem anúncio. Dá para copiar e apagar tudo
 
 A Alar não dá aulas, não aplica prova e não mede conhecimento. Ela aponta para quem ensina bem e diz o que fazer com cada material.
 
@@ -36,6 +38,7 @@ Preços, links e números foram vistos em dezembro de 2026 e podem mudar.
 - `dados/projetos.md`: projetos, exercícios e posts
 - `js/conteudo.js`: junta os dados e converte o Markdown
 - `js/estado.js`: progresso e sincronização
+- `js/conta.js`, `js/perfil.js` e `banco/esquema.sql`: conta opcional, perfil e banco de dados
 - `js/tutor.js`: tutor de IA
 - `js/areas.js`: escolha, página e comparação de áreas, e criador de imagem
 - `js/experimente.js`: os desafios e o resultado
@@ -51,6 +54,6 @@ O contexto, as regras e as pendências estão em [`AGENTS.md`](AGENTS.md).
 ## Rodar
 
 HTML, CSS e JavaScript puros, sem etapa de build. Na pasta, rode `python3 -m http.server` e abra `http://localhost:8000`.
-O progresso fica no navegador. O tutor abre a pergunta pronta em uma conversa do Claude.
+O progresso fica no navegador, e também na conta de quem criar uma. O tutor abre a pergunta pronta em uma conversa do Claude.
 
 As capas de vídeos e livros pertencem aos seus autores e editoras, e aparecem aqui só para identificar cada obra. Projeto construído com um agente de IA (Claude Code).
