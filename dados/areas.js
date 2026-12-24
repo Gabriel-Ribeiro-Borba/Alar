@@ -107,14 +107,6 @@ window.AREAS = [
   port: [["Um alerta para a casa", "Sensor, conta e três dias de teste.", "Que você resolve problema físico.", ["arduino/alerta"]], ["Uma estação que manda dados", "Sete dias ligada.", "Que seu aparelho aguenta a vida real.", ["esp32/estacao"]], ["Um projeto com usuários", "Um aparelho que alguém usa.", "Que você entrega fora da bancada.", ["chegada/final"]]] }
 ];
 }
-// Perguntas de "Me ajude a escolher": [pergunta, [[resposta, ids de área que ganham ponto]]]
-window.ESCOLHA = [
-  ["O que mais chama você?", [["Ver algo bonito funcionando", ["front", "ux", "mobile", "jogos"]], ["Entender como funciona por dentro", ["back", "embarcados", "dba", "infra"]], ["Descobrir coisas em números", ["analise", "ciencia", "engdados", "ml"]], ["Proteger e manter de pé", ["seg", "devops", "cloud", "qa"]]]],
-  ["Quanto você quer programar?", [["Bastante, todo dia", ["back", "full", "mobile", "jogos", "ia", "front"]], ["Um tanto, junto com outras coisas", ["analise", "qa", "devops", "cloud", "rpa", "seg", "dba"]], ["Pouco ou quase nada", ["ux", "produto", "infra", "analise"]]]],
-  ["E com matemática?", [["Gosto e quero usar", ["ciencia", "ml", "ia"]], ["Tranquilo, se for prático", ["analise", "engdados", "embarcados", "jogos"]], ["Prefiro evitar", ["front", "ux", "qa", "produto", "infra", "rpa", "full"]]]],
-  ["Como você prefere passar o dia?", [["Focado, resolvendo sozinho", ["back", "engdados", "embarcados", "dba", "ml"]], ["Conversando com pessoas", ["produto", "ux", "infra", "analise"]], ["Um pouco de cada", ["full", "front", "qa", "rpa", "mobile"]], ["Atendendo quando algo dá errado", ["devops", "seg", "infra", "cloud"]]]],
-  ["Qual a sua pressa para o primeiro emprego?", [["Preciso logo", ["infra", "qa", "analise", "rpa"]], ["Posso estudar por um ano", ["front", "back", "full", "mobile", "engdados", "seg", "dba"]], ["Quero o caminho mais fundo", ["ia", "ml", "ciencia", "embarcados", "devops"]]]]
-];
 // Sugestão de imagem para os posts mais antigos, que têm modelo de texto.
 window.IMAGENS = {
 "partida/comeco":"Foto sua no lugar onde estuda, com o plano da semana escrito à mão.","partida/alucina":"Print da resposta errada da IA, com o erro circulado e a informação certa embaixo.","partida/estudo":"Dois números grandes, 50% e 67%, com uma legenda curta em cada um.",

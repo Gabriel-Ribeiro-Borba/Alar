@@ -19,6 +19,8 @@ Público: brasileiros no começo da carreira. Texto claro, frases curtas, sem ja
 - **Carga curta.** Trilha de até 330 horas e nível de até 75, conferidos no teste. Curso longo vira opção "para ir mais fundo", e `f` diz qual parte ver. Não esconda horas: corte.
 - Todo projeto essencial precisa de uma linha em `dados/mais.js`.
 - Post: ideia (gancho, o que contar e imagem), e não texto pronto.
+- **Escolher é experimentar.** Não há questionário: quem nunca programou não sabe dizer se gosta. A pessoa faz oito situações de trabalho (`DESAFIOS`), diz se quer repetir, e o resultado mostra o que ela fez, a parte chata e o que não combinou. O gosto pesa mais que o acerto. O teste simula respostas ao acaso: toda área precisa poder sair em primeiro, e nenhuma passa de 12%.
+- Comparar (`#c-<área>-<área>`) usa a mesma cena nas duas áreas (`LADO`). Área nova precisa de uma linha em `LADO` e de peso 4 a 6 nos desafios.
 - Salário só com fonte e tamanho da amostra. Sem dado bom, diga que não há.
 
 ## Decisões já tomadas
@@ -58,7 +60,9 @@ HTML, CSS e JavaScript puros. Sem framework, sem build, sem dependências. Todos
 |---|---|
 | `dados/etapas.js` | `FASES`, `ETAPAS`, `TRILHAS`, `LIVROS`, `PORTFOLIO` e `MARCO`. O formato está no comentário do topo |
 | `dados/perguntas.js` | `PERGUNTAS`: o que a pessoa explica para concluir a etapa e nas revisões |
-| `dados/areas.js` | `AREAS`, `ESCOLHA`, `IMAGENS` e `FONTES` |
+| `dados/areas.js` | `AREAS`, `IMAGENS` e `FONTES` |
+| `dados/escolha.js` | `DESAFIOS`, `CENA` e `LADO`: o "Experimente" e a comparação |
+| `js/experimente.js` | As cenas dos desafios, a conta e o resultado |
 | `dados/*-areas.*` | Etapas, perguntas, projetos e posts das outras áreas |
 | `js/areas.js` | Telas de área e criador de imagem |
 | `dados/rota.js` | `ROTA`, `ESTAGIO`, `ESCADA` (inglês) e `CERTIFICADOS` |
@@ -101,6 +105,7 @@ O teste confere só os dados. No navegador (`python3 -m http.server`), confira t
 
 - larguras de 360, 700, 1081 e 1400 px, sem rolagem lateral, nos temas claro e escuro;
 - marcar um passo, recarregar e ver que continua marcado;
+- os oito desafios (`#experimente`) até o resultado, e a comparação (`#c-seg-qa`), também em 360 px;
 - "Priorizar português", projeto pronto só com link, post com `[ ]` não pode ser marcado como publicado;
 - console sem erros.
 

@@ -1,4 +1,4 @@
-// Telas de área: escolher, comparar e conhecer uma área. E o criador de imagem para os posts.
+// Telas de área: a lista, a comparação e a página de uma área. O "Experimente" está em experimente.js. E o criador de imagem para os posts.
 // Recebe de app.js as funções de tela em window.UI.
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = Z.esc;
@@ -27,18 +27,20 @@ const linha = a => { const c = conta(a), im = imagens(a).slice(0, 3); return `<l
 function lista() {
   const t = semA(q.trim()), pal = t.split(/\s+/).filter(Boolean), nota = a => { const n = semA(a.nome), tudo = semA([a.nome, a.busca, a.resumo, a.dia, a.ferramentas.join(" "), ...a.etapas.map(e => e.nome)].join(" ")); return pal.every(p => tudo.includes(p)) ? (n.includes(t) ? 3 : 0) + (pal.every(p => semA(a.busca + " " + a.nome).includes(p)) ? 2 : 0) + 1 : 0; };
   const r = pal.length ? AREAS.map(a => [a, nota(a)]).filter(x => x[1]).sort((x, y) => y[1] - x[1]).map(x => x[0]) : AREAS;
-  $("#l-areas").innerHTML = r.map(linha).join("") || `<li class="nota">Nenhuma área com “${esc(q)}”. Tente uma ferramenta, como Figma, ou um assunto, como jogos.</li>`;
+  $("#l-areas").innerHTML = r.map(linha).join("") || `<li class="nota">Nenhuma área com “${esc(q)}”. Tente uma ferramenta, como Figma, ou um assunto, como jogos. Se ainda não sabe o que procurar, <a href="#experimente">experimente os desafios</a>.</li>`;
+  $("#exp-entrada").hidden = !!pal.length;
 }
 function vAreas() {
   const at = escolhida(), feitas = proximas().map(a => [a, conta(a).f]);
   $("#tela").innerHTML = `<div class="pagina areas"><section class="abre"><h1>O que você quer aprender?</h1><p class="lide">Escolha uma área de tecnologia. A plataforma inteira se organiza em volta dela: a trilha, os projetos, os posts e o plano até a vaga.</p>
-    <div class="procura"><label class="so-leitor" for="q-area">Pesquisar área</label><input id="q-area" type="search" autocomplete="off" placeholder="Pesquise uma área, ferramenta ou assunto" value="${esc(q)}"><button data-ajuda>Me ajude a escolher</button><button data-comparar>Comparar duas</button></div>
+    <div class="procura"><label class="so-leitor" for="q-area">Pesquisar área</label><input id="q-area" type="search" autocomplete="off" placeholder="Pesquise uma área, ferramenta ou assunto" value="${esc(q)}"><a class="botao" href="#experimente">Experimentar</a><button data-comparar>Comparar duas</button></div>
     ${feitas.length ? `<div class="continua"><p class="meta">${at ? "Continue" : "Você já começou"}</p>${feitas.map(([a, f]) => `<button data-vai="${a.id}">${esc(a.nome)}${f >= .05 ? ` <span>${Math.round(f * 100)}%</span>` : ""}</button>`).join("")}</div>` : ""}</section>
-    <section class="fase-areas"><ol id="l-areas" class="lista-areas"></ol></section>
+    <section id="exp-entrada"></section>
+    <section class="fase-areas"><h2>As 20 áreas</h2><ol id="l-areas" class="lista-areas"></ol></section>
     <section class="como"><h2>Como funciona</h2><div class="trio"><div><h3>Estude</h3><p>Poucos cursos, livros e vídeos por etapa, escolhidos e na ordem. Gratuitos e em português sempre que possível.</p></div><div><h3>Construa</h3><p>Todo assunto termina em um projeto. Três deles formam a vitrine que você mostra em entrevista.</p></div><div><h3>Conte</h3><p>Quando você já tem o que dizer, aparece uma ideia de post para o LinkedIn, com sugestão de imagem.</p></div></div></section>
     <p class="fonte">As 20 áreas saíram do cruzamento entre a ${fora(FONTES.cf[1], FONTES.cf[0])}, o ${fora(FONTES.sod[1], FONTES.sod[0])}, guias salariais de 2027 e o relatório do Fórum Econômico Mundial.</p></div>`;
   lista(); const i = $("#q-area"); i.oninput = () => { q = i.value; lista(); }; i.onkeydown = e => { if (e.key === "Enter") $("#l-areas a")?.click(); };
-  $("[data-ajuda]").onclick = ajuda; $("[data-comparar]").onclick = () => comparar(); $$("[data-vai]").forEach(b => b.onclick = () => seguir(b.dataset.vai));
+  Exp.entrada($("#exp-entrada")); $("[data-comparar]").onclick = () => comparar(); $$("[data-vai]").forEach(b => b.onclick = () => seguir(b.dataset.vai));
 }
 
 // ---------- uma área ----------
@@ -52,9 +54,9 @@ function vArea(id) {
   const trilha = com(a, () => { let n = 0; return FASES.map((f, i) => `<details class="nivel" ${i ? "" : "open"}><summary><div><span class="meta">Nível ${i + 1} de ${FASES.length}</span><h3>${esc(f.nome)}</h3><p>${esc(f.texto)}</p></div><span class="quanto">${br(c.niveis[i])} h<small>${UI.semanas(Math.max(1, c.niveis[i]))}</small></span></summary><ol>${ETAPAS.filter(e => e.fase === f.id).map(e => UI.linhaEtapa(e, null, ++n)).join("")}</ol></details>`).join(""); });
   const port = com(a, () => PORTFOLIO.map(v => `<li><b>${esc(v.n)}.</b> ${esc(v.d)}</li>`).join(""));
   $("#tela").innerHTML = `<div class="pagina area"><p class="onde"><a href="#areas">Todas as áreas</a></p><h1>${esc(a.nome)}</h1><p class="lide">${esc(a.resumo)}</p>
-  <div class="acoes">${minha ? '<a class="botao cheio" href="#inicio">Continuar a trilha</a>' : `<button class="cheio" data-seguir>${c.feitas ? "Continuar por aqui" : "Começar esta trilha"}</button>`}<button data-comparar>Comparar com outra</button></div>
+  <div class="acoes">${minha ? '<a class="botao cheio" href="#inicio">Continuar a trilha</a>' : `<button class="cheio" data-seguir>${c.feitas ? "Continuar por aqui" : "Começar esta trilha"}</button>`}<a class="botao" href="#x-${Exp.principal(a)}">Experimentar por dois minutos</a><button data-comparar>Comparar com outra</button></div>
   <p class="resumo-area">O primeiro nível leva cerca de <b>${br(c.niveis[0])} horas</b>. Com ${br(c.vaga)}, você já tem projetos para se candidatar às primeiras vagas. ${c.f >= .05 ? `Você já fez <b>${Math.round(c.f * 100)}%</b> da trilha.` : ""}</p>
-  <section class="trio"><div><h2>O dia a dia</h2><p>${esc(a.dia)}</p></div><div><h2>Combina com você se</h2><p>${esc(a.combina)}</p></div><div><h2>Por onde se entra</h2><p>${esc(a.entrada)}</p></div></section>
+  <section class="trio"><div><h2>O dia a dia</h2><p>${esc(a.dia)}</p></div><div><h2>A parte chata</h2><p>${esc(LADO[a.id].chata)}</p></div><div><h2>Por onde se entra</h2><p>${esc(a.entrada)}</p></div></section>
   <section class="roteiro"><h2>A trilha</h2>${trilha}</section>
   <section><h2>O que você vai construir para mostrar</h2><ol class="numerada">${port}</ol><p>E pode terminar com algo assim: ${FINAIS[a.id].slice(0, 3).map(x => esc(x.charAt(0).toLowerCase() + x.slice(1))).join("; ")}.</p></section>
   <section><h2>O que você vai usar</h2><p>${a.ferramentas.map(esc).join(", ").replace(/, ([^,]*)$/, " e $1")}.</p></section>
@@ -64,33 +66,23 @@ function vArea(id) {
   $("[data-seguir]")?.addEventListener("click", () => seguir(a.id)); $("[data-comparar]").onclick = () => comparar(a.id);
 }
 
-// ---------- ajuda para escolher ----------
-function ajuda() {
-  const d = $("#dialogo"), r = []; d.onclose = null;
-  const passo = i => {
-    if (i === ESCOLHA.length) {
-      const p = {}; r.forEach((k, j) => ESCOLHA[j][1][k][1].forEach(x => p[x] = (p[x] || 0) + (j < 2 ? 2 : 1)));
-      const top = Object.entries(p).sort((x, y) => y[1] - x[1]).slice(0, 3).map(x => AREAS.find(a => a.id === x[0]));
-      d.innerHTML = `<div class="escolha"><h2>Comece olhando estas três</h2><ul>${top.map(a => `<li><button data-a="${a.id}"><b>${esc(a.nome)}</b><span>${esc(a.combina)}</span></button></li>`).join("")}</ul><p class="nota">É uma sugestão a partir de cinco respostas, e não um teste vocacional. Abra a trilha e faça a primeira etapa antes de decidir.</p><button data-de-novo>Responder de novo</button></div>`;
-      $$("[data-a]", d).forEach(b => b.onclick = () => { d.close(); UI.ir("a-" + b.dataset.a); }); $("[data-de-novo]", d).onclick = () => { r.length = 0; passo(0); }; return;
-    }
-    const [t, op] = ESCOLHA[i];
-    d.innerHTML = `<div class="escolha"><p class="meta">Pergunta ${i + 1} de ${ESCOLHA.length}</p><h2>${esc(t)}</h2><ul>${op.map(([x], k) => `<li><button data-k="${k}">${esc(x)}</button></li>`).join("")}</ul>${i ? '<button class="texto-b" data-volta-p>Voltar</button>' : ""}</div>`;
-    $$("[data-k]", d).forEach(b => b.onclick = () => { r[i] = +b.dataset.k; passo(i + 1); }); $("[data-volta-p]", d)?.addEventListener("click", () => { r.length = i - 1; passo(i - 1); }); $("button", d).focus();
-  };
-  passo(0); d.showModal();
-}
-function comparar(x) {
-  const d = $("#dialogo"); d.onclose = () => d.classList.remove("largo"); d.classList.add("largo"); let A = x || escolhida() || "front", B = A === "back" ? "front" : "back";
-  const op = v => AREAS.map(a => `<option value="${a.id}" ${a.id === v ? "selected" : ""}>${esc(a.nome)}</option>`).join("");
-  const mostra = () => {
-    const a = AREAS.find(y => y.id === A), b = AREAS.find(y => y.id === B), l = (n, f) => `<tr><th>${n}</th><td>${f(a)}</td><td>${f(b)}</td></tr>`, comum = a.etapas.filter(e => b.etapas.includes(e));
-    d.innerHTML = `<div class="compara"><h2>Comparar áreas</h2><div class="scroll"><table><thead><tr><td></td><th><label class="so-leitor" for="c-a">Primeira área</label><select id="c-a">${op(A)}</select></th><th><label class="so-leitor" for="c-b">Segunda área</label><select id="c-b">${op(B)}</select></th></tr></thead><tbody>
-      ${l("Primeiro nível", y => `${br(conta(y).niveis[0])} horas`)}${l("Até se candidatar", y => `cerca de ${br(conta(y).vaga)} horas`)}${l("Já feito", y => `${Math.round(conta(y).f * 100)}%`)}${l("Júnior", y => inicial(y) || "sem dado bom")}${l("Dia a dia", y => esc(y.dia))}${l("Combina com quem", y => esc(y.combina.charAt(0).toLowerCase() + y.combina.slice(1)))}${l("Entrada", y => esc(y.entrada))}
-      </tbody></table></div><p>${A === B ? "Escolha duas áreas diferentes." : comum.length ? `Em comum: ${comum.map(e => esc(e.nome)).join(", ")}. Começar por aí serve para as duas.` : "Não têm etapas em comum."}</p><div class="acoes"><button data-v="${A}">Ver ${esc(a.nome)}</button><button data-v="${B}">Ver ${esc(b.nome)}</button><button class="simples" data-x>Fechar</button></div></div>`;
-    $("#c-a", d).onchange = e => { A = e.target.value; mostra(); }; $("#c-b", d).onchange = e => { B = e.target.value; mostra(); }; $$("[data-v]", d).forEach(b => b.onclick = () => { d.close(); UI.ir("a-" + b.dataset.v); }); $("[data-x]", d).onclick = () => d.close();
-  };
-  mostra(); if (!d.open) d.showModal();
+// ---------- comparar duas áreas ----------
+// Endereço: #c-<área>-<área>. A mesma situação vista pelas duas, a parte chata de cada uma e quando escolher uma ou outra.
+function comparar(x) { const A = x || escolhida() || "front"; UI.ir(`c-${A}-${vizinhas(AREAS.find(y => y.id === A))[0].b.id}`); }
+function vComparar(ids) {
+  let [A, B] = ids.split("-"); if (!LADO[A]) A = "front"; if (!LADO[B] || B === A) B = vizinhas(AREAS.find(y => y.id === A))[0].b.id;
+  const a = AREAS.find(y => y.id === A), b = AREAS.find(y => y.id === B), x = LADO[A], y = LADO[B], ca = conta(a), cb = conta(b), comum = a.etapas.filter(e => b.etapas.includes(e) && e.id !== "chegada");
+  const op = (v, fora) => AREAS.map(z => `<option value="${z.id}" ${z.id === v ? "selected" : ""} ${z.id === fora ? "disabled" : ""}>${esc(z.nome)}</option>`).join(""), par = (t, p, q, cl = "") => `<section class="par ${cl}"><h2>${t}</h2><div>${p}</div><div>${q}</div></section>`, P = t => `<p>${esc(t)}</p>`;
+  const dA = Exp.principal(a), dB = [...DESAFIOS].sort((p, q) => (q.areas[B] || 0) - (p.areas[B] || 0)).find(d => d.id !== dA).id, nome = id => DESAFIOS.find(d => d.id === id).nome, h = c => `<p>${br(c.niveis[0])} horas no primeiro nível</p><p class="meta">${br(c.horas)} na trilha inteira</p>${c.f >= .05 ? `<p class="meta">Você já fez ${Math.round(c.f * 100)}%</p>` : ""}`;
+  $("#tela").innerHTML = `<div class="pagina comparar"><p class="onde"><a href="#areas">Todas as áreas</a></p><h1>Qual das duas?</h1>
+    <div class="par topo-par"><div><label class="so-leitor" for="c-a">Primeira área</label><select id="c-a">${op(A, B)}</select></div><div><label class="so-leitor" for="c-b">Segunda área</label><select id="c-b">${op(B, A)}</select></div></div>
+    <p class="cena-c">${esc(CENA)} O que cada pessoa faz?</p>
+    ${par("Na mesma noite", P(x.cena), P(y.cena), "forte")}${par("A parte chata", P(x.chata), P(y.chata))}${par("Programar", P(x.codigo), P(y.codigo))}${par("Por onde se entra", P(a.entrada), P(b.entrada))}${par("Salário de júnior", P(inicial(a) || "Sem pesquisa boa"), P(inicial(b) || "Sem pesquisa boa"))}${par("Para começar", h(ca), h(cb))}
+    ${par("Escolha se", `<p><b>${esc(a.nome)}</b>, se ${esc(x.se)}.</p><a class="botao" href="#a-${A}">Ver a trilha</a>`, `<p><b>${esc(b.nome)}</b>, se ${esc(y.se)}.</p><a class="botao" href="#a-${B}">Ver a trilha</a>`, "forte")}
+    <section class="duvida"><h2>Ainda em dúvida?</h2><p>Faça os dois desafios, dois minutos cada, e veja qual você quis repetir.</p><div class="acoes"><a class="botao cheio" href="#x-${dA}">${esc(nome(dA))}</a><a class="botao cheio" href="#x-${dB}">${esc(nome(dB))}</a></div>
+    <p>${comum.length ? `As duas têm ${comum.length === 1 ? "uma etapa" : comum.length + " etapas"} em comum: ${esc(comum.map(e => e.nome).join(", ").replace(/, ([^,]*)$/, " e $1"))}. Se você mudar de ideia, isso não se perde.` : "As duas não têm etapas de estudo em comum."}</p></section>
+    <p class="fonte">Salários: ${fora(FONTES.cf[1], FONTES.cf[0])} e ${fora(FONTES.sod[1], FONTES.sod[0])}. As cenas são exemplos do dia a dia, e cada empresa divide o trabalho do seu jeito.</p></div>`;
+  $("#c-a").onchange = e => UI.ir(`c-${e.target.value}-${B}`); $("#c-b").onchange = e => UI.ir(`c-${A}-${e.target.value}`);
 }
 
 // ---------- criador de imagem para o post ----------
@@ -124,5 +116,5 @@ function imagem(p) {
   };
   tela(); if (!d.open) d.showModal();
 }
-window.Areas = { escolhida, seguir, vAreas, vArea, imagem, inicial, conta, comparar };
+window.Areas = { escolhida, seguir, vAreas, vArea, vComparar, imagem, inicial, conta, comparar };
 }

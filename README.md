@@ -26,7 +26,8 @@ Preços, links e números foram vistos em dezembro de 2026 e podem mudar.
 
 - `dados/etapas.js`: etapas, passos, opções, leituras, livros e a lista do portfólio
 - `dados/perguntas.js`: as perguntas que fecham e revisam cada etapa
-- `dados/areas.js`: as 20 áreas, a ajuda para escolher e as ideias de imagem
+- `dados/areas.js`: as 20 áreas e as ideias de imagem
+- `dados/escolha.js`: os oito desafios para experimentar antes de escolher e a comparação entre áreas
 - `dados/etapas-areas.js`, `dados/perguntas-areas.js` e `dados/projetos-areas.md`: etapas das outras áreas
 - `dados/mais.js`: o que cada projeto mostra, como variar e ideias de projeto final
 - `dados/rota.js`: plano da vaga, degraus de inglês e cursos com certificado
@@ -35,6 +36,7 @@ Preços, links e números foram vistos em dezembro de 2026 e podem mudar.
 - `js/estado.js`: progresso e sincronização
 - `js/tutor.js`: tutor de IA
 - `js/areas.js`: escolha, página e comparação de áreas, e criador de imagem
+- `js/experimente.js`: os desafios e o resultado
 - `js/app.js`: telas
 - `img/v` e `img/livros`: capas, nomeadas pelo id do vídeo e do livro
 

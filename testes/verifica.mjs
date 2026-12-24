@@ -2,7 +2,7 @@
 import fs from "node:fs"; import vm from "node:vm";
 const raiz = new URL("..", import.meta.url).pathname, le = f => fs.readFileSync(raiz + f, "utf8"), w = {}; w.window = w;
 w.localStorage = { getItem: () => null, setItem() {} }; w.setTimeout = () => 0; w.clearTimeout = () => {}; w.addEventListener = () => {}; w.fetch = async f => ({ ok: true, text: async () => le(f) }); vm.createContext(w);
-for (const f of ["etapas", "perguntas", "etapas-areas", "perguntas-areas", "rota", "areas", "mais"].map(f => `dados/${f}.js`).concat("js/conteudo.js", "js/estado.js")) vm.runInContext(le(f), w);
+for (const f of ["etapas", "perguntas", "etapas-areas", "perguntas-areas", "rota", "areas", "mais", "escolha"].map(f => `dados/${f}.js`).concat("js/conteudo.js", "js/estado.js", "js/experimente.js")) vm.runInContext(le(f), w);
 const horas = [], erros = [], exige = (c, m) => c || erros.push(m), ids = new Set(), unico = id => { exige(!ids.has(id), "id repetido: " + id); ids.add(id); };
 const brutas = [...w.ETAPAS, ...w.EXTRA, ...w.TRILHAS], existe = new Set(brutas.flatMap(e => [...e.passos, ...(e.opcoes || [])].filter(p => !p.ref).map(p => `${e.id}/${p.id}`)));
 for (const e of brutas) for (const p of [...e.passos, ...(e.opcoes || [])]) if (p.ref) exige(existe.has(p.ref), `${e.id}: ref inexistente ${p.ref}`);
@@ -53,8 +53,12 @@ for (const a of w.AREAS) {
   exige(h(w.ETAPAS) <= 330, `${a.id}: trilha com ${h(w.ETAPAS)} horas, o limite é 330`); exige(N.every(n => n >= 10 && n <= 75), `${a.id}: nível longo demais: ${N}`);
 }
 for (const e of w.EXTRA) exige(w.AREAS.some(a => a.etapas.includes(e)), "etapa sem área: " + e.id);
-exige(w.ESCOLHA.every(q => q[1].every(o => o[1].every(x => w.AREAS.some(a => a.id === x)))), "ajuda para escolher: área inexistente");
-exige(w.AREAS.every(a => w.ESCOLHA.filter(q => q[1].some(o => o[1].includes(a.id))).length >= 2), "ajuda para escolher: área quase nunca sugerida: " + w.AREAS.filter(a => w.ESCOLHA.filter(q => q[1].some(o => o[1].includes(a.id))).length < 2).map(a => a.id));
+// Experimente: pesos, textos e uma simulação de respostas ao acaso. Toda área precisa poder sair em primeiro, e nenhuma pode dominar.
+const ID = w.AREAS.map(a => a.id), { ORDEM, pontos, CENAS } = w.Exp; exige([...ORDEM].sort().join() === w.DESAFIOS.map(d => d.id).sort().join() && ORDEM.every(d => CENAS[d]), "desafio sem cena ou fora da ordem");
+for (const d of w.DESAFIOS) { for (const k of ["nome", "papel", "situacao", "tarefa", "trabalho"]) exige(d[k], `desafio ${d.id}: falta ${k}`); exige(Object.keys(d.areas).every(a => ID.includes(a)) && d.depois[1].every(o => o[1].every(a => d.areas[a])), `desafio ${d.id}: área inexistente ou resposta sem peso`); }
+for (const a of ID) { const s = w.DESAFIOS.reduce((t, d) => t + (d.areas[a] || 0), 0); exige(s >= 4 && s <= 6, `${a}: pesos somam ${s}`); for (const k of ["cena", "chata", "se", "codigo"]) exige(w.LADO[a]?.[k], `${a}: falta ${k} na comparação`); }
+{ let z = 7; const acaso = () => (z = z * 16807 % 2147483647) / 2147483647, um = {}, N = 12000; for (let i = 0; i < N; i++) { const r = {}, d = {}; for (const x of w.DESAFIOS) { const p = acaso(), q = p < .3 ? 2 : p < .6 ? 1 : -1; r[x.id] = { q, ok: acaso() < .6 }; if (q > 0) d[x.id] = Math.floor(acaso() * x.depois[1].length); } const a = pontos({ r, d })[0].a; um[a] = (um[a] || 0) + 1; }
+  for (const a of ID) exige((um[a] || 0) / N > .01 && (um[a] || 0) / N < .12, `experimente: ${a} sai em primeiro em ${(100 * (um[a] || 0) / N).toFixed(1)}% das respostas ao acaso`); if (process.argv[2]) console.log(ID.map(a => `${a} ${(100 * um[a] / N).toFixed(1)}`).join(" | ")); }
 exige(w.ESCADA.length === 5 && w.ESCADA.every((d, i) => d.dias.length === 5 && d.agora && (i === 4 || d.subir.length)), "escada de inglês");
 for (const c of w.CERTIFICADOS) exige(c.n && c.i && c.h > 0 && /^https:/.test(c.u), "certificado " + c.n);
 for (const f of fs.readdirSync(raiz + "img/v")) exige(usadas.has(f), "imagem sem uso: " + f);
