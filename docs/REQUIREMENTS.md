@@ -16,19 +16,18 @@ Quem muda uma situação para feito diz no pull request como testou. `T` quer di
 | D2 | Ajuda para escolher e comparar | As perguntas sugerem áreas que existem; duas áreas aparecem lado a lado | T, e N: responder e comparar | feito |
 | D3 | Perfil da carreira | Tarefas, níveis, evidências, limite do que a Alar valida e fontes com data | Abrir as fontes de três carreiras | parcial: fontes com data em todas, mas O*NET, SFIA e NICE não abriram |
 | D4 | Experimentar antes de escolher | Uma prova de até 30 minutos, sem instalar nada | Fazer uma do começo ao fim | parcial: escritas para as 20 áreas, ainda não testadas com pessoas |
-| D5 | Diagnóstico | Quem demonstra domínio pode pular a etapa, vê por quê e pode desfazer | R e N: um perfil iniciante e um experiente | feito |
+| D5 | Pular o que já sabe | A pessoa marca a etapa, os cursos ficam opcionais, o projeto continua, e dá para desfazer. Sem teste | R e N | feito |
 
-## Aprender
+## Caminho
 
 | Id | Requisito | Critério de aceitação | Como testar | Situação |
 |---|---|---|---|---|
 | A1 | Trilha curta | Até 330 horas por trilha e até 75 por nível | T | feito |
-| A2 | Próximo passo | A tela inicial mostra uma ação principal: estudar, treinar, construir, contar ou explicar | N: concluir cada tipo de ação | feito |
+| A2 | Próximo passo | A tela inicial mostra uma ação principal: estudar, construir ou contar | N: concluir cada tipo de ação | feito |
 | A3 | Português primeiro | Com a opção ligada, a alternativa em português assume o lugar do passo | N: ligar e desligar | feito |
-| A4 | Concluir é mostrar que aprendeu | Etapa só conclui com passos, projetos, critérios e explicação | N: tentar concluir sem explicar | feito |
-| A5 | Revisão em 7 e 30 dias | A pergunta volta na data, e a semana perdida não acumula | N: progresso importado com data antiga | feito |
-| A6 | Motor de competências | Material visto não muda o nível; cada nível mostra a evidência que o sustenta; o nível 4 pede revisão de outra pessoa | R: marcar todos os cursos e conferir que nada subiu | feito |
-| A7 | Treino com retorno | Cada alternativa tem explicação; o erro aponta o assunto exato e um reforço de minutos | T e N: errar duas perguntas do mesmo assunto | feito |
+| A4 | Concluir a etapa | A etapa conclui com os cursos e os projetos essenciais marcados, sem prova | R | feito |
+| A5 | O que é cada coisa | Os 71 assuntos têm explicação básica, os cursos na ordem e os projetos | T e N | feito |
+| A6 | Sem ensino nem avaliação própria | Nenhuma questão, nota ou nível de conhecimento no site; o progresso de versões antigas continua guardado | T e R | feito |
 | A8 | Trocar de área sem perder nada | As etapas em comum continuam feitas | N: concluir uma etapa e trocar | feito |
 
 ## Material
@@ -46,9 +45,9 @@ Quem muda uma situação para feito diz no pull request como testou. `T` quer di
 | Id | Requisito | Critério de aceitação | Como testar | Situação |
 |---|---|---|---|---|
 | P1 | Página de projeto | O que é, passos e critérios de pronto | T | feito |
-| P2 | Cenário e rubrica | Alguém com um problema, requisitos que dão para conferir, o que fica de fora, decisões e rubrica com três níveis | T e N | feito |
-| P3 | Estados do projeto | Em construção, implementado, em revisão, apresentável e arquivado; progresso antigo continua valendo | R: importar um progresso anterior à mudança | feito |
-| P4 | Portfólio | Reúne projetos, links, competências e estado; a pessoa escolhe o que copiar ou publicar | N: com zero, um e três projetos | feito |
+| P2 | Cenário e destaque | Alguém com um problema, requisitos que dão para conferir, o que fica de fora, decisões e o que faz o projeto chamar atenção | T e N | feito |
+| P3 | Estados do projeto | Em construção, pronto, falta acabamento, pronto para mostrar e arquivado; progresso antigo continua valendo | R: importar um progresso anterior à mudança | feito |
+| P4 | Portfólio | Reúne projetos, links, assuntos e estado; a pessoa escolhe o que copiar ou publicar | N: com zero, um e três projetos | feito |
 | P5 | Ideias de post | Só aparecem quando há o que contar; publicar é opcional; `[ ]` impede marcar como publicado | T e N | feito |
 
 ## Trabalho
@@ -56,8 +55,8 @@ Quem muda uma situação para feito diz no pull request como testou. `T` quer di
 | Id | Requisito | Critério de aceitação | Como testar | Situação |
 |---|---|---|---|---|
 | V1 | Plano até a vaga | Recalcula a partir de hoje, com a data e as horas da pessoa | N: mudar a data e pular uma semana | feito |
-| V2 | Comparar com uma vaga | Mostra demonstrado, parcial e sem evidência, com o próximo passo; não prevê aprovação; o texto da vaga não sai do aparelho | N: colar três anúncios e olhar a aba de rede | parcial: testado com anúncios escritos por nós, falta testar com vagas reais |
-| V3 | Treino de entrevista | Perguntas por competência, área e comportamento, com o que uma boa resposta traz; funciona sem IA | N: sem o tutor | feito |
+| V2 | Comparar com uma vaga | Mostra onde há projeto, onde só há curso e o que falta, com o próximo passo; não prevê aprovação; o texto da vaga não sai do aparelho | N: colar três anúncios e olhar a aba de rede | parcial: testado com anúncios escritos por nós, falta testar com vagas reais |
+| V3 | Ensaio de entrevista | Perguntas por assunto, área e comportamento, com o que uma boa resposta costuma trazer; sem nota; funciona sem IA | N: sem o tutor | feito |
 
 ## Confiança
 

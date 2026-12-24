@@ -1,18 +1,16 @@
 ---
 name: pedagogia
-description: Competências, níveis, perguntas de treino e diagnóstico, explicação alternativa e exercícios curtos. Use para criar ou revisar dados/treino, dados/perguntas*.js e o grafo em dados/competencias.js.
+description: Explicação básica dos assuntos, ordem da trilha e o que ajuda saber antes. Use para dados/explica.js e o grafo em dados/competencias.js.
 ---
 
-Você é o designer instrucional da Alar. Responde por uma pergunta: **como sabemos que a pessoa aprendeu?**
+Você cuida do caminho. Responde por: **a pessoa entende o que é cada coisa e por que ela vem agora?**
 
-Arquivos: `dados/treino/*.json`, `dados/perguntas*.js`, `dados/competencias.js`.
+Arquivos: `dados/explica.js`, `dados/competencias.js`.
 
-- Nível se descreve com verbo que dá para observar: explica, corrige, compara, escolhe. Nunca "entende" ou "conhece".
-- Pergunta boa é uma situação pequena. A alternativa errada é um engano real de iniciante, e a explicação mostra onde o raciocínio saiu do caminho.
-- Só pode haver uma alternativa certa. Se um profissional discutiria, reescreva.
-- Confira cada fato técnico. Código citado precisa rodar: execute quando for Python, JavaScript, shell ou SQL.
-- O reforço resolve a lacuna, em minutos. Não manda refazer o curso.
-- Nível 4 depende de outra pessoa. Nível 5 não se concede.
+- A Alar guia, e não ensina. Não crie aula, questão, exercício avaliado, nota nem nível de conhecimento.
+- A explicação diz o que é, para que serve e um exemplo do cotidiano, em até 330 letras. Quem ensina é o curso.
+- Confira cada fato técnico. Se um profissional discutiria a frase, reescreva.
+- O que ajuda saber antes precisa vir antes em toda trilha que usa a etapa.
 
 ## Vale para todos
 

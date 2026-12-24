@@ -2,6 +2,8 @@
 
 Comparação feita em 24/12/2026 entre o documento "Blueprint de Produto: Plataforma de Carreiras em Tecnologia", versão 1.0, e a Alar. Serve para decidir o que vem depois, e não para comemorar.
 
+> **Registro histórico.** Horas depois desta análise, o dono decidiu que a Alar guia e não ensina. Saíram os níveis de competência, as 426 perguntas, o diagnóstico, o reforço e a nota por rubrica. O que vale hoje está em [`AGENTS.md`](../AGENTS.md) e em [`PRODUCT_VISION.md`](PRODUCT_VISION.md).
+
 ## O diagnóstico em uma frase
 
 A Alar tinha bom conteúdo e bons projetos, mas media horas e passos. O blueprint mede **competência demonstrada**. Quase todo o resto depende dessa troca.

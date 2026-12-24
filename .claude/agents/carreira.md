@@ -9,7 +9,7 @@ Arquivos: `dados/carreiras.js`, `dados/entrevistas.js`, `dados/termos.js`, `dado
 
 - Descreva tarefas, e não listas de ferramentas.
 - Fonte primeiro: O*NET, SFIA, NICE, pesquisas brasileiras e vagas reais com data. Uma vaga não vira regra.
-- Comparar evidência com requisito é permitido. Prever aprovação, não.
+- Comparar projeto feito com requisito é permitido. Prever aprovação, não.
 - Post e currículo só contam o que aconteceu. Nada de "especialista" sem experiência que sustente.
 - Publicar é opcional. Nunca use culpa nem cobrança de frequência.
 

@@ -1,20 +1,20 @@
 # Alar
 
-Trilhas de estudo em português para 20 áreas de tecnologia: o que aprender, em que ordem, o que construir e como mostrar.
+Um guia em português para entrar em 20 áreas de tecnologia: quais cursos fazer e em que ordem, quais projetos pôr no GitHub e o que contar no LinkedIn.
 
 **No ar:** https://gabriel-ribeiro-borba.github.io/Alar/
 
 - 20 áreas, com tarefas do dia a dia, limites, fontes e uma prova de 30 minutos para experimentar antes de escolher
-- **O progresso é competência demonstrada.** Assistir não conta: conta responder, construir, explicar e ser revisado
-- Cada etapa segue quatro partes: **estude** (poucos cursos), **treine** (cinco minutos de perguntas), **construa** (um projeto) e **conte** (uma ideia de post, quando há o que dizer)
-- Quem já sabe testa e pula os cursos
-- 136 projetos com situação, requisitos, decisões e rubrica, do exercício ao pronto para mostrar
+- Cada etapa diz o que é o assunto, em poucas linhas, e segue três partes: **estude** (poucos cursos, na ordem), **construa** (um projeto) e **conte** (uma ideia de post, com sugestão de imagem)
+- 136 projetos com situação, passo a passo e o que faz cada um chamar atenção de quem contrata
+- Quem já sabe uma parte marca e pula os cursos
 - Portfólio e currículo montados a partir do que a pessoa fez
-- Comparação do texto de uma vaga com as evidências, e treino de entrevista
+- Comparação do texto de uma vaga com os seus projetos, e ensaio de entrevista
+- Tutor de IA para tirar dúvidas
 - Plano até a primeira vaga, inglês em degraus, horas complementares e diário
 - Sem cadastro, sem rastreador e sem anúncio. Dá para copiar e apagar tudo
 
-As trilhas não dão aulas. Elas apontam para quem ensina bem e dizem o que fazer com cada material.
+A Alar não dá aulas, não aplica prova e não mede conhecimento. Ela aponta para quem ensina bem e diz o que fazer com cada material.
 
 ## Como as escolhas foram feitas
 
@@ -27,10 +27,10 @@ Preços, links e números foram vistos em dezembro de 2026 e podem mudar.
 ## Estrutura
 
 - `dados/etapas.js`: etapas, passos, opções, leituras, livros e a lista do portfólio
-- `dados/perguntas.js`: as perguntas que fecham e revisam cada etapa
+- `dados/competencias.js` e `dados/explica.js`: os assuntos e a explicação básica de cada um
 - `dados/areas.js`: as 20 áreas e as ideias de imagem
 - `dados/escolha.js`: os oito desafios para experimentar antes de escolher e a comparação entre áreas
-- `dados/etapas-areas.js`, `dados/perguntas-areas.js` e `dados/projetos-areas.md`: etapas das outras áreas
+- `dados/etapas-areas.js` e `dados/projetos-areas.md`: etapas das outras áreas
 - `dados/mais.js`: o que cada projeto mostra, como variar e ideias de projeto final
 - `dados/rota.js`: plano da vaga, degraus de inglês e cursos com certificado
 - `dados/projetos.md`: projetos, exercícios e posts

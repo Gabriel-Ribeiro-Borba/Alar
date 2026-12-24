@@ -14,7 +14,7 @@ js/app.js, js/areas.js     telas, com rotas por #
 js/tutor.js                tutor, opcional
 ```
 
-As regras de competência, evidência, pré-requisito e diagnóstico ficam em `js/dominio.js`. As telas estão em `js/treino.js`, `js/portfolio.js`, `js/carreira.js` e `js/confianca.js`. Os formatos dos dados estão em [`DATABASE.md`](DATABASE.md).
+As regras de assunto, projeto e próximo passo ficam em `js/dominio.js`. As telas estão em `js/guia.js`, `js/portfolio.js`, `js/carreira.js` e `js/confianca.js`. Os formatos dos dados estão em [`DATABASE.md`](DATABASE.md).
 
 | Assunto | Decisão |
 |---|---|
@@ -54,7 +54,7 @@ A troca começa em `js/estado.js`: um adaptador com a mesma interface (`E.ler`, 
 
 ### Esquema sugerido
 
-Isto é plano. Todas as tabelas têm `id`, `criado_em` e `atualizado_em`.
+Isto é plano, e foi escrito quando havia níveis de competência e avaliação. Desde 24/12/2026 a Alar não avalia: antes de usar, tire `competencia_nivel`, `avaliacao` e `evidencia`. Todas as tabelas têm `id`, `criado_em` e `atualizado_em`.
 
 | Tabela | Colunas principais |
 |---|---|

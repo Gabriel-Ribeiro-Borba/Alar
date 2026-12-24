@@ -1,11 +1,11 @@
-// O catálogo de competências e o grafo que liga tudo. É a espinha da plataforma: etapa, projeto, treino e vaga conversam por estes ids.
-// COMPETENCIAS: [id, nome, grupo, o que a pessoa passa a conseguir fazer, competências que sustentam esta]
-// LIGA: etapa -> { c: { competência: nível que a etapa pretende alcançar }, pre: [etapas que ajudam antes; "a|b" quer dizer qualquer uma] }
-// Níveis: 1 fundamentos, 2 aplicação, 3 integração, 4 autonomia. O 4 depende da revisão de outra pessoa. O 5 só vem com experiência de trabalho, então a Alar não o concede.
-// Perguntas, comportamento por nível e reforço ficam em dados/treino/<grupo>.json. Não mude um id: ele guarda o progresso.
+// O catálogo de assuntos (as competências) e o grafo que liga tudo. Etapa, projeto e vaga conversam por estes ids.
+// COMPETENCIAS: [id, nome, grupo, o que dá para fazer com isso, assuntos que ajudam antes]
+// LIGA: etapa -> { c: { assunto: peso }, pre: [etapas que ajudam antes; "a|b" quer dizer qualquer uma] }
+// Peso: 1 quer dizer que a etapa só toca no assunto; 2 ou mais, que ele é o centro dela. Não é nível de quem estuda.
+// A explicação básica de cada assunto fica em dados/explica.js. Não mude um id.
 {
 const L = `
-logica|Raciocínio em passos|base|Quebrar um problema em decisões e repetições antes de escrever código.|
+logica|Lógica de programação|base|Quebrar um problema em decisões e repetições antes de escrever código.|
 python|Python|base|Escrever programas em Python que recebem dados, decidem e tratam erros.|logica
 codigo|Código que outros mantêm|base|Organizar, nomear e dividir o código para outra pessoa conseguir mudar.|python/js/java/c
 testes|Testes automatizados|base|Provar que o código funciona e perceber quando alguém o quebra.|python/js/java
@@ -17,10 +17,10 @@ comunicar|Comunicação profissional|base|Explicar um trabalho técnico para que
 time|Trabalho em time|base|Combinar, dividir, acompanhar e entregar em partes com outras pessoas.|
 ingles|Inglês técnico|base|Ler documentação, escrever e conversar sobre o próprio trabalho em inglês.|
 carreira|Candidatura e entrevista|base|Apresentar evidências do que sabe em perfil, currículo e entrevista.|comunicar
-html|Páginas web|software|Construir páginas que funcionam em qualquer tela e com leitor de tela.|
+html|HTML e CSS|software|Construir páginas que funcionam em qualquer tela e com leitor de tela.|
 js|JavaScript|software|Fazer a página responder, buscar dados e tratar falhas.|logica
 ts|TypeScript|software|Descrever os dados com tipos e deixar o erro aparecer antes de rodar.|js
-react|Interfaces por componentes|software|Montar telas com estado, dados e componentes reaproveitáveis.|js/html
+react|React|software|Montar telas com estado, dados e componentes reaproveitáveis.|js/html
 webqual|Qualidade na web|software|Medir e corrigir acessibilidade, desempenho e falhas de uma página.|html/js
 apis|APIs|software|Projetar, documentar e publicar um serviço que outros sistemas usam.|python/js/java/sql
 node|Servidor com Node.js|software|Criar serviços e regras de negócio em JavaScript no servidor.|js
@@ -51,9 +51,9 @@ operaia|Operação de sistemas de IA|dados|Manter no ar com custo, latência e e
 abertos|Modelos abertos e ajuste|dados|Rodar e ajustar modelos pequenos e provar se compensou.|redesneurais/avaliaia
 linux|Administração de Linux|infra|Configurar e manter um servidor com usuários, serviços e registros.|terminal
 redes|Redes|infra|Seguir o caminho de um pacote e achar onde ele para.|
-conteiner|Contêineres e entrega|infra|Empacotar uma aplicação e publicar de forma automática.|terminal/git
+conteiner|Docker e entrega automática|infra|Empacotar uma aplicação e publicar de forma automática.|terminal/git
 nuvem|Nuvem|infra|Montar serviços na nuvem com acesso mínimo e custo conhecido.|redes/conteiner
-k8s|Orquestração|infra|Manter muitos contêineres de pé e atualizar sem parar.|conteiner
+k8s|Kubernetes|infra|Manter muitos contêineres de pé e atualizar sem parar.|conteiner
 iac|Infraestrutura como código|infra|Criar, mudar e destruir ambientes por arquivos versionados.|nuvem/git
 observ|Observabilidade|infra|Medir, alertar e investigar um sistema no ar.|conteiner/linux
 hardware|Diagnóstico de computadores|infra|Encontrar a peça ou configuração que causa o problema.|
@@ -78,14 +78,6 @@ eletronica|Eletrônica básica|criacao|Ligar sensores e atuadores com segurança
 iot|Dispositivos conectados|criacao|Enviar dados de um dispositivo e lidar com queda de rede e energia.|eletronica/redes`;
 window.COMPETENCIAS = L.trim().split("\n").map(l => { const [id, n, g, d, pre] = l.split("|"); return { id, n, g, d, pre: pre ? pre.split("/") : [] }; });
 window.GRUPOS = { base: "Base de quem trabalha com tecnologia", software: "Software", dados: "Dados e IA", infra: "Infraestrutura e operação", seguranca: "Segurança", criacao: "Design, produto, jogos e dispositivos" };
-window.NIVEIS = [
-  ["Ainda não começou", "Nenhuma evidência por enquanto."],
-  ["Fundamentos", "Explica os conceitos e faz tarefas pequenas com orientação."],
-  ["Aplicação", "Resolve problemas conhecidos com pouca ajuda e confere o resultado."],
-  ["Integração", "Junta competências em um projeto, decide e explica o que trocou pelo quê."],
-  ["Autonomia", "Lida com problema aberto e teve o trabalho revisado por outra pessoa."],
-  ["Prática profissional", "Responde por sistemas e pessoas no trabalho real. Só a experiência traz, então a Alar não concede."]
-];
 const X = `
 partida|llm:1 comunicar:1|
 logica|logica:2|

@@ -25,7 +25,7 @@ const visita = () => AREAS.some(a => a.id === vista) ? vista : null;
 const visitar = id => { vista = id; try { sessionStorage.setItem("alar-visita", id); } catch { /* idem */ } };
 let destino = ""; // tela pedida antes de existir uma área
 const adota = id => { E.gravar("cfg:area", id, true); visitar(""); Z.usar(id); UI.aviso(`Sua área agora é ${Z.area.nome}.`); };
-function seguir(id) { const d = destino; destino = ""; adota(id); UI.ir(d || (Treino.perfil().visto || E.chaves("passo:").length ? "inicio" : "comecar")); }
+function seguir(id) { const d = destino; destino = ""; adota(id); UI.ir(d || (Guia.perfil().visto || E.chaves("passo:").length ? "inicio" : "comecar")); }
 // Escolhe a área sem sair da página em que a pessoa está
 function adotar(id) { adota(id); UI.ir(location.hash.slice(1)); }
 
@@ -44,12 +44,12 @@ function lista() {
 function vAreas(pedida = "") {
   destino = pedida;
   const at = escolhida(), feitas = proximas().map(a => [a, conta(a).f]);
-  $("#tela").innerHTML = `<div class="pagina areas"><section class="abre"><h1>${pedida ? "Primeiro, escolha uma área" : "O que você quer aprender?"}</h1><p class="lide">Escolha uma área de tecnologia. A plataforma inteira se organiza em volta dela: a trilha, os projetos, os posts e o plano até a vaga.</p>
+  $("#tela").innerHTML = `<div class="pagina areas"><section class="abre"><h1>${pedida ? "Primeiro, escolha uma área" : "O que você quer aprender?"}</h1><p class="lide">Escolha uma área de tecnologia. A Alar mostra o caminho: quais cursos fazer, os projetos para o seu GitHub e o que contar no LinkedIn.</p>
     <div class="procura"><label class="so-leitor" for="q-area">Pesquisar área</label><input id="q-area" type="search" autocomplete="off" placeholder="Pesquise uma área, ferramenta ou assunto" value="${esc(q)}"><a class="botao" href="#experimente">Experimentar</a><button data-comparar>Comparar duas</button></div>
     ${feitas.length ? `<div class="continua"><p class="meta">${at ? "Continue" : "Você já começou"}</p>${feitas.map(([a, f]) => `<button data-vai="${a.id}">${esc(a.nome)}${f >= .05 ? ` <span>${Math.round(f * 100)}%</span>` : ""}</button>`).join("")}</div>` : ""}</section>
     <section id="exp-entrada"></section>
     <section class="fase-areas"><h2>As 20 áreas</h2><div class="seg familias" role="group" aria-label="Família de carreiras">${[["", "Todas"], ...FAMILIAS.map(f => [f.id, f.nome])].map(([k, n]) => `<button data-fam="${k}" aria-pressed="${k === fam}">${esc(n)}</button>`).join("")}</div><ol id="l-areas" class="lista-areas"></ol><div id="o-areas" hidden></div></section>
-    <section class="como"><h2>Como funciona</h2><div class="trio"><div><h3>Estude</h3><p>Poucos cursos, livros e vídeos por etapa, escolhidos e na ordem. Gratuitos e em português sempre que possível.</p></div><div><h3>Construa</h3><p>Você treina, monta um projeto e avalia com uma rubrica. O que sobe de nível é o que você mostrou, e não o que assistiu.</p></div><div><h3>Conte</h3><p>Quando você já tem o que dizer, aparece uma ideia de post para o LinkedIn, com sugestão de imagem.</p></div></div></section>
+    <section class="como"><h2>Como funciona</h2><div class="trio"><div><h3>Estude</h3><p>A Alar diz quais cursos fazer e em que ordem. São poucos por etapa, de quem ensina bem, gratuitos e em português sempre que possível.</p></div><div><h3>Construa</h3><p>Cada etapa traz um projeto para o seu GitHub, com o passo a passo e o que faz ele chamar atenção de quem contrata.</p></div><div><h3>Conte</h3><p>Quando você já tem o que dizer, aparece uma ideia de post para o LinkedIn, com sugestão de imagem.</p></div></div></section>
     <p class="fonte">As 20 áreas saíram do cruzamento entre a ${fora(FONTES.cf[1], FONTES.cf[0])}, o ${fora(FONTES.sod[1], FONTES.sod[0])}, guias salariais de 2027 e o relatório do Fórum Econômico Mundial. Grátis, sem cadastro e sem promessa de emprego. <a href="#sobre">Saiba o que a Alar é e o que não é</a>.</p></div>`;
   $$("[data-fam]").forEach(b => b.onclick = () => { fam = b.dataset.fam; q = $("#q-area").value = ""; $$("[data-fam]").forEach(x => x.setAttribute("aria-pressed", x === b)); lista(); });
   lista(); const i = $("#q-area"); i.oninput = () => { q = i.value; lista(); }; i.onkeydown = e => { if (e.key === "Enter") $("#l-areas a")?.click(); };

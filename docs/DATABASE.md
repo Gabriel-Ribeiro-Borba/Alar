@@ -5,34 +5,22 @@ A Alar não tem servidor. O catálogo são arquivos versionados no Git, e o prog
 | Entidade | Onde fica |
 |---|---|
 | Famílias, carreiras, tarefas, especializações | `dados/carreiras.js` e `dados/areas.js` |
-| Competências, níveis, pré-requisitos | `dados/competencias.js` |
+| Assuntos e o que ajuda antes | `dados/competencias.js` |
+| Explicação básica de cada assunto | `dados/explica.js` |
 | Trilhas, etapas, dependências | `dados/etapas*.js`, `dados/areas.js`, `LIGA` em `competencias.js` |
 | Recursos e fichas | itens das etapas e `dados/fichas.js` |
-| Projetos, cenário, requisitos, rubricas | `dados/projetos*.md`, `dados/briefs.js`, `dados/mais.js` |
-| Perguntas, comportamento por nível, reforço | `dados/treino/<grupo>.json`, `dados/perguntas*.js` |
+| Projetos, cenário, requisitos, destaques | `dados/projetos*.md`, `dados/briefs.js`, `dados/mais.js` |
 | Entrevistas e termos de vaga | `dados/entrevistas.js`, `dados/termos.js` |
-| Progresso, evidências, entregas, avaliações | mapa local, ver "Progresso" |
+| Progresso e entregas | mapa local, ver "Progresso" |
 | Histórico, autoria e aprovação do catálogo | Git, pull requests e `docs/GOVERNANCA.md` |
 
 Regra geral: texto em português do Brasil, frases curtas, nada de promessa, nada inventado. **O que não foi conferido fica de fora do campo**, e a tela diz que não há informação.
 
-## Treino: `dados/treino/<grupo>.json`
+## Assuntos: `dados/competencias.js` e `dados/explica.js`
 
-Um arquivo por grupo (`base`, `software`, `dados`, `infra`, `seguranca`, `criacao`). Carregado só quando preciso.
+Cada linha de `explica.js` é `id|texto`. O texto diz o que é, para que serve e, se couber, um exemplo, em até 330 letras e sem marcação. É só o básico: quem ensina é o curso.
 
-```json
-{ "git": {
-  "niveis": ["comportamento observável no nível 1", "no 2", "no 3", "no 4"],
-  "perguntas": [
-    { "id": "git-1", "n": 1, "q": "Situação curta e pergunta", "o": ["opção", "opção", "opção", "opção"], "c": 2, "e": ["por que esta não", "por que esta não", "por que esta é a certa", "por que esta não"], "t": "rótulo do assunto" }
-  ],
-  "reforco": { "ideia": "a competência explicada de outro jeito, com uma comparação do cotidiano, até 60 palavras", "exemplo": "um exemplo concreto, até 60 palavras ou trecho curto de código", "exercicio": "uma tarefa de 5 a 15 minutos", "confere": "como a pessoa sabe sozinha que acertou" }
-} }
-```
-
-- 6 perguntas por competência: 3 de nível 1 e 3 de nível 2. Situação concreta, e não definição de dicionário. As alternativas erradas são erros que gente real comete, com tamanho parecido ao da certa. A posição da certa varia.
-- `e` explica **cada** alternativa, sem dizer só "errado". `t` nomeia o assunto exato, para o reforço apontar a lacuna e não mandar rever tudo.
-- `id` é único e não muda.
+Em `LIGA`, o número ao lado do assunto é o peso dele na etapa: 1 só toca, 2 ou mais é o centro. Não é nível de quem estuda.
 
 ## Cenário de projeto: `dados/briefs.js`
 
@@ -46,8 +34,9 @@ window.BRIEFS = { "python/gastos": {
   decide: ["Pergunta sobre uma decisão que a pessoa vai defender."], // 2 a 3
   entrega: ["Artefato."],                                  // 2 a 4
   risco: "Dados, licença, segurança ou ética, quando houver.", // opcional
-  comp: { comunicar: 2 }                // opcional: competências além das da etapa
+  comp: { comunicar: 2 }                // opcional: assuntos além dos da etapa
 } };
+// Referência para o tutor comentar um projeto. A tela mostra DESTAQUES, de dados/mais.js. Ninguém recebe nota.
 window.RUBRICAS = { codigo: [["Correção", "inicial", "adequado", "forte"], ...] }; // 5 ou 6 dimensões por tipo
 ```
 
@@ -104,14 +93,14 @@ Mapa plano `{ chave: { v, t } }` em `localStorage["linha-zero-v1"]`. Em conflito
 
 | Prefixo | Conteúdo |
 |---|---|
-| `passo:` | recurso visto (consumo, não prova domínio) |
-| `proj:` | `fazendo` ou `pronto` (critérios cumpridos e link). Os estados mostrados na tela saem daqui e da rubrica, em `D.estado` |
+| `passo:` | curso, vídeo ou prática que a pessoa marcou como feito |
+| `proj:` | `fazendo` ou `pronto` (critérios cumpridos e link). Os estados mostrados na tela saem daqui e da lista de publicação, em `D.estado` |
 | `check:` | passos, critérios e lista de publicação de um projeto |
-| `rub:` | avaliação do projeto: `n` (0, 1 ou 2 por dimensão), `c` (competências do projeto final) e `q` (revisão de outra pessoa) |
+| `rub:` | `c` (assuntos do projeto final) e `q` (opinião de outra pessoa). `n` é da antiga autoavaliação e não é mais lido |
 | `arq:` | projeto arquivado |
-| `treino:` | por competência, a última resposta a cada pergunta: `r[id] = [acertou, quando, assunto]`, e `pula` |
-| `rec:` | etapa reconhecida por diagnóstico: `{ a: acertos, de: perguntas }` |
-| `pronto:` | critérios, explicação, conclusão e revisões |
+| `rec:` | "já sei isto": `{ a, de }`. Hoje os dois são 0; antes eram os acertos do diagnóstico |
+| `pronto:` | `/ok` guarda a data em que a etapa foi concluída. Os outros são de versões antigas |
+| `treino:` | respostas do treino que existiu até 24/12/2026. Nada lê, mas fica guardado e entra nas cópias |
 | `cfg:` `ses:` `dia:` `cand:` `cert:` `post:` `txt:` `chat:` | preferências, sessões, dias, candidaturas, certificados, posts, textos e conversas |
 
 ## Se um dia houver servidor

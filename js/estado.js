@@ -1,5 +1,6 @@
 // Estado = mapa plano { chave: {v, t} }. Em conflito entre aparelhos, vence o t mais novo.
-// Chaves: passo: pronto: proj: check: rub: treino: rec: arq: post: dia: ses: cand: cert: cfg: chat: txt:<etapa>/... (aula:, carta: e outras são da versão antiga e ficam guardadas)
+// Chaves: passo: pronto: proj: check: rub: rec: arq: post: dia: ses: cand: cert: cfg: chat: txt:<etapa>/...
+// treino:, aula:, carta: e parte de pronto: são de versões antigas. Nada mais as usa, mas elas continuam guardadas e entram nas cópias.
 {
 const LOCAL = "linha-zero-v1", M = {}, sujos = new Set(), ouvintes = [];
 let col = null, para = null, pronto = false, ocupado = false, relogio = 0, modo = "local";
@@ -112,9 +113,9 @@ window.E = {
 };
 
 // ---- progresso, medido em horas de esforço ----
-// Uma etapa conclui quando o trabalho (passos e projetos essenciais) está feito e a pessoa mostrou que aprendeu (critérios e explicação).
-// Chaves da prova: pronto:<etapa>/<n> critério, /x<n> ponto da explicação, /visto, /ok data da conclusão, /r7 e /r30 revisões. Os textos ficam em txt:<etapa>/.
-// Quem terminou o trabalho da etapa antes desta data continua com ela concluída.
+// Uma etapa conclui quando os cursos e os projetos essenciais estão feitos. Quem diz que fez é a pessoa: a Alar não aplica prova.
+// pronto:<etapa>/ok guarda a data da conclusão. Os outros pronto: são de quando havia critérios e explicação, e ficam só guardados.
+// Quem terminou a etapa antes desta data não a vê reabrir por causa de passo novo.
 const REGRA = Date.UTC(2026, 11, 24), DIA = 864e5;
 window.P = {
   feito: p => !!E.ler("passo:" + p.k),
@@ -133,26 +134,10 @@ window.P = {
     const rec = E.ler("rec:" + e.id), ps = P.passos(e).filter(x => !rec || P.feito(x.p)), ess = e.projetos.filter(p => p.nivel === "essencial"), fp = p => E.ler("proj:" + p.id) === "pronto";
     const total = ps.reduce((a, x) => a + x.p.h, 0) + ess.reduce((a, p) => a + p.horas, 0);
     const feitas = ps.reduce((a, x) => a + (P.feito(x.p) ? x.p.h : 0), 0) + ess.reduce((a, p) => a + (fp(p) ? p.horas : 0), 0);
-    return { total: Math.round(total), feitas, f: total ? feitas / total : 0, itens: ps.length + ess.length, prontos: ps.filter(x => P.feito(x.p)).length + ess.filter(fp).length, ...P.conclusao(e, feitas >= total - .01, [...ps.map(x => "passo:" + x.p.k), ...ess.map(p => "proj:" + p.id)]) };
+    return { total: Math.round(total), feitas, f: total ? feitas / total : 0, itens: ps.length + ess.length, prontos: ps.filter(x => P.feito(x.p)).length + ess.filter(fp).length, completa: feitas >= total - .01 };
   },
-  conclusao(e, trabalho, chaves) { const provou = !!(E.ler(`pronto:${e.id}/ok`) || E.ler("rec:" + e.id)), antiga = trabalho && !provou && chaves.length > 0 && chaves.every(k => E.quando(k) < REGRA); return { trabalho, antiga, completa: trabalho && (provou || antiga) }; },
-  criterios: e => e.pronto.map((_, k) => `pronto:${e.id}/${k}`),
-  pontos: e => (PERGUNTAS[e.id]?.explica[1] || []).map((_, k) => `pronto:${e.id}/x${k}`),
-  // Chamada a cada marcação. Devolve true só no momento em que a etapa conclui.
-  confere(e) {
-    const ok = `pronto:${e.id}/ok`, tudo = [...P.criterios(e), ...P.pontos(e)].every(k => E.ler(k));
-    if (E.ler(ok)) { if (!tudo) E.gravar(ok, 0, true); return false; }
-    if (!tudo || !P.situacao(e).trabalho) return false;
-    E.gravar(ok, 1, true); return true;
-  },
-  // A próxima revisão da etapa: 7 e 30 dias depois de concluir. Se a de 7 passou em branco por 30 dias, vale só a de 30.
-  revisao(e) {
-    if (!PERGUNTAS[e.id] || !E.ler(`pronto:${e.id}/ok`) || !P.situacao(e).trabalho) return null;
-    const t = E.quando(`pronto:${e.id}/ok`), feita = d => E.ler(`pronto:${e.id}/r${d}`) && E.quando(`pronto:${e.id}/r${d}`) > t;
-    const dias = !feita(7) && !feita(30) && Date.now() < t + 30 * DIA ? 7 : feita(30) ? 0 : 30;
-    return dias ? { e, dias, em: new Date(t + dias * DIA), hoje: Date.now() >= t + dias * DIA } : null;
-  },
-  revisoes: () => ETAPAS.map(P.revisao).filter(r => r?.hoje),
+  // Chamada a cada marcação. Devolve true só na primeira vez em que a etapa conclui, e guarda a data.
+  confere(e) { const ok = `pronto:${e.id}/ok`; if (E.ler(ok) || !P.situacao(e).completa) return false; E.gravar(ok, 1, true); return true; },
   soma(lista = ETAPAS) { return lista.reduce((a, e) => { const s = P.situacao(e); return { total: a.total + s.total, feitas: a.feitas + s.feitas }; }, { total: 0, feitas: 0 }); },
   atual: () => ETAPAS.find(e => !e.opcional && !P.situacao(e).completa) || [...ETAPAS, ...TRILHAS].find(e => !P.situacao(e).completa),
   // Uma parte do portfólio só vem depois das partes anteriores, mesmo que elas estejam em outra etapa
@@ -163,7 +148,7 @@ window.P = {
     for (const e of ETAPAS) {
       if (e.opcional || P.situacao(e).completa) continue;
       const L = [...P.passos(e).filter(x => !P.feito(x.p) && !E.ler("rec:" + e.id)).map(x => ({ e, n: x.p.n, h: x.p.h, k: x.p.id })),
-        ...e.projetos.filter(p => p.nivel === "essencial" && E.ler("proj:" + p.id) !== "pronto").flatMap(p => P.antes(p) === p ? [p] : [P.antes(p), p]).map(p => ({ e: { id: p.est }, n: "Projeto: " + p.titulo, h: p.horas, k: "i-proj-" + p.id })), { e, n: "Mostre que aprendeu", h: .3, k: "prova" }];
+        ...e.projetos.filter(p => p.nivel === "essencial" && E.ler("proj:" + p.id) !== "pronto").flatMap(p => P.antes(p) === p ? [p] : [P.antes(p), p]).map(p => ({ e: { id: p.est }, n: "Projeto: " + p.titulo, h: p.horas, k: "i-proj-" + p.id }))];
       for (const x of L) { if (soma >= horas || r.length > 5) return r; r.push({ ...x, cabe: Math.min(x.h, horas - soma) }); soma += x.h; }
     }
     return r;
@@ -171,13 +156,16 @@ window.P = {
   // Um post fica disponível quando a pessoa já tem o que contar: terminou os cursos ou terminou um projeto da etapa
   liberado: (p, e = Z.etapa[p.est]) => p.quando === "estudo" ? !!E.ler("rec:" + e.id) || P.passos(e).every(x => P.feito(x.p)) : e.projetos.some(q => E.ler("proj:" + q.id) === "pronto"),
   paraContar: () => [...ETAPAS, ...TRILHAS].flatMap(e => Z.postsDe(e).filter(p => !E.ler("post:" + p.id) && P.liberado(p, e))),
-  // Próxima coisa a fazer dentro de uma etapa: estudar, treinar, construir, contar e, por fim, mostrar que aprendeu
+  // Próxima coisa a fazer dentro de uma etapa: estudar, construir e contar
   proximo(e) {
     if (!e) return null;
     const x = !E.ler("rec:" + e.id) && P.passos(e).find(x => !P.feito(x.p)); if (x) return { tipo: "passo", x: x.p };
-    const t = !e.trilha && !e.projetos.some(p => E.ler("proj:" + p.id) === "pronto") && D.treinar(e); if (t) return { tipo: "treino", x: D.comp(t) };
-    const p = e.projetos.find(p => p.nivel === "essencial" && E.ler("proj:" + p.id) !== "pronto"); if (p) return { tipo: "projeto", x: P.antes(p) }; const c = !e.trilha && Z.postsDe(e).find(c => c.quando === "projeto" && !E.ler("post:" + c.id) && P.liberado(c, e)); if (c) return { tipo: "post", x: c }; return P.situacao(e).completa ? null : { tipo: "prova", x: e };
-  }
+    const p = e.projetos.find(p => p.nivel === "essencial" && E.ler("proj:" + p.id) !== "pronto"); if (p) return { tipo: "projeto", x: P.antes(p) };
+    // Um post por etapa já basta: de preferência sobre o projeto
+    const L = e.trilha ? [] : Z.postsDe(e), c = !L.some(c => E.ler("post:" + c.id)) && (L.find(c => c.quando === "projeto") || L[0]); return c ? { tipo: "post", x: c } : null;
+  },
+  // Quem acabou de terminar um projeto ainda tem uma coisa a fazer: contar no LinkedIn. Vale por uma semana, para não virar cobrança.
+  recente() { const t = e => Math.max(0, ...e.projetos.filter(p => E.ler("proj:" + p.id) === "pronto").map(p => E.quando("proj:" + p.id))); return ETAPAS.filter(e => Date.now() - t(e) < 7 * DIA && P.situacao(e).completa && P.proximo(e)).sort((a, b) => t(b) - t(a))[0]; }
 };
 
 // ---- plano da vaga: tudo é recalculado a partir de hoje, então semana perdida não vira atraso acumulado ----

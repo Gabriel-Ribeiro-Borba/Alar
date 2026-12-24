@@ -81,6 +81,7 @@ function ler(texto) {
 
 window.Z = {
   esc, md, linha, ler, etapa: {}, item: {}, projeto: {}, post: {},
+  vitrine: () => AJUSTES[Z.area.id]?.codigo === false ? "portfólio" : "GitHub", // onde a pessoa mostra o trabalho
   original: () => ORIGINAL, faseIA: {}, area: null,
   onde: {}, // chave do item -> etapas em que ele aparece
   async carregar() {
