@@ -34,7 +34,6 @@ code{font:.88em ui-monospace,Consolas,monospace;background:var(--tom);padding:.1
 .topo{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--papel) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--linha);view-transition-name:topo}
 .topo>div{display:flex;align-items:center;gap:28px;max-width:1240px;margin:auto;padding:0 28px;min-height:62px}
 .marca{font-size:1.5rem;font-weight:700;letter-spacing:-.05em;text-decoration:none;line-height:44px}
-#voltar{gap:7px;padding:8px 14px 8px 11px;flex:none}#voltar[hidden]{display:none}#voltar svg{width:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #nav{display:flex;gap:2px;flex:1;min-width:0}#nav a{padding:10px;font-size:.98rem;color:var(--apoio);text-decoration:none;white-space:nowrap;transition:color .18s}#nav a:hover,#nav a[aria-current]{color:var(--tinta)}#nav a[aria-current]{font-weight:600}
 .ferramentas{display:flex;align-items:center;gap:6px}.campo{gap:8px;color:var(--apoio);font-weight:400}.campo svg,.rapida svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}#sessao{font-variant-numeric:tabular-nums;color:var(--verde)}#sessao[hidden]{display:none}
 
@@ -224,11 +223,18 @@ dialog form{display:grid;gap:10px}dialog ul{list-style:disc;padding-left:1.2em}d
 @media(max-width:800px){.area .pede .barra{grid-template-columns:minmax(0,1fr) 74px;padding:7px 0}.area .pede .barra i{grid-column:1/-1;grid-row:2}}
 .est-m{color:var(--apoio)}.est-m.ok{color:var(--verde)}.est-m.velho{color:var(--tinta);font-weight:600}.trecho{overflow-wrap:anywhere}.trecho mark{background:var(--tom);color:var(--tinta);font-weight:600;padding:0 3px;border-radius:4px}.mapa-v .fez-projeto{color:var(--verde)}.mapa-v .meta{flex:none}
 .andamento p.linha-info{display:block;margin-top:10px}.lembra{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin-top:10px;color:var(--apoio)}
-/* cabeçalho com Voltar: em tela estreita fica só a seta, e o nome da área encolhe antes de qualquer coisa se sobrepor */
+/* o nome da área encolhe antes de qualquer coisa se sobrepor no cabeçalho */
 .topo>div{column-gap:18px}
 @media(min-width:1081px){#nav{flex:1 0 auto}#area{flex:0 1 auto;min-width:0}.ferramentas{flex:none}}
-@media(max-width:680px),(min-width:1081px) and (max-width:1239px){#voltar{width:44px;padding:0}#voltar span{display:none}}
-@media(max-width:800px){#area{max-width:31vw}}@media(max-width:680px){#area{max-width:27vw}}
-@media(max-width:560px){.topo>div{column-gap:8px}#area{max-width:30vw}.ferramentas{gap:0}.ferramentas button{padding-inline:9px}}
+@media(max-width:560px){.topo>div{column-gap:8px}#area{max-width:40vw}.ferramentas{gap:0}.ferramentas button{padding-inline:9px}}
 #area span{overflow:hidden;text-overflow:ellipsis}#area::after{flex:none}
 @media(min-width:801px) and (max-width:1080px){.topo-par{top:106px}}
+/* voltar: só seta e palavra, na mesma margem do título. O desenho é pequeno, a área de toque tem 44px */
+.volta{max-width:1240px;margin:auto;padding:14px 28px 0}.volta[hidden]{display:none}@media print{.volta{display:none}}.volta:has(+main>.estreita:first-child),main:has(>.estreita)+.volta{max-width:860px}
+.volta button{gap:6px;min-height:44px;margin-left:-11px;padding:0 12px 0 8px;border:0;background:none;color:var(--apoio);font-size:.94rem;font-weight:400}.volta button:hover{color:var(--tinta)}.volta svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.volta:not([hidden])+main>.pagina{padding-top:12px}.volta:not([hidden])+main>.visita{margin-top:0}.volta:not([hidden])+main>.visita~.pagina{padding-top:34px}.volta:not([hidden])+main .topo-etapa{padding-top:12px}.volta:not([hidden])+main .indice{padding-top:16px}
+main:has(+.fim:not([hidden]))>:is(.pagina,.etapa){padding-bottom:40px}.volta.fim{padding:0 28px 60px}
+@media(min-width:1081px){.volta:has(+main>.etapa:first-child),main:has(>.etapa)+.volta{padding-left:308px}}
+@media(min-width:1280px){.com-tutor .volta{margin-left:max(0px,calc(50% - 835px))}.com-tutor .volta:has(+main>.estreita:first-child),.com-tutor main:has(>.estreita)+.volta{margin-left:max(0px,calc(50% - 645px))}.com-tutor .volta:has(+main>.etapa),.com-tutor main:has(>.etapa)+.volta{padding-left:28px}}
+@media(max-width:800px){.volta{padding:6px 20px 0}.volta.fim{padding:0 20px 44px}.volta:not([hidden])+main>.pagina{padding-top:8px}}
+.volta:not([hidden])+main>.visita~.etapa :is(.topo-etapa,.indice){padding-top:32px}

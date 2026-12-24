@@ -386,7 +386,7 @@ function acima(h) {
   if (h === casa || h === "inicio") return null; if (/^p-/.test(h) && Z.projeto[t]) return "e-" + Z.projeto[t].est; if (/^[ek]-/.test(h) && !id) return "a-" + contexto(h).id;
   return /^k-/.test(h) ? "competencias" : /^[acx]-/.test(h) || h === "experimente" ? "areas" : PAI[h] || casa;
 }
-$("#voltar").onclick = () => {
+$("#voltar").onclick = $("#voltar-fim").onclick = () => {
   if (voltando || Date.now() - clicou < 350) return; clicou = Date.now(); // clique duplo volta uma tela só
   const h = location.hash.slice(1) || "inicio", de = pos; if (de < 1) return ir(acima(h) || "inicio", null, true);
   // Se o navegador não deixar usar o histórico, abre a tela anterior por conta própria
@@ -431,7 +431,8 @@ function rota(manter) {
   if (falta || !id && h === "inicio") Areas.vAreas(falta ? h : ""); else if (et) vEtapa(h.slice(2)); else if (pr) vProjeto(h.slice(2)); else if (ar) Areas.vArea(h.slice(2)); else if (cp) Areas.vComparar(h.slice(2)); else if (ex) Exp.vExperimente(h.startsWith("x-") ? h.slice(2) : null); else if (co) Guia.vAssunto(h.slice(2)); else (V[h] || V.inicio)();
   if (!falta) { const o = ondeEstou(ctx, h); if (o) { tela.insertAdjacentHTML("afterbegin", o); const b = $("[data-adota]", tela); if (b) b.onclick = () => Areas.adotar(b.dataset.adota); } }
   if (E.modo === "erro") tela.insertAdjacentHTML("afterbegin", '<p class="alerta">Não consegui salvar na sua conta. Seu progresso está guardado neste navegador e será enviado quando você recarregar a página.</p>');
-  $("#voltar").hidden = pos < 1 && !acima(h); relogio(); document.title = `${et ? Z.etapa[h.slice(2)]?.nome || "Trilha" : pr ? Z.projeto[h.slice(2)]?.titulo || "Projetos" : ar ? AREAS.find(a => a.id === h.slice(2))?.nome || "Áreas" : cp ? "Comparar áreas" : ex ? "Experimente" : co ? D.comp(h.slice(2))?.n || "Assuntos" : TIT[h] || NAV.find(x => x[0] === h)?.[1] || "Trilha"} | Alar`;
+  // O segundo Voltar fica no fim das telas longas, para ninguém precisar subir tudo de novo
+  const [alto, fim] = $$(".volta"); alto.hidden = pos < 1 && !acima(h); fim.hidden = alto.hidden || tela.offsetHeight < innerHeight * 1.8; relogio(); document.title = `${et ? Z.etapa[h.slice(2)]?.nome || "Trilha" : pr ? Z.projeto[h.slice(2)]?.titulo || "Projetos" : ar ? AREAS.find(a => a.id === h.slice(2))?.nome || "Áreas" : cp ? "Comparar áreas" : ex ? "Experimente" : co ? D.comp(h.slice(2))?.n || "Assuntos" : TIT[h] || NAV.find(x => x[0] === h)?.[1] || "Trilha"} | Alar`;
   if (manter === true) return scrollTo(0, y);
   if (irPara) { const s = $("#" + CSS.escape("s-" + irPara)) || document.getElementById(irPara) || $("#i-" + CSS.escape(irPara.split("/").at(-1))); irPara = null; if (s) { if (s.matches("details")) s.open = true; s.scrollIntoView({ block: "start" }); s.classList.add("achado"); return; } }
   if (antes) { const L = $$("details", tela); if (L.length === antes.d.length) L.forEach((x, i) => x.open = antes.d[i]); }
