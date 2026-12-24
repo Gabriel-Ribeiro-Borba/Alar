@@ -50,4 +50,4 @@ Nada disto se resolve com mais código.
 1. **Testar com 5 a 8 estudantes.** O roteiro está em [`PILOTO.md`](PILOTO.md).
 2. **Uma pessoa experiente por família de carreira** para revisar perguntas, rubricas e fichas. Até lá, as 20 trilhas aparecem como não aprovadas no painel editorial.
 3. **Fontes ocupacionais.** O*NET, SFIA e NICE não puderam ser abertos na conferência das carreiras.
-4. **Decidir a licença** do repositório.
+4. **Licença do repositório:** o dono decidiu, em 24/12/2026, deixar sem licença por enquanto.

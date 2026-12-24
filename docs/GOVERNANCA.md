@@ -81,7 +81,7 @@ Se faltar um item, a carreira pode aparecer como "por onde começar" em uma fam�
 
 ## Decisões pendentes do dono
 
-- **Licença do repositório.** Sem um arquivo de licença, outras pessoas não têm permissão clara para reutilizar nada. A recomendação separa três partes, e a escolha é do dono:
+- **Licença do repositório.** Sem um arquivo de licença, outras pessoas não têm permissão clara para reutilizar nada. Em 24/12/2026, o dono decidiu deixar sem licença por enquanto. Se ele quiser abrir depois, a recomendação separa três partes:
   - **Código** (`js/`, `css/`, `testes/`, `ferramentas/`, `sw.js`, `index.html`): MIT. É curta, conhecida e deixa usar com crédito.
   - **Textos e curadoria nossos** (`dados/`, `docs/`): CC BY 4.0, que deixa reutilizar com crédito. Quem não quiser uso comercial por terceiros escolhe CC BY-NC-SA 4.0.
   - **De terceiros, fora das duas:** capas de vídeos e livros em `img/`, a fonte Hanken Grotesk, os cursos indicados e os números tirados do State of Data Brazil, que usa CC BY-NC-SA 4.0. O arquivo de licença precisa dizer isso.
