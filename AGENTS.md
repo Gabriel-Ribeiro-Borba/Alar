@@ -22,7 +22,7 @@ Os papéis estão em `.claude/agents/`: `pedagogia`, `curadoria`, `projetos`, `c
 - Endereços: `#a-` área, `#e-` etapa, `#p-` projeto, `#k-` assunto, `#c-` comparação de áreas, `#x-` desafio (`#x-fim` é o resultado). Os antigos `#t-` e `#d-` levam ao assunto e à etapa.
 - Passo novo em etapa que já existe leva `desde: "AAAA-MM-DD"`, para não reabrir a etapa de quem já concluiu.
 - Progresso colado passa por `aceita`, em `js/estado.js`. Chave ou formato novo precisa entrar lá.
-- **Voltar** (`#voltar`, no topo) leva à tela de onde a pessoa veio, no mesmo ponto da página, e nunca sai do site. Quem abriu um link direto sobe para a tela que contém aquela (`acima`, em `js/app.js`). Tela nova precisa abrir por endereço `#`. Troca que não é tela nova usa `ir(h, null, true)`.
+- **Voltar** (`#voltar`, só seta e palavra, acima do título e fora da barra do logo, a pedido do dono; repete no fim das telas longas) leva à tela de onde a pessoa veio, no mesmo ponto da página, e nunca sai do site. Quem abriu um link direto sobe para a tela que contém aquela (`acima`, em `js/app.js`). Tela nova precisa abrir por endereço `#`. Troca que não é tela nova usa `ir(h, null, true)`.
 - Refazer o teste de área apaga só `cfg:exp`. Nunca mexe no progresso nem na área.
 - Uma ação principal por tela. O dono já rejeitou excesso de carga e de informação.
 
