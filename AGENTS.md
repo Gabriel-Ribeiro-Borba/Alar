@@ -169,7 +169,7 @@ Diga o que testou e o que não testou.
 
 ## O que falta
 
-- [ ] Ligar as contas: criar o projeto no Supabase e preencher `dados/conta.js`, com SMTP próprio (`docs/CONTAS.md`). Antes de divulgar, decidir idade mínima e canal para pedidos sobre dados.
+- [ ] Terminar de ligar as contas no painel do Supabase: endereço do site, senha de 8 caracteres e SMTP próprio (a lista está em `docs/CONTAS.md`). Antes de divulgar, decidir idade mínima e canal para pedidos sobre dados.
 - [ ] Testar o tutor respondendo dentro do claude.ai na versão atual.
 - [ ] Aprofundar, com contagem de vagas: back-end, front-end, QA e IA. Suporte e análise de dados estão feitos.
 - [ ] Abrir e conferir o conteúdo dos 142 materiais com conferência pendente, a começar pelos obrigatórios. A lista está no painel editorial.

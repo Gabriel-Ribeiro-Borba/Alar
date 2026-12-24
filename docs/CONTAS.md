@@ -2,15 +2,26 @@
 
 A conta é opcional. Sem ela, o progresso fica no navegador. Com ela, fica em um banco PostgreSQL no [Supabase](https://supabase.com), e a pessoa continua em outro aparelho.
 
-Enquanto `dados/conta.js` estiver vazio, o site não mostra nada de login. O perfil e o progresso funcionam mesmo assim.
+Com `dados/conta.js` vazio, o site não mostra nada de login. O perfil e o progresso funcionam mesmo assim.
 
-## Ligar as contas
+## Situação
+
+- [x] Projeto `alar` criado em 24/12/2026, no plano grátis, em São Paulo.
+- [x] Tabelas e regras instaladas. `testes/banco.sql` passou no projeto real.
+- [x] `dados/conta.js` preenchido. Entrar, sincronizar, trocar senha, sair e excluir foram testados no projeto real. Falta testar o cadastro com o link do e-mail.
+- [ ] [Endereço do site](https://supabase.com/dashboard/project/swijzpxcixprwxxacdlw/auth/url-configuration) (passo 3). Sem ele, o link do e-mail abre um endereço errado.
+- [ ] [Senha de 8 caracteres](https://supabase.com/dashboard/project/swijzpxcixprwxxacdlw/auth/providers) (passo 4).
+- [ ] [Servidor de e-mail](https://supabase.com/dashboard/project/swijzpxcixprwxxacdlw/auth/smtp) (passo 5). Sem ele, só quem é da equipe do projeto consegue criar conta.
+
+O aviso do Supabase sobre `excluir_conta` é esperado: a função roda com permissão maior, mas só apaga a conta de quem a chama.
+
+## Ligar as contas do zero
 
 1. Crie um projeto no Supabase. Escolha a região de São Paulo e guarde a senha do banco em um lugar seu.
 2. Em **SQL Editor**, cole [`banco/esquema.sql`](../banco/esquema.sql) inteiro e rode.
 3. Em **Authentication, URL Configuration**, ponha `https://gabriel-ribeiro-borba.github.io/Alar/` em Site URL e também em Redirect URLs. Sem isso, os links de e-mail não voltam para o site.
 4. Em **Authentication**, nas opções de e-mail, deixe a confirmação ligada e a senha com no mínimo 8 caracteres.
-5. Configure um servidor de e-mail próprio (SMTP), também em **Authentication**. O que vem no Supabase serve só para teste: envia 2 mensagens por hora, e só para quem é da equipe do projeto. Sem esse passo, outras pessoas não conseguem confirmar a conta.
+5. Configure um servidor de e-mail próprio (SMTP), também em **Authentication**. O que vem no Supabase serve só para teste: envia pouquíssimas mensagens por hora, e [só para quem é da equipe do projeto](https://supabase.com/docs/guides/auth/auth-smtp). Sem esse passo, outras pessoas não conseguem confirmar a conta.
 6. Copie o endereço do projeto e a chave **publishable** para `dados/conta.js`.
 7. Crie uma conta de teste no site, marque um passo, entre em outro navegador e confira.
 
