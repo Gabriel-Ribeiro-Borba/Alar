@@ -13,8 +13,12 @@ const TIPO = { curso: "Curso", video: "Vídeo", pratica: "Prática", leitura: "L
 const meta = p => `${TIPO[p.t] || "Leitura"} em ${p.l === "pt" ? "português" : "inglês"}, ${p.c || "grátis"}${p.h ? `, cerca de ${hs(p.h)}` : ""}`;
 const todas = () => [...TODAS, ...TRILHAS];
 const seg = (nome, L, v) => `<nav class="seg abas" aria-label="${nome}">${L.map(([k, t]) => `<a href="#${k}" ${k === v ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
-// Preferências que valem para a página inteira: economia de dados e tema
-const leveza = () => { document.body.classList.toggle("leve", !!E.ler("cfg:leveza")); const t = E.ler("cfg:tema", ""); t ? document.documentElement.dataset.theme = t : delete document.documentElement.dataset.theme; };
+// Preferências que valem para a página inteira: economia de dados e tema. O botão do topo troca entre claro e escuro; seguir o aparelho fica em Ajustes.
+// No claude.ai, quem define o tema antes da escolha é o visualizador, em data-theme.
+let posto = false; const noite = matchMedia("(prefers-color-scheme:dark)"), escuro = () => (E.ler("cfg:tema") || document.documentElement.dataset.theme || (noite.matches ? "dark" : "light")) === "dark";
+const leveza = () => { document.body.classList.toggle("leve", !!E.ler("cfg:leveza")); const t = E.ler("cfg:tema", ""); const r = document.documentElement; if (t) r.dataset.theme = t; else if (posto) delete r.dataset.theme; posto = !!t; const b = $("#tema"), n = escuro() ? "Mudar para o tema claro" : "Mudar para o tema escuro"; b.setAttribute("aria-label", n); b.title = n; };
+$("#tema").onclick = () => { E.gravar("cfg:tema", escuro() ? "light" : "dark", true); leveza(); const s = $("#aj-tema"); if (s) s.value = E.ler("cfg:tema"); };
+noite.addEventListener("change", () => leveza());
 
 // ---------- sessões de estudo ----------
 const sessoes = () => E.chaves("ses:").map(k => ({ k, ...E.ler(k) })).sort((a, b) => b.i - a.i);
@@ -368,9 +372,9 @@ function vHoras() {
 
 // ---------- rotas ----------
 let irPara = null;
-window.UI = { aviso, foto, ir, fixa: h => fixa(h), linhaEtapa, linhaP, meta, fora, hs, semanas, leveza, abas: seg, abasDiario: abas };
-const V = { areas: () => Areas.vAreas(), inicio: vInicio, vaga: vVaga, horas: vHoras, projetos: vProjetos, linkedin: vLinkedin, biblioteca: vBiblioteca, mercado: vMercado, diario: vDiario, competencias: Guia.vAssuntos, comecar: Guia.vComecar, nivelar: Guia.vNivelar, portfolio: Portfolio.vPortfolio, comparar: Carreira.vComparar, entrevista: Carreira.vEntrevista, curriculo: Carreira.vCurriculo, sobre: Confianca.vSobre, ajustes: Confianca.vAjustes, editorial: Confianca.vEditorial };
-const PAI = { horas: "diario", ajustes: "diario", portfolio: "projetos", comparar: "vaga", entrevista: "vaga", curriculo: "vaga" }, TIT = { inicio: "Trilha", areas: "Áreas", comecar: "Ponto de partida", nivelar: "O que você já sabe", portfolio: "Meu portfólio", comparar: "Comparar com uma vaga", entrevista: "Entrevista", curriculo: "Currículo", sobre: "Sobre", ajustes: "Ajustes", editorial: "Painel editorial", horas: "Horas complementares", mercado: "Mercado" };
+window.UI = { refaz: () => rota(true), aviso, foto, ir, fixa: h => fixa(h), linhaEtapa, linhaP, meta, fora, hs, semanas, leveza, abas: seg, abasDiario: abas };
+const V = { areas: () => Areas.vAreas(), inicio: vInicio, vaga: vVaga, horas: vHoras, projetos: vProjetos, linkedin: vLinkedin, biblioteca: vBiblioteca, mercado: vMercado, diario: vDiario, competencias: Guia.vAssuntos, comecar: Guia.vComecar, nivelar: Guia.vNivelar, portfolio: Portfolio.vPortfolio, comparar: Carreira.vComparar, entrevista: Carreira.vEntrevista, curriculo: Carreira.vCurriculo, sobre: Confianca.vSobre, ajustes: Confianca.vAjustes, editorial: Confianca.vEditorial, perfil: Perfil.vPerfil, entrar: Perfil.vEntrar, "criar-conta": Perfil.vCriar, recuperar: Perfil.vRecuperar, "nova-senha": Perfil.vNova };
+const PAI = { horas: "diario", ajustes: "diario", portfolio: "projetos", comparar: "vaga", entrevista: "vaga", curriculo: "vaga", "criar-conta": "entrar", recuperar: "entrar", "nova-senha": "perfil" }, TIT = { perfil: "Perfil", entrar: "Entrar", "criar-conta": "Criar conta", recuperar: "Recuperar a senha", "nova-senha": "Senha nova", inicio: "Trilha", areas: "Áreas", comecar: "Ponto de partida", nivelar: "O que você já sabe", portfolio: "Meu portfólio", comparar: "Comparar com uma vaga", entrevista: "Entrevista", curriculo: "Currículo", sobre: "Sobre", ajustes: "Ajustes", editorial: "Painel editorial", horas: "Horas complementares", mercado: "Mercado" };
 // noLugar: a tela nova ocupa o lugar da atual, e "voltar" não passa de novo por ela
 function ir(h, sec, noLugar) { if (sec?.startsWith("i-proj-")) { h = "p-" + sec.slice(7); sec = null; } irPara = sec || null; if (noLugar) { fixa(h); queueMicrotask(() => { troca(() => rota()); tela.focus({ preventScroll: true }); }); } else if (location.hash === "#" + h) troca(() => rota()); else location.hash = h; }
 // ---------- voltar ----------
@@ -422,7 +426,9 @@ function ondeEstou(c, h) {
 function rota(manter) {
   // Endereços de quando havia treino (#t-) e diagnóstico (#d-): levam ao assunto e à etapa
   if (/^#[td]-/.test(location.hash)) return location.replace(location.hash.replace("#t-", "#k-").replace("#d-", "#e-"));
-  const h = location.hash.slice(1) || "inicio", y = scrollY, antes = situa(); Tutor.contexto(null);
+  // Link do e-mail de confirmação ou de senha: traz o acesso no endereço
+  if (Conta.ehLink(location.hash.slice(1))) { Perfil.chegada(location.hash.slice(1)).then(() => rota()); return; }
+  const h = location.hash.slice(1) || "inicio", y = scrollY, antes = situa(); Perfil.topo(); Tutor.contexto(null);
   const id = Areas.escolhida(), et = h.startsWith("e-"), ar = h.startsWith("a-"), pr = h.startsWith("p-"), co = h.startsWith("k-"), cp = h.startsWith("c-"), ex = h === "experimente" || h.startsWith("x-"), livre = ar || cp || ex || ["areas", "mercado", "sobre", "editorial"].includes(h) || h === "ajustes" && !id, base = livre || h === "comecar" || h === "nivelar" ? "" : PAI[h] || (pr ? "projetos" : co ? "competencias" : V[h] ? h : "inicio");
   const ctx = contexto(h); if (Z.area?.id !== ctx.id) Z.usar(ctx.id); if (E.modo === "nuvem" || !window.claude?.use) ETAPAS.forEach(P.confere); // quem já tinha terminado antes ganha a data da conclusão
   const falta = !id && !Areas.visita() && PEDE.includes(h);
@@ -430,7 +436,7 @@ function rota(manter) {
   const at = $("#area"); at.hidden = $("#nav").hidden = !id; if (id) at.innerHTML = `<span>${esc(AREAS.find(a => a.id === id).nome)}</span>`; document.body.classList.toggle("sem-area", !id);
   if (falta || !id && h === "inicio") Areas.vAreas(falta ? h : ""); else if (et) vEtapa(h.slice(2)); else if (pr) vProjeto(h.slice(2)); else if (ar) Areas.vArea(h.slice(2)); else if (cp) Areas.vComparar(h.slice(2)); else if (ex) Exp.vExperimente(h.startsWith("x-") ? h.slice(2) : null); else if (co) Guia.vAssunto(h.slice(2)); else (V[h] || V.inicio)();
   if (!falta) { const o = ondeEstou(ctx, h); if (o) { tela.insertAdjacentHTML("afterbegin", o); const b = $("[data-adota]", tela); if (b) b.onclick = () => Areas.adotar(b.dataset.adota); } }
-  if (E.modo === "erro") tela.insertAdjacentHTML("afterbegin", '<p class="alerta">Não consegui salvar na sua conta. Seu progresso está guardado neste navegador e será enviado quando você recarregar a página.</p>');
+  if (E.modo === "erro") tela.insertAdjacentHTML("afterbegin", `<p class="alerta">Não consegui salvar na sua conta. Seu progresso está guardado neste navegador e será enviado quando ${Conta.eu ? "a conexão voltar" : "você recarregar a página"}.</p>`);
   // O segundo Voltar fica no fim das telas longas, para ninguém precisar subir tudo de novo
   const [alto, fim] = $$(".volta"); alto.hidden = pos < 1 && !acima(h); fim.hidden = alto.hidden || tela.offsetHeight < innerHeight * 1.8; relogio(); document.title = `${et ? Z.etapa[h.slice(2)]?.nome || "Trilha" : pr ? Z.projeto[h.slice(2)]?.titulo || "Projetos" : ar ? AREAS.find(a => a.id === h.slice(2))?.nome || "Áreas" : cp ? "Comparar áreas" : ex ? "Experimente" : co ? D.comp(h.slice(2))?.n || "Assuntos" : TIT[h] || NAV.find(x => x[0] === h)?.[1] || "Trilha"} | Alar`;
   if (manter === true) return scrollTo(0, y);

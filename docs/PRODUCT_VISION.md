@@ -49,4 +49,4 @@ Hoje não dá para calcular isso, porque a Alar não coleta uso. É uma escolha.
 
 ## O que fica para depois
 
-Conta e login, comunidade, revisão entre estudantes dentro da plataforma, publicação automática em redes, análise automática de repositórios e áreas novas. Antes disso vem melhorar as áreas que já existem.
+Comunidade, revisão entre estudantes dentro da plataforma, publicação automática em redes, análise automática de repositórios e áreas novas. Antes disso vem melhorar as áreas que já existem.

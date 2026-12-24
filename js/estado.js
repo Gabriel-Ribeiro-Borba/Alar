@@ -37,24 +37,26 @@ function recebe(k, x) {
 const espera = ms => new Promise(r => setTimeout(r, ms));
 async function envia() {
   if (!col || !pronto || ocupado) return;
-  ocupado = true;
-  while (sujos.size) {
+  ocupado = true; const c = col; // se a conta mudar no meio do envio, este para
+  while (sujos.size && col === c) {
     const d = [...sujos][0], k = {};
     sujos.delete(d);
     for (const c in M) if (docDe(c) === d) k[c] = M[c];
-    try { await col.doc(d).set({ k }); }
+    try { await c.doc(d).set({ k }); }
     catch (e) {
+      if (col !== c) break;
       if (e?.code === "unavailable" || e?.code === "resource_exhausted") {
         await espera(1500 + Math.random() * 1500);
-        try { await col.doc(d).set({ k }); continue; } catch { /* cai no aviso abaixo */ }
+        try { await c.doc(d).set({ k }); continue; } catch { if (col !== c) break; /* senão, cai no aviso abaixo */ }
       }
       col = null; modo = "erro"; avisa();
       break;
     }
   }
-  ocupado = false;
+  ocupado = false; if (col && col !== c && sujos.size) agenda();
 }
 const agenda = () => { clearTimeout(relogio); relogio = setTimeout(envia, 700); };
+const limpa = () => { for (const k in M) delete M[k]; sujos.clear(); clearTimeout(relogio); try { localStorage.removeItem(LOCAL); } catch { /* nada guardado */ } };
 const avisa = remoto => ouvintes.forEach(f => f(remoto));
 
 window.E = {
@@ -77,22 +79,37 @@ window.E = {
     for (const [k, x] of Object.entries(d.k)) if (x && num(x.t) && x.t <= Date.now() + 864e5 && aceita(k, x.v) && recebe(k, x)) { sujos.add(docDe(k)); n++; }
     guardaLocal(); agenda(); avisa(false); return n;
   },
+  aceita, limpa,
+  // ---- troca de conta neste navegador, usada por js/conta.js ----
+  // Existe algo feito ou escrito aqui, além das preferências?
+  tem: () => Object.keys(M).some(k => !k.startsWith("cfg:") && M[k].v),
+  // Preferência de quem ainda não tinha conta só vale se a conta não tiver uma
+  cede() { for (const k in M) if (k.startsWith("cfg:")) M[k].t = 1; guardaLocal(); },
+  // Põe o progresso de lado, com um nome, e deixa o navegador vazio. Se não couber, dá erro antes de limpar.
+  guarda(nome) { if (Object.keys(M).length) localStorage.setItem(`${LOCAL}:${nome}`, JSON.stringify(M)); limpa(); },
+  devolve(nome) { const c = `${LOCAL}:${nome}`; try { for (const [k, x] of Object.entries(JSON.parse(localStorage.getItem(c) || "{}"))) recebe(k, x); guardaLocal(); localStorage.removeItem(c); } catch { /* cópia ilegível: fica onde está */ } },
+  desligar() { para?.(); para = col = null; pronto = false; modo = "local"; clearTimeout(relogio); },
+  // Envia o que falta agora. Só devolve true se tudo chegou à conta
+  async enviado() { clearTimeout(relogio); while (ocupado) await espera(60); await envia(); return !!col && pronto && !sujos.size; },
   // Apaga tudo o que a pessoa guardou, aqui e na conta, sem volta
   async apagarTudo() {
-    const c = col, limpa = () => { for (const k in M) delete M[k]; sujos.clear(); clearTimeout(relogio); try { localStorage.removeItem(LOCAL); } catch { /* nada guardado */ } };
+    const c = col;
     para?.(); col = null; pronto = false; limpa(); // para de ouvir antes, senão a conta devolve o que ainda não foi apagado
     if (c) { const s = await c.get(); for (const d of s.docs) await c.doc(d.id).delete(); } limpa();
+    if (!c) for (const k of Object.keys(localStorage)) if (k.startsWith(LOCAL + ":")) localStorage.removeItem(k);
   },
   quantos: () => Object.keys(M).length,
   hoje: (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`,
   marcaDia() { const k = "dia:" + E.hoje(); E.gravar(k, (E.ler(k) || 0) + 1, true); },
   async ligar() {
-    const c = window.claude;
-    if (!c?.use) return;
-    const [db, user] = await Promise.all([c.use("db"), c.use("user")]);
-    const id = await user?.id?.();
-    if (!db || !id) return;
-    col = db.collection("data/users/" + id);
+    const c = window.claude; let novo;
+    if (c?.use) {
+      const [db, user] = await Promise.all([c.use("db"), c.use("user")]);
+      const id = await user?.id?.();
+      if (!db || !id) return;
+      novo = db.collection("data/users/" + id);
+    } else if (!(novo = window.Conta?.banco())) return;
+    E.desligar(); col = novo;
     para = col.onSnapshot(s => {
       let mudou = false;
       const visto = {};
@@ -104,7 +121,8 @@ window.E = {
       if (mudou) guardaLocal(); if (pronto && sujos.size) agenda();
       if (!s.metadata.fromCache && !pronto) {
         pronto = true; modo = "nuvem"; mudou = true;
-        for (const k in M) if (!(visto[k] >= M[k].t)) sujos.add(docDe(k));
+        for (const k in M) if (M[k].t === 1) M[k].t = Date.now(); // preferência que a conta não tinha: a partir de agora é dela
+        guardaLocal(); for (const k in M) if (!(visto[k] >= M[k].t)) sujos.add(docDe(k));
         agenda();
       }
       if (mudou) avisa(true);

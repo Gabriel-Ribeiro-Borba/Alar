@@ -62,10 +62,10 @@ Quem muda uma situação para feito diz no pull request como testou. `T` quer di
 
 | Id | Requisito | Critério de aceitação | Como testar | Situação |
 |---|---|---|---|---|
-| C1 | Progresso com a pessoa | Sem conta no site público; dá para copiar e levar a outro navegador | N: exportar, limpar e importar | feito |
+| C1 | Progresso com a pessoa | Conta opcional; dá para copiar e levar a outro navegador | N: exportar, limpar e importar | feito |
 | C2 | Nenhum pedido a terceiros sem ação da pessoa | Ao abrir o site, só há pedidos ao próprio endereço | N: aba de rede com o cache limpo | feito |
 | C3 | Página de confiança | Diz o que é guardado, onde, como apagar, como os materiais são escolhidos e os limites | N: fazer o que ela diz e conferir | feito |
 | C4 | Tutor opcional | Tudo funciona sem ele; no site público, a pergunta e o contexto só vão ao Claude quando a pessoa clica | N: percorrer a trilha sem abrir o tutor e olhar a aba de rede | feito |
 | C5 | Acessibilidade WCAG 2.2, nível AA | Teclado, foco, contraste, leitor de tela, zoom de 200% e 360 px sem rolagem lateral | Roteiro manual em celular e computador | parcial: conferida por ferramenta e teclado em 24/12/2026, falta leitor de tela com pessoa que usa |
 | C6 | Testes a cada mudança | O teste de dados roda em push e pull request | Ver a aba Actions | feito |
-| C8 | Conta e servidor | Só com os sinais de [`ARCHITECTURE.md`](ARCHITECTURE.md) | | plano |
+| C8 | Conta opcional | Criar, confirmar, entrar, sair, recuperar e excluir; o progresso de duas pessoas não se mistura; tudo funciona sem conta | `node testes/conta.mjs` e `testes/banco.sql` | parcial: falta criar o projeto no Supabase ([`CONTAS.md`](CONTAS.md)) |

@@ -18,21 +18,23 @@ As regras de assunto, projeto e próximo passo ficam em `js/dominio.js`. As tela
 
 | Assunto | Decisão |
 |---|---|
-| Progresso | Fica no `localStorage`. Na versão publicada como artefato no claude.ai, fica na conta da pessoa |
+| Progresso | Fica no `localStorage`. Quem cria conta também o guarda em um PostgreSQL no Supabase ([`CONTAS.md`](CONTAS.md)). Na versão publicada como artefato no claude.ai, fica na conta da pessoa |
 | Regras | Progresso e conclusão são código que dá para testar. A IA não decide |
 | Tutor | No site público, abre uma conversa no Claude quando a pessoa clica. No claude.ai, responde na página |
 | Conteúdo | Muda por pull request. O histórico é o do Git |
 | Automação | Testes em cada envio e links toda segunda. Gera fila, não muda conteúdo |
-| Pedidos externos | Nenhum ao abrir a página: a fonte vem do próprio repositório. A conferência de repositório consulta a API pública do GitHub só quando a pessoa clica. |
+| Pedidos externos | Nenhum ao abrir a página sem conta: a fonte vem do próprio repositório. Com a conta aberta, a página fala com o Supabase. A conferência de repositório consulta a API pública do GitHub só quando a pessoa clica. |
 
-## Por que ainda não há servidor
+## Por que não há servidor próprio
+
+Em 24/12/2026 o dono pediu login com banco de dados, antes dos sinais abaixo. A saída foi um serviço pronto, com a conta opcional. Os motivos seguem valendo para um servidor nosso, e o que está em "LGPD" passou a ser necessário.
 
 - O que a Alar faz hoje cabe no navegador.
-- Sem conta, não há senha para vazar nem base de dados pessoais para proteger.
+- Quem não cria conta não tem nada guardado fora do próprio navegador.
 - A hospedagem não tem custo, e isso sustenta a promessa de ser grátis.
 - Um servidor pede alguém para cuidar de atualização, cópia de segurança, incidente e pedido de titular. Hoje não há essa equipe.
 
-O preço disso: limpar o navegador apaga o progresso de quem não guardou uma cópia, não há sincronização automática no site público, e não sabemos como as pessoas usam.
+O preço disso: limpar o navegador apaga o progresso de quem não tem conta nem cópia, e não sabemos como as pessoas usam.
 
 ## Sinais que justificariam um servidor
 
