@@ -1,6 +1,6 @@
 # Piloto com estudantes
 
-Objetivo: ver se uma pessoa sozinha entende o que fazer, começa e consegue mostrar o que aprendeu. São 5 a 8 pessoas, uma área e quatro semanas. Isso revela problemas de uso, mas não prova resultado de carreira.
+Objetivo: ver se uma pessoa sozinha entende o que fazer, começa e consegue mostrar o que aprendeu. São 5 a 8 pessoas. A primeira sessão mostra problemas de uso; as quatro semanas, se a pessoa continua. Isso revela problemas de uso, mas não prova resultado de carreira.
 
 ## Quem convidar
 
@@ -20,16 +20,23 @@ Escolha a área com mais interesse real no grupo.
 - Use P1, P2 e assim por diante. Nome, contato e gravação não entram no repositório nem em issues.
 - Teste você o roteiro inteiro.
 
-## Sessão 1, uma hora
+## Sessão 1, 50 minutos
+
+Esta sessão já vale sozinha. As quatro semanas são opcionais, para quem quiser continuar.
+
+De preferência, use o aparelho da pessoa, em janela normal. Em janela anônima, fechar a janela apaga o progresso: na última tarefa, feche só a aba.
 
 Peça para pensar em voz alta. Leia a tarefa e fique em silêncio.
 
-1. "Você quer trabalhar com tecnologia. Veja se este site ajuda."
-2. "Escolha uma área e me diga o que essa pessoa faz no trabalho."
-3. "Descubra por onde começar, considerando o que você já sabe."
-4. "Faça a primeira coisa que o site pede, por dez minutos."
-5. "Encontre um projeto e diga quando ele estaria pronto."
-6. "Feche tudo e volte amanhã. Como você continua de onde parou?"
+1. "Você está pensando em trabalhar com tecnologia. Olhe esta página e me diga para que ela serve."
+2. "Escolha uma área que te interesse e me conte o que essa pessoa faz no trabalho."
+3. "Comece a trilha. Qual é a primeira coisa que você faria hoje, e por quê?"
+4. "Imagine que você já sabe a primeira etapa. Descubra se dá para não repetir tudo."
+5. "Abra o treino de um assunto e responda. Depois me diga: o que mudou no seu progresso?"
+6. "Encontre o primeiro projeto e me diga quando ele estaria pronto."
+7. "Feche tudo. Agora abra de novo e continue de onde parou."
+
+Marque cada uma como sem ajuda, com ajuda ou não conseguiu.
 
 ### O que observar sem explicar
 
@@ -42,7 +49,7 @@ Peça para pensar em voz alta. Leia a tarefa e fique em silêncio.
 
 Se pedir ajuda, responda: "O que você faria se eu não estivesse aqui?" Ajude depois de dois minutos e anote como falha.
 
-## Quatro semanas
+## Quatro semanas, para quem quiser
 
 A pessoa estuda no ritmo dela. Uma mensagem por semana: "O que você fez, e onde travou?" Sem cobrança.
 
