@@ -24,7 +24,7 @@ function porFora(el, pedido) {
 
 const base = () => {
   const p = P.atual(), t = P.soma(ETAPAS.filter(e => !e.opcional));
-  return `Contexto: a pessoa estuda na plataforma Alar para ir do zero a engenheiro(a) de IA. Mora no Brasil. ${E.ler("cfg:sobre") ? `Ela escreveu sobre si: "${E.ler("cfg:sobre")}".` : "Não suponha formação nem experiência: pergunte se precisar."} Etapa atual: ${p ? p.nome : "todas concluídas"} (${Math.round(t.feitas)} de ${t.total} horas do roteiro). Responda em português do Brasil, salvo no modo de inglês. Seja breve: até 180 palavras, a não ser que peçam mais. Formato: Markdown simples, sem títulos.`;
+  return `Contexto: a pessoa estuda na plataforma Alar para ir do zero a engenheiro(a) de IA. Mora no Brasil. ${E.ler("cfg:sobre") ? `Ela escreveu sobre si: "${E.ler("cfg:sobre")}".` : "Não suponha formação nem experiência: pergunte se precisar."} ${R.ativa() ? `Prioridade agora: conseguir estágio ou vaga júnior em dados até ${R.meta()}, estudando ${R.horas()} horas por semana. ` : ""}Inglês: degrau ${E.ler("cfg:en", 0) + 1} de 5 (${ESCADA[E.ler("cfg:en", 0)].nome}); indique material em português, a não ser que ela peça outro. Etapa atual: ${p ? p.nome : "todas concluídas"} (${Math.round(t.feitas)} de ${t.total} horas do roteiro). Responda em português do Brasil, salvo no modo de inglês. Seja breve: até 180 palavras, a não ser que peçam mais. Formato: Markdown simples, sem títulos.`;
 };
 
 function desenha() {

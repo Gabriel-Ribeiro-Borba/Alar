@@ -1,7 +1,7 @@
 // Confere os dados do roteiro: ids únicos, campos preenchidos, imagens presentes e projetos ligados a etapas que existem.
 import fs from "node:fs"; import vm from "node:vm";
 const raiz = new URL("..", import.meta.url).pathname, w = {}; w.window = w; vm.createContext(w);
-for (const f of ["dados/etapas.js", "dados/perguntas.js", "js/conteudo.js"]) vm.runInContext(fs.readFileSync(raiz + f, "utf8"), w);
+for (const f of ["dados/etapas.js", "dados/perguntas.js", "dados/rota.js", "js/conteudo.js"]) vm.runInContext(fs.readFileSync(raiz + f, "utf8"), w);
 const erros = [], exige = (c, m) => c || erros.push(m), lista = w.Z.ler(fs.readFileSync(raiz + "dados/projetos.md", "utf8"));
 const etapas = [...w.ETAPAS, ...w.TRILHAS], ids = new Set(), usadas = new Set(), usados = new Set(), unico = id => { exige(!ids.has(id), "id repetido: " + id); ids.add(id); };
 let itens = 0;
@@ -34,6 +34,11 @@ for (const id of partes) exige(lista.some(p => p.tipo === "projeto" && p.id === 
 for (const id of [...w.MARCO.precisa, w.MARCO.tarefa]) exige(lista.some(p => p.tipo === "projeto" && p.id === id), "marco: projeto " + id);
 exige(w.ETAPAS.some(e => e.id === w.MARCO.depois), "marco: etapa");
 for (const p of lista) if (p.tipo === "post") exige(/\[[^\]]*\]/.test(p.texto), p.id + ": post sem espaço [ ] para o caso real");
+const itensRota = w.ROTA.flatMap(b => b.itens.flatMap(x => x.split("|")));
+for (const x of itensRota) { const id = x.slice(x.indexOf(":") + 1); exige(x.startsWith("proj:") ? lista.some(p => p.tipo === "projeto" && p.id === id) : x.startsWith("passo:") && etapas.some(e => [...e.passos, ...(e.opcoes || [])].some(p => `${e.id}/${p.id}` === id)), "plano da vaga: item " + x); }
+exige(w.ESCADA.length === 5 && w.ESCADA.every((d, i) => d.dias.length === 5 && d.agora && (i === 4 || d.subir.length)), "escada de inglês");
+for (const c of w.CERTIFICADOS) exige(c.n && c.i && c.h > 0 && /^https:/.test(c.u) && (!c.rota || w.ROTA.some(b => b.id === c.rota)), "certificado " + c.n);
+for (const e of w.ETAPAS) for (const o of e.opcoes || []) if (o.sub) exige(e.opcoes.filter(x => x.sub === o.sub).length === 1, `${e.id}: duas alternativas para ${o.sub}`);
 for (const f of fs.readdirSync(raiz + "img/v")) exige(usadas.has(f), "imagem sem uso: " + f);
 console.log(`${w.ETAPAS.length} etapas, ${w.TRILHAS.length} trilhas, ${itens} cursos, vídeos e práticas, ${Object.keys(w.LIVROS).length} livros, ${w.PORTFOLIO.length} projetos de portfólio em ${partes.length} partes, ${lista.filter(p => p.tipo === "projeto").length - partes.length} exercícios, ${lista.filter(p => p.tipo === "post").length} posts`);
 console.log(erros.length ? erros.join("\n") : "Tudo certo."); process.exit(erros.length ? 1 : 0);

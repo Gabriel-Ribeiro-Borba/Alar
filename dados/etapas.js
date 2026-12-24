@@ -29,7 +29,11 @@ window.ETAPAS = [
     { id: "janvi", t: "video", n: "De engenheira de software a engenheira de IA", a: "Janvi Kalra, hoje na OpenAI", l: "en", c: "grátis", h: 1.5, u: yt("3E_jDJST69s"), y: "3E_jDJST69s", f: "Anote o que ela construiu e como ela lidou com processos em 46 empresas.", p: "Um relato real, com erros e estratégia. Ela aprendeu sozinha, construindo.", q: GUIA }
   ],
   opcoes: [
-    { id: "ng-carreira", t: "video", n: "Career Advice in AI, aula de Stanford", a: "CS230, Andrew Ng e convidado", l: "en", c: "grátis", h: 2, u: yt("AuZoDsNmG_s"), y: "AuZoDsNmG_s", p: "Conselhos de carreira dados aos alunos de Stanford no fim de 2025." }
+    { id: "ng-carreira", t: "video", n: "Career Advice in AI, aula de Stanford", a: "CS230, Andrew Ng e convidado", l: "en", c: "grátis", h: 2, u: yt("AuZoDsNmG_s"), y: "AuZoDsNmG_s", p: "Conselhos de carreira dados aos alunos de Stanford no fim de 2025." },
+    { id: "cev-llm", sub: "3b1b-breve", t: "video", n: "LLM: a tecnologia por trás da IA textual", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 0.4, u: yt("dqTZCknuctk"), y: "dqTZCknuctk", g: "pt", f: "Assista antes de tudo.", p: "Dezoito minutos que dão a ideia central, em português." },
+    { id: "asimov-llm", sub: "karpathy-deep", t: "video", n: "Por dentro das LLMs como ChatGPT", a: "Asimov Academy", l: "pt", c: "grátis", h: 2.5, u: yt("CVXsLyRC1bY"), y: "CVXsLyRC1bY", g: "pt", f: "Assista em duas partes. Anote o que não entendeu e siga.", p: "Como um modelo nasce e responde, em uma aula de 74 minutos." },
+    { id: "anwar-carreira", sub: "chip-pragmatic", t: "video", n: "Como se tornar um engenheiro de IA em 2027", a: "Anwar Hermuche", l: "pt", c: "grátis", h: 1, u: yt("xBTz8wH6bIg"), y: "xBTz8wH6bIg", g: "pt", f: "Compare o plano dele com este roteiro.", p: "A profissão vista por quem trabalha com isso no Brasil." },
+    { id: "letis", sub: "janvi", t: "video", n: "Como consegui minha primeira vaga como cientista de dados", a: "Letis Pires", l: "pt", c: "grátis", h: 0.4, u: yt("paCu8mDxC1A"), y: "paCu8mDxC1A", g: "pt", f: "Anote o que ela fez antes de conseguir a vaga.", p: "Um relato brasileiro e recente de entrada na área." }
   ],
   leituras: [
     { id: "skill", n: "Como a IA afeta quem está aprendendo a programar", a: "Anthropic, 2026", l: "en", u: "https://www.anthropic.com/research/AI-assistance-coding-skills", p: "Experimento com 52 devs: quem só pediu código pronto aprendeu menos." },
@@ -47,7 +51,8 @@ window.ETAPAS = [
   ],
   opcoes: [
     { id: "guanabara", sub: "cs50p", f: "Os três Mundos, na ordem. Faça todos os desafios antes da correção.", m: [["Mundo 1", yt("", "PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6")], ["Mundo 2", yt("", "PLHz_AreHm4dk_nZHmxxf_J0WRAqy5Czye")], ["Mundo 3", yt("", "PLHz_AreHm4dksnH2jVTIVNviIMBVYyFnH")]], t: "curso", n: "Curso de Python 3, Mundos 1 a 3", a: "Gustavo Guanabara, Curso em Vídeo", l: "pt", c: "grátis", h: 45, u: yt("", "PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6"), y: "nJkVHusJp6E", g: "pt", p: "O caminho em português no lugar do CS50P. Faça todos os desafios antes de ver a correção." },
-    { id: "ng-python", t: "curso", n: "AI Python for Beginners", a: "Andrew Ng, DeepLearning.AI", l: "en", c: "vídeos grátis", h: 10, u: "https://www.deeplearning.ai/courses/ai-python-for-beginners", y: "SA7S050n58s", p: "Mais leve, se o CS50P assustar no começo." }
+    { id: "ng-python", t: "curso", n: "AI Python for Beginners", a: "Andrew Ng, DeepLearning.AI", l: "en", c: "vídeos grátis", h: 10, u: "https://www.deeplearning.ai/courses/ai-python-for-beginners", y: "SA7S050n58s", p: "Mais leve, se o CS50P assustar no começo." },
+    { id: "enap-python", t: "curso", n: "Aprendendo com Python", a: "ENAP, Escola Virtual de Governo", l: "pt", c: "grátis", h: 20, u: "https://www.escolavirtual.gov.br/curso/629", g: "pt", f: "Digite todos os exemplos. Guarde o certificado para as horas complementares.", p: "Mais curto que os outros, em português e com certificado gratuito de 20 horas. É o indicado no plano da vaga." }
   ],
   leituras: [ { id: "tutorial-py", n: "Tutorial oficial do Python", a: "python.org", l: "pt", u: "https://docs.python.org/pt-br/3/tutorial/", p: "Acostume-se cedo a ler documentação." } ],
   livros: ["pense:Acompanhe o curso com ele. É gratuito e em português.", "automate:Para praticar automatizando tarefas suas."],
@@ -63,7 +68,7 @@ window.ETAPAS = [
   ],
   opcoes: [
     { id: "cs50x", t: "curso", n: "CS50x 2026: Introduction to Computer Science", a: "David Malan, Harvard", l: "en", c: "grátis", h: 90, u: "https://cs50.harvard.edu/x/", y: "gmuTjeQUbTM", g: "fundo", p: "Se quiser base sólida em computação: memória, algoritmos, C e SQL. Vale muito para quem tem um ano de faculdade.", q: ["1,8 milhão de visualizações em dez meses", yt("gmuTjeQUbTM")] },
-    { id: "kipper-git", t: "video", n: "Aprenda Git e GitHub do zero", a: "Fernanda Kipper", l: "pt", c: "grátis", h: 1.5, u: yt("pyM5QLS2h6M"), y: "pyM5QLS2h6M", g: "pt", p: "Direto ao ponto, em português." }
+    { id: "kipper-git", sub: "missing", f: "Digite cada comando. O Missing Semester fica para quando seu inglês permitir.", t: "video", n: "Aprenda Git e GitHub do zero", a: "Fernanda Kipper", l: "pt", c: "grátis", h: 1.5, u: yt("pyM5QLS2h6M"), y: "pyM5QLS2h6M", g: "pt", p: "Direto ao ponto, em português." }
   ],
   livros: ["progit:Capítulos 1 a 3 e 6. Tradução oficial gratuita."],
   pronto: ["Crio uma branch, abro um PR e resolvo um conflito sem ajuda.", "Meus projetos têm histórico com mensagens claras.", "Nenhuma senha ou chave minha está no GitHub."] },
@@ -78,7 +83,10 @@ window.ETAPAS = [
   ],
   opcoes: [
     { id: "teo-sql", sub: "cs50sql", f: "As trinta aulas, digitando junto.", t: "curso", n: "Aprenda SQL", a: "Téo Me Why", l: "pt", c: "grátis", h: 25, u: yt("", "PLvlkVRRKOYFRo651oD0JptVqfQGDvMi3j"), y: "VmkJG8awKqM", g: "pt", p: "Trinta aulas em português, de quem trabalha com dados. Substitui o CS50 SQL." },
-    { id: "pgex", t: "pratica", n: "PostgreSQL Exercises", a: "pgexercises.com", l: "en", c: "grátis", h: 8, u: "https://pgexercises.com/", g: "fundo", p: "Consultas de nível de entrevista, com explicação." }
+    { id: "pgex", t: "pratica", n: "PostgreSQL Exercises", a: "pgexercises.com", l: "en", c: "grátis", h: 8, u: "https://pgexercises.com/", g: "fundo", p: "Consultas de nível de entrevista, com explicação." },
+    { id: "excel-hashtag", t: "video", n: "Curso de Excel: saia do zero em 2 horas", a: "Hashtag Treinamentos", l: "pt", c: "grátis", h: 4, u: yt("xrXYpn-wqIk"), y: "xrXYpn-wqIk", g: "pt", f: "Faça junto. Depois refaça sozinho uma tabela dinâmica e um PROCV ou PROCX.", p: "Planilha aparece em quase todo estágio de dados." },
+    { id: "powerbi-hashtag", t: "video", n: "Curso básico de Power BI 2026", a: "Hashtag Treinamentos", l: "pt", c: "grátis", h: 5, u: yt("7cUrsltJbEI"), y: "7cUrsltJbEI", g: "pt", f: "Monte o painel junto com a aula. Precisa de Windows; sem ele, use o Looker Studio.", p: "A ferramenta de painéis mais usada por quem começa na área no Brasil." },
+    { id: "pandas-hashtag", sub: "kaggle-pandas", t: "video", n: "Tudo de pandas para Python", a: "Hashtag Programação", l: "pt", c: "grátis", h: 5, u: yt("TMfMkgLkeBQ"), y: "TMfMkgLkeBQ", g: "pt", f: "Digite junto e repita com uma planilha sua.", p: "Duas horas e meia que cobrem o que se usa todo dia." }
   ],
   livros: ["mckinney:Capítulos 5 a 10, quando precisar de profundidade em pandas."],
   pronto: ["Escrevo JOIN, GROUP BY e subconsulta sem consultar.", "Sei quando criar um índice.", "Respondi a uma pergunta real com dados públicos."] },
@@ -92,7 +100,9 @@ window.ETAPAS = [
     { id: "pydantic", t: "leitura", n: "Pydantic: Models e Fields", a: "Documentação oficial", l: "en", c: "grátis", h: 3, u: "https://docs.pydantic.dev/latest/concepts/models/", f: "Leia e reescreva um projeto antigo usando modelos validados.", p: "É a peça que garante respostas no formato certo quando você trabalha com LLMs." }
   ],
   opcoes: [
-    { id: "neetcode-py", t: "video", n: "Python for Coding Interviews", a: "NeetCode", l: "en", c: "grátis", h: 1, u: yt("0K_eZGS5NsU"), y: "0K_eZGS5NsU", p: "Tudo de Python que entrevistas de código exigem, em 26 minutos." }
+    { id: "neetcode-py", t: "video", n: "Python for Coding Interviews", a: "NeetCode", l: "en", c: "grátis", h: 1, u: yt("0K_eZGS5NsU"), y: "0K_eZGS5NsU", p: "Tudo de Python que entrevistas de código exigem, em 26 minutos." },
+    { id: "pytest-hashtag", sub: "pytest-fcc", t: "video", n: "Pytest: testes profissionais para Python", a: "Hashtag Programação", l: "pt", c: "grátis", h: 2, u: yt("FW-mYXr2M8w"), y: "FW-mYXr2M8w", g: "pt", f: "Escreva os testes junto e depois teste um projeto seu.", p: "Uma hora, direto ao que você vai usar." },
+    { id: "pydantic-hashtag", sub: "pydantic", t: "video", n: "Pydantic: validação de dados", a: "Hashtag Programação", l: "pt", c: "grátis", h: 1, u: yt("xcUugzK3nT8"), y: "xcUugzK3nT8", g: "pt", f: "Assista e troque um dicionário do seu projeto por um modelo.", p: "Onze minutos para entender a ideia antes da documentação." }
   ],
   livros: ["fluente:Capítulos 1, 2, 3, 5 e 7. De um brasileiro, referência mundial e gratuito online.", "robust:Para aprofundar em tipos e design. Opcional."],
   pronto: ["Meu projeto tem testes que rodam com um comando.", "Uso tipos e entendo os avisos do editor.", "Sei explicar async com um exemplo meu."] },
@@ -122,7 +132,8 @@ window.ETAPAS = [
   ],
   opcoes: [
     { id: "kipper-docker", sub: "nana-docker", f: "Assista e empacote a sua API da etapa anterior.", t: "video", n: "Aprenda Docker do zero, com deploy", a: "Fernanda Kipper", l: "pt", c: "grátis", h: 1.5, u: yt("DdoncfOdru8"), y: "DdoncfOdru8", g: "pt", p: "Em português, com um projeto indo ao ar." },
-    { id: "otavio-docker", t: "video", n: "Docker: do iniciante ao avançado", a: "Otávio Miranda", l: "pt", c: "grátis", h: 4, u: yt("IeyO3TnHcaw"), y: "IeyO3TnHcaw", g: "pt", p: "Mais completo, com foco em Python." }
+    { id: "otavio-docker", sub: "devops-docker", f: "Faça junto, com um projeto seu.", t: "video", n: "Docker: do iniciante ao avançado", a: "Otávio Miranda", l: "pt", c: "grátis", h: 4, u: yt("IeyO3TnHcaw"), y: "IeyO3TnHcaw", g: "pt", p: "Mais completo, com foco em Python." },
+    { id: "kipper-actions", sub: "gh-actions", t: "video", n: "CI com GitHub Actions", a: "Fernanda Kipper", l: "pt", c: "grátis", h: 1.5, u: yt("F51HlrEeedw"), y: "F51HlrEeedw", g: "pt", f: "Faça os testes da sua API rodarem a cada push.", p: "Quinze minutos, com o fluxo inteiro." }
   ],
   livros: ["ddia:Só depois de trabalhar com sistemas. Base para entrevistas de arquitetura."],
   pronto: ["Qualquer pessoa roda meu projeto com um comando.", "Um push quebrado é barrado sozinho.", "Tenho um alerta de orçamento na conta de nuvem."] },
@@ -138,7 +149,9 @@ window.ETAPAS = [
   opcoes: [
     { id: "cc-action", t: "curso", n: "Claude Code in Action", a: "Claude Academy, Anthropic", l: "en", c: "grátis", h: 1.5, u: "https://academy.claude.com/courses/claude-code-in-action", y: "gv0WHhKelSE", p: "A continuação: regras do projeto, permissões, automação e como conferir o que o agente fez sozinho." },
     { id: "lydia", t: "video", n: "Rethinking Claude Code Best Practices", a: "Lydia Hallie, Anthropic", l: "en", c: "grátis", h: .5, u: yt("vlfCjWuv4es"), y: "vlfCjWuv4es", p: "O que mudou nas práticas no fim de 2026, em 17 minutos." },
-    { id: "alexey-sdd", t: "video", n: "Working with AI coding agents", a: "DataTalks.Club", l: "en", c: "grátis", h: 2, u: yt("VUJxJGpaDEs"), y: "VUJxJGpaDEs", g: "fundo", p: "Um projeto inteiro feito ao vivo com especificação e agentes." }
+    { id: "alexey-sdd", t: "video", n: "Working with AI coding agents", a: "DataTalks.Club", l: "en", c: "grátis", h: 2, u: yt("VUJxJGpaDEs"), y: "VUJxJGpaDEs", g: "fundo", p: "Um projeto inteiro feito ao vivo com especificação e agentes." },
+    { id: "mendes-prompt", sub: "ng-prompt", t: "video", n: "Engenharia de prompt na prática", a: "Prof. Dr. Eduardo Mendes", l: "pt", c: "grátis", h: 3.5, u: yt("XcY8fJDNyBY"), y: "XcY8fJDNyBY", g: "pt", f: "Aplique cada técnica em um problema seu.", p: "Uma aula de duas horas, com exemplos." },
+    { id: "karine-claude", sub: "cc-101", t: "video", n: "Aprenda Claude Code em 30 minutos", a: "Karine Lago", l: "pt", c: "grátis", h: 1.5, u: yt("5AD87VJ1ABM"), y: "5AD87VJ1ABM", g: "pt", f: "Faça com um repositório seu.", p: "O começo com um agente de código, em português." }
   ],
   leituras: [ { id: "so2026", n: "Pesquisa com desenvolvedores, seção de IA", a: "Stack Overflow, 2026", l: "en", u: "https://survey.stackoverflow.co/2026/ai", p: "Como quem trabalha usa e desconfia da IA." } ],
   livros: ["vibe:Um livro inteiro sobre usar IA para programar com critério."],
@@ -154,7 +167,7 @@ window.ETAPAS = [
   ],
   opcoes: [
     { id: "poli-usp", t: "curso", n: "Álgebra Linear 1, MAT3457", a: "Escola Politécnica da USP", l: "pt", c: "grátis", h: 40, u: yt("-JcQJFNVjaA"), y: "-JcQJFNVjaA", g: "pt", p: "As aulas gravadas da graduação da Poli. Use para ir a fundo em um tema, não para ver tudo." },
-    { id: "teo-stats", t: "curso", n: "Estatística 2025", a: "Téo Me Why", l: "pt", c: "grátis", h: 20, u: yt("", "PLvlkVRRKOYFQGIZdz7BycJet9OncyXlbq"), g: "pt", p: "Estatística aplicada a dados, em português, com código." }
+    { id: "teo-stats", sub: "statquest-stats", f: "As 22 aulas, com o código.", t: "curso", n: "Estatística 2025", a: "Téo Me Why", l: "pt", c: "grátis", h: 20, u: yt("", "PLvlkVRRKOYFQGIZdz7BycJet9OncyXlbq"), g: "pt", p: "Estatística aplicada a dados, em português, com código." }
   ],
   livros: ["mml:Gratuito em PDF. Consulta, não leitura de ponta a ponta."],
   pronto: ["Explico o que é produto escalar com um desenho.", "Sei o que uma derivada diz sobre subir ou descer.", "Entendo por que uma amostra de 20 casos engana."] },
@@ -186,7 +199,9 @@ window.ETAPAS = [
     { id: "hf-llm", t: "curso", n: "LLM Course", a: "Hugging Face", l: "en", c: "grátis", h: 40, u: "https://huggingface.co/learn/llm-course/chapter1/1", p: "Para aprender as bibliotecas da Hugging Face na prática. Parte tem tradução.", q: LAB },
     { id: "fastai", t: "curso", n: "Practical Deep Learning for Coders", a: "Jeremy Howard, fast.ai", l: "en", c: "grátis", h: 70, u: "https://course.fast.ai/", y: "8SF_h3xF3cE", g: "fundo", p: "Começa pela prática e desce até a teoria. Ótimo se você aprende fazendo.", q: LAB },
     { id: "pytorch-bourke", t: "curso", n: "Learn PyTorch for Deep Learning", a: "Daniel Bourke", l: "en", c: "grátis", h: 45, u: "https://github.com/mrdbourke/pytorch-deep-learning", y: "Z_ikDlimN6A", g: "fundo", p: "PyTorch com calma, em 25 horas de aula. É de 2023, e a base continua valendo." },
-    { id: "cs336", t: "curso", n: "CS336: Language Modeling from Scratch, 2026", a: "Percy Liang e Tatsunori Hashimoto, Stanford", l: "en", c: "grátis", h: 150, u: yt("", "PLoROMvodv4rMqXOcazWaTUHhq-yembLCV"), y: "JuoVZkPBiKk", g: "fundo", p: "O mais difícil da lista. Só se quiser trabalhar com treino de modelos." }
+    { id: "cs336", t: "curso", n: "CS336: Language Modeling from Scratch, 2026", a: "Percy Liang e Tatsunori Hashimoto, Stanford", l: "en", c: "grátis", h: 150, u: yt("", "PLoROMvodv4rMqXOcazWaTUHhq-yembLCV"), y: "JuoVZkPBiKk", g: "fundo", p: "O mais difícil da lista. Só se quiser trabalhar com treino de modelos." },
+    { id: "didatica-redes", sub: "3b1b-nn", t: "video", n: "Introdução a redes neurais e deep learning", a: "Didática Tech", l: "pt", c: "grátis", h: 2, u: yt("Z2SGE3_2Grg"), y: "Z2SGE3_2Grg", g: "pt", f: "Assista e desenhe uma rede de três camadas à mão.", p: "A base, explicada com calma, em português." },
+    { id: "anwar-transformer", t: "video", n: "Arquitetura Transformer explicada do zero", a: "Anwar Hermuche", l: "pt", c: "grátis", h: 3, u: yt("5mXAGu0Mu20"), y: "5mXAGu0Mu20", g: "pt", f: "Veja antes de construir o seu GPT.", p: "Atenção e Transformers em uma aula de 100 minutos." }
   ],
   livros: ["holl:Capítulos 1 a 3. Extremamente visual.", "raschka:Construa um LLM inteiro, com código aberto.", "udl:PDF gratuito. Recomendado por quem passou em entrevistas sênior."],
   pronto: ["Treinei um GPT pequeno e sei o que cada parte faz.", "Explico atenção para alguém que não é da área.", "Sei por que contexto longo custa caro."] },
@@ -241,7 +256,8 @@ window.ETAPAS = [
   ],
   opcoes: [
     { id: "dlai-evals", t: "curso", n: "Evaluating AI Agents", a: "DeepLearning.AI e Arize", l: "en", c: "grátis por tempo limitado", h: 5, u: "https://www.deeplearning.ai/courses/evaluating-ai-agents", y: "3Ce7ZSTlrTU", p: "Curto e prático, sobre avaliar cada etapa de um agente." },
-    { id: "lenny", t: "video", n: "Why AI evals are the hottest new skill", a: "Hamel e Shreya no Lenny’s Podcast", l: "en", c: "grátis", h: 2, u: yt("BsWxPI9UM4c"), y: "BsWxPI9UM4c", p: "Uma análise de erros feita ao vivo, passo a passo.", q: GUIA }
+    { id: "lenny", t: "video", n: "Why AI evals are the hottest new skill", a: "Hamel e Shreya no Lenny’s Podcast", l: "en", c: "grátis", h: 2, u: yt("BsWxPI9UM4c"), y: "BsWxPI9UM4c", p: "Uma análise de erros feita ao vivo, passo a passo.", q: GUIA },
+    { id: "hawk-juiz", sub: "hamel-15", t: "video", n: "LLM as a Judge: seu agente é bom mesmo?", a: "Ronnald Hawk", l: "pt", c: "grátis", h: 1, u: yt("Xr-IWF4GIiU"), y: "Xr-IWF4GIiU", g: "pt", f: "Comece por aqui para pegar o vocabulário.", p: "Avaliação com juiz automático, em português." }
   ],
   leituras: [
     { id: "demystify", n: "Demystifying evals for AI agents", a: "Anthropic", l: "en", u: "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", p: "Como avaliar agentes por resultado, não por caminho." },
@@ -262,7 +278,8 @@ window.ETAPAS = [
     { id: "ng-agentic", t: "curso", n: "Agentic AI", a: "Andrew Ng, DeepLearning.AI", l: "en", c: "vídeos grátis", h: 18, u: "https://www.deeplearning.ai/courses/agentic-ai", y: "w7vqXL4PWEE", f: "Assista como ouvinte e reproduza os exemplos em Python puro.", p: "Reflexão, ferramentas, planejamento e múltiplos agentes, sem depender de framework. Atualizado em dezembro de 2026." },
     { id: "langgraph-ac", t: "curso", n: "Introduction to LangGraph", a: "LangChain Academy", l: "en", c: "grátis", h: 15, u: "https://academy.langchain.com/courses/intro-to-langgraph", y: "jGg_1h0qzaM", p: "Um dos dois frameworks de agentes mais pedidos nas vagas analisadas." },
     { id: "berkeley", t: "curso", n: "Agentic AI MOOC", a: "UC Berkeley", l: "en", c: "grátis", h: 25, u: yt("", "PLS01nW3RtgoqGkm4UeqNeZLccW-OGc1fJ"), y: "r1qZpYAmqmg", g: "fundo", p: "Aulas com pesquisadores da OpenAI, Google e NVIDIA. Mais acadêmico." },
-    { id: "hashtag-agente", t: "video", n: "Agente de IA completo com Python", a: "Hashtag Programação", l: "pt", c: "grátis", h: 2, u: yt("0M8iO5ykY-E"), y: "0M8iO5ykY-E", g: "pt", p: "Um projeto guiado em português." }
+    { id: "hashtag-agente", t: "video", n: "Agente de IA completo com Python", a: "Hashtag Programação", l: "pt", c: "grátis", h: 2, u: yt("0M8iO5ykY-E"), y: "0M8iO5ykY-E", g: "pt", p: "Um projeto guiado em português." },
+    { id: "cftv-mcp", t: "video", n: "Crie seu próprio servidor MCP", a: "Código Fonte TV", l: "pt", c: "grátis", h: 1, u: yt("NUOzYPSNaNk"), y: "NUOzYPSNaNk", g: "pt", f: "Publique um servidor pequeno ao terminar.", p: "A ideia e a prática do MCP em 17 minutos." }
   ],
   leituras: [
     { id: "effective-agents", n: "Building effective agents", a: "Anthropic", l: "en", u: "https://www.anthropic.com/engineering/building-effective-agents", p: "O texto que definiu a diferença entre fluxo e agente." },
@@ -280,7 +297,8 @@ window.ETAPAS = [
   ],
   opcoes: [
     { id: "mlops-zoomcamp", t: "curso", n: "MLOps Zoomcamp", a: "DataTalks.Club", l: "en", c: "grátis", h: 40, u: "https://github.com/DataTalksClub/mlops-zoomcamp", y: "s0uaFZSzwfI", f: "Módulos de rastreamento de experimentos, deploy, monitoramento e boas práticas.", g: "fundo", p: "A disciplina de operar modelos, com projeto final." },
-    { id: "fsdl", t: "curso", n: "LLM Bootcamp", a: "The Full Stack", l: "en", c: "grátis", h: 10, u: yt("", "PL1T8fO7ArWleyIqOy37OVXsP4hFXymdOZ"), y: "MyFrMFab6bo", g: "fundo", p: "De 2023, mas a parte de operação e experiência do usuário continua ótima." }
+    { id: "fsdl", t: "curso", n: "LLM Bootcamp", a: "The Full Stack", l: "en", c: "grátis", h: 10, u: yt("", "PL1T8fO7ArWleyIqOy37OVXsP4hFXymdOZ"), y: "MyFrMFab6bo", g: "fundo", p: "De 2023, mas a parte de operação e experiência do usuário continua ótima." },
+    { id: "anwar-langfuse", sub: "langfuse", t: "video", n: "Observabilidade em sistemas com LLMs usando Langfuse", a: "Anwar Hermuche", l: "pt", c: "grátis", h: 3, u: yt("UErl-MrETKg"), y: "UErl-MrETKg", g: "pt", f: "Instale no seu projeto e investigue dez respostas ruins.", p: "Aula completa e recente, com rastreio e avaliação." }
   ],
   leituras: [
     { id: "genai-platform", n: "Building a Generative AI Platform", a: "Chip Huyen", l: "en", u: "https://huyenchip.com/2024/07/25/genai-platform.html", p: "A arquitetura completa, montada peça por peça." },
@@ -300,7 +318,8 @@ window.ETAPAS = [
   ],
   opcoes: [
     { id: "cs50-cyber", t: "curso", n: "CS50’s Introduction to Cybersecurity", a: "David Malan, Harvard", l: "en", c: "grátis", h: 25, u: "https://cs50.harvard.edu/cybersecurity/", y: "9HOpanT0GRs", g: "fundo", p: "Base geral de segurança, muito bem explicada." },
-    { id: "redteam", t: "curso", n: "Red Teaming LLM Applications", a: "DeepLearning.AI e Giskard", l: "en", c: "vídeos grátis", h: 3, u: "https://www.deeplearning.ai/courses/red-teaming-llm-applications", p: "Como procurar falhas de forma sistemática." }
+    { id: "redteam", t: "curso", n: "Red Teaming LLM Applications", a: "DeepLearning.AI e Giskard", l: "en", c: "vídeos grátis", h: 3, u: "https://www.deeplearning.ai/courses/red-teaming-llm-applications", p: "Como procurar falhas de forma sistemática." },
+    { id: "guardsi", t: "video", n: "Prompt injection: o ataque e a remediação", a: "Guardsi Cybersecurity", l: "pt", c: "grátis", h: 0.4, u: yt("JENUuD1RjoE"), y: "JENUuD1RjoE", g: "pt", f: "Assista antes dos laboratórios.", p: "Dez minutos para entender o ataque." }
   ],
   leituras: [
     { id: "simonw", n: "Textos sobre prompt injection", a: "Simon Willison", l: "en", u: "https://simonwillison.net/tags/prompt-injection/", p: "De quem deu nome ao problema." },
@@ -320,7 +339,9 @@ window.ETAPAS = [
   ],
   opcoes: [
     { id: "posttrain", t: "curso", n: "Post-training of LLMs", a: "Banghua Zhu, DeepLearning.AI", l: "en", c: "vídeos grátis", h: 4, u: "https://www.deeplearning.ai/courses/post-training-of-llms", y: "uOh4r1ZtrCM", p: "A teoria por trás de SFT, DPO e aprendizado por reforço." },
-    { id: "raschka-pl", t: "curso", n: "LLMs, a série em vídeo", a: "Sebastian Raschka", l: "en", c: "grátis", h: 50, u: yt("", "PLTKMiZHVd_2Licpov-ZK24j6oUnbhiPkm"), y: "msp69FR5NZs", g: "fundo", p: "Trinta e três horas acompanhando o livro dele." }
+    { id: "raschka-pl", t: "curso", n: "LLMs, a série em vídeo", a: "Sebastian Raschka", l: "en", c: "grátis", h: 50, u: yt("", "PLTKMiZHVd_2Licpov-ZK24j6oUnbhiPkm"), y: "msp69FR5NZs", g: "fundo", p: "Trinta e três horas acompanhando o livro dele." },
+    { id: "otavio-ollama", sub: "ollama", t: "video", n: "Ollama: LLMs no seu computador", a: "Otávio Miranda", l: "pt", c: "grátis", h: 2, u: yt("9Yz42WSISr4"), y: "9Yz42WSISr4", g: "pt", f: "Rode um modelo pequeno e aponte seu projeto para ele.", p: "Do zero ao uso com Python." },
+    { id: "fabio-unsloth", t: "video", n: "Fine-tuning com Unsloth e dados próprios", a: "Prof. Fabio Santos", l: "pt", c: "grátis", h: 2, u: yt("hzASj-mVlOs"), y: "hzASj-mVlOs", g: "pt", f: "Use para entender o fluxo. As versões mudaram desde então.", p: "O processo inteiro em português." }
   ],
   livros: ["raschka:Acompanha a série em vídeo.", "aie:Capítulos 7 e 8."],
   pronto: ["Sei dizer quando ajuste fino é a resposta errada.", "Comparei meu modelo com um bom prompt antes de comemorar."] },
@@ -336,7 +357,8 @@ window.ETAPAS = [
   ],
   opcoes: [
     { id: "neetcode-2026", t: "video", n: "Coding Interviews in 2026", a: "NeetCode", l: "en", c: "grátis", h: .5, u: yt("eTY2Lwnd2fI"), y: "eTY2Lwnd2fI", p: "O que mudou nas entrevistas com a chegada da IA." },
-    { id: "deepml", t: "pratica", n: "Deep-ML", a: "deep-ml.com", l: "en", c: "grátis", h: 15, u: "https://www.deep-ml.com/", g: "fundo", p: "Exercícios de implementar atenção, métricas e camadas. Para vagas mais técnicas.", q: CONTRATADOS }
+    { id: "deepml", t: "pratica", n: "Deep-ML", a: "deep-ml.com", l: "en", c: "grátis", h: 15, u: "https://www.deep-ml.com/", g: "fundo", p: "Exercícios de implementar atenção, métricas e camadas. Para vagas mais técnicas.", q: CONTRATADOS },
+    { id: "galego-leet", t: "video", n: "Os 3 LeetCodes que mais caem em entrevista", a: "Augusto Galego", l: "pt", c: "grátis", h: 1.5, u: yt("sjqB70KIfog"), y: "sjqB70KIfog", g: "pt", f: "Resolva antes de ver a solução.", p: "Um bom primeiro contato com algoritmos de entrevista." }
   ],
   livros: ["ddia:Leia por cima, para desenho de sistemas. A edição de 2026 está bem atualizada.", "momtest:Para conversar com usuários do seu projeto final."],
   pronto: ["Conto meu projeto em 60 segundos, com um número verdadeiro.", "Explico quando não usaria RAG, agentes ou ajuste fino.", "Fiz três entrevistas simuladas, uma com pessoa da área."] }
@@ -344,11 +366,12 @@ window.ETAPAS = [
 
 window.TRILHAS = [
 { id: "ingles", nome: "Inglês", titulo: "Inglês para trabalhar com o mundo", trilha: true,
-  porque: "Quase todo o melhor material é em inglês, e as melhores vagas também. Vinte minutos por dia, do primeiro ao último mês.",
+  porque: "Parte do melhor material é em inglês, mas você não precisa dele para começar. São 15 minutos por dia útil, em cinco degraus, enquanto o resto do estudo segue em português.",
   mercado: "Entre 106 engenheiros de ML e IA brasileiros, 23% moram no Brasil e trabalham para empresas de fora.",
   passos: [
-    { id: "fcc-a2", t: "curso", n: "A2 English for Developers", a: "freeCodeCamp", l: "en", c: "grátis", h: 40, u: "https://www.freecodecamp.org/learn/a2-english-for-developers/", f: "Comece junto com a etapa Python. Certificado gratuito.", p: "Inglês ensinado em situações de trabalho com tecnologia." },
-    { id: "fcc-b1", t: "curso", n: "B1 English for Developers", a: "freeCodeCamp", l: "en", c: "grátis", h: 50, u: "https://www.freecodecamp.org/learn/b1-english-for-developers/", f: "Durante a fase de engenharia de software.", p: "Reuniões, dúvidas e explicações, com diálogos gravados." },
+    { id: "willow-ti", t: "curso", n: "Inglês para profissionais de TI, curso básico", a: "Johnatan Willow", l: "pt", c: "grátis", h: 7, u: yt("", "PLZFZMpu6X_JcXV5U1N-xXyD0QHbTINa45"), f: "Duas aulas curtas por semana. São 36, de poucos minutos cada.", p: "Vocabulário da área explicado em português. É o melhor começo para quem ainda não acompanha aulas em inglês." },
+    { id: "fcc-a2", t: "curso", n: "A2 English for Developers", a: "freeCodeCamp", l: "en", c: "grátis", h: 40, u: "https://www.freecodecamp.org/learn/a2-english-for-developers/", f: "Comece no segundo degrau. Uma ou duas lições por semana bastam. Certificado gratuito.", p: "Inglês ensinado em situações de trabalho com tecnologia." },
+    { id: "fcc-b1", t: "curso", n: "B1 English for Developers", a: "freeCodeCamp", l: "en", c: "grátis", h: 50, u: "https://www.freecodecamp.org/learn/b1-english-for-developers/", f: "Só depois do A2. Sem pressa.", p: "Reuniões, dúvidas e explicações, com diálogos gravados." },
     { id: "tech-writing", t: "curso", n: "Technical Writing One", a: "Google", l: "en", c: "grátis", h: 4, u: "https://developers.google.com/tech-writing/one", f: "Faça e reescreva em inglês o README do seu melhor projeto.", p: "O curso que o Google dá aos próprios engenheiros." },
     { id: "carina", t: "video", n: "Entrevista de emprego em inglês", a: "Carina Fragozo, English in Brazil", l: "pt", c: "grátis", h: 1, u: yt("BFViq1Z9d8M"), y: "BFViq1Z9d8M", f: "Escreva suas respostas e treine com o tutor.", p: "Perguntas, respostas e expressões, explicadas em português." }
   ],
@@ -368,7 +391,10 @@ window.TRILHAS = [
     { id: "ballerini", t: "video", n: "Soft skills mais procuradas em tecnologia", a: "Rafaella Ballerini", l: "pt", c: "grátis", h: .5, u: yt("TBTAQyPKK8Y"), y: "TBTAQyPKK8Y", f: "Escolha uma para praticar por mês.", p: "Exemplos práticos de comunicação e trabalho em equipe." }
   ],
   opcoes: [
-    { id: "jvns", t: "leitura", n: "How to ask good questions", a: "Julia Evans", l: "en", c: "grátis", h: .3, u: "https://jvns.ca/blog/good-questions/", p: "O melhor texto curto sobre pedir ajuda em tecnologia." }
+    { id: "jvns", t: "leitura", n: "How to ask good questions", a: "Julia Evans", l: "en", c: "grátis", h: .3, u: "https://jvns.ca/blog/good-questions/", p: "O melhor texto curto sobre pedir ajuda em tecnologia." },
+    { id: "esperado-jr", t: "video", n: "O que se espera de um analista de dados júnior", a: "Ricardo Andrade", l: "pt", c: "grátis", h: 0.5, u: yt("Lg3pF5vyfuE"), y: "Lg3pF5vyfuE", g: "pt", f: "Marque o que você já faz e o que falta.", p: "Ajuda a não estudar além da conta antes de se candidatar." },
+    { id: "sql-entrevista", t: "video", n: "Questões técnicas de SQL para entrevista", a: "Xperiun", l: "pt", c: "grátis", h: 1.5, u: yt("_MWc89hy4UI"), y: "_MWc89hy4UI", g: "pt", f: "Pause e resolva antes da resposta.", p: "O tipo de pergunta que aparece em teste de dados." },
+    { id: "case-estagio", t: "video", n: "Case de entrevista para analista de dados", a: "Universidade dos Dados", l: "pt", c: "grátis", h: 1, u: yt("FZ2jcpMofK0"), y: "FZ2jcpMofK0", g: "pt", f: "Resolva o case sozinho e só depois veja a solução.", p: "Um teste no nível de estágio." }
   ],
   livros: ["show:Curto. Sobre compartilhar processo sem virar propaganda.", "inspired:Como times descobrem o que vale construir."],
   pronto: ["Alguém de fora lê meu perfil e diz com precisão o que eu faço.", "Publico com regularidade e respondo comentários.", "Converso com uma pessoa nova da área por mês."] }

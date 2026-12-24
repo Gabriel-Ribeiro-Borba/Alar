@@ -1,5 +1,5 @@
 // Estado = mapa plano { chave: {v, t} }. Em conflito entre aparelhos, vence o t mais novo.
-// Chaves: passo: pronto: proj: post: dia: ses: cfg: chat: txt:<etapa>/... (aula:, carta: e outras são da versão antiga e ficam guardadas)
+// Chaves: passo: pronto: proj: post: dia: ses: cand: cert: cfg: chat: txt:<etapa>/... (aula:, carta: e outras são da versão antiga e ficam guardadas)
 {
 const LOCAL = "linha-zero-v1", M = {}, sujos = new Set(), ouvintes = [];
 let col = null, pronto = false, ocupado = false, relogio = 0, modo = "local";
@@ -55,7 +55,7 @@ window.E = {
   importar(texto) {
     const d = JSON.parse(texto); if (d?.alar !== 1 || typeof d.k !== "object") throw new Error("formato");
     let n = 0;
-    for (const [k, x] of Object.entries(d.k)) if (/^(passo|pronto|aula|quiz|lab|prova|proj|post|dia|cfg|carta|chat|txt|ses):/.test(k) && x && typeof x.t === "number" && x.t <= Date.now() + 864e5 && (!M[k] || x.t > M[k].t)) { M[k] = { v: x.v, t: x.t }; sujos.add(docDe(k)); n++; }
+    for (const [k, x] of Object.entries(d.k)) if (/^(passo|pronto|aula|quiz|lab|prova|proj|post|dia|cfg|carta|chat|txt|ses|cand|cert):/.test(k) && x && typeof x.t === "number" && x.t <= Date.now() + 864e5 && (!M[k] || x.t > M[k].t)) { M[k] = { v: x.v, t: x.t }; sujos.add(docDe(k)); n++; }
     guardaLocal(); agenda(); avisa(false); return n;
   },
   hoje: (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`,
@@ -95,7 +95,7 @@ window.P = {
   feito: p => !!E.ler("passo:" + p.k),
   // Passos na ordem em que aparecem. Com "priorizar português", a alternativa brasileira assume o lugar do passo original.
   passos(e) {
-    const pt = E.ler("cfg:pt");
+    const pt = E.ler("cfg:pt", 1);
     return e.passos.map(p => { const alt = e.opcoes?.find(o => o.sub === p.id); if (!alt) return { p }; const usaAlt = P.feito(alt) || (pt && !P.feito(p)); return usaAlt ? { p: alt, no: p } : { p, no: alt }; });
   },
   situacao(e) {
@@ -143,5 +143,30 @@ window.P = {
     const x = P.passos(e).find(x => !P.feito(x.p)); if (x) return { tipo: "passo", x: x.p };
     const p = e.projetos.find(p => p.nivel === "essencial" && E.ler("proj:" + p.id) !== "pronto"); return p ? { tipo: "projeto", x: P.antes(p) } : P.situacao(e).completa ? null : { tipo: "prova", x: e };
   }
+};
+
+// ---- plano da vaga: tudo é recalculado a partir de hoje, então semana perdida não vira atraso acumulado ----
+const INGLES = .25; // 15 minutos por dia útil de estudo
+window.R = {
+  meta: () => E.ler("cfg:meta") || null,
+  horas: () => E.ler("cfg:horas", 8),
+  dias: () => E.ler("cfg:dias", [1, 2, 3, 4, 6]),
+  segunda(d = new Date()) { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; },
+  leve: () => E.ler("cfg:leve") === E.hoje(R.segunda()),
+  ingles: () => R.dias().filter(d => d > 0 && d < 6).length * INGLES,
+  item(txt) {
+    const L = txt.split("|").map(t => { const i = t.indexOf(":"), proj = t.startsWith("proj"), x = proj ? Z.projeto[t.slice(5)] : Z.item[t.slice(i + 1)];
+      return { tipo: proj ? "projeto" : "passo", x, e: Z.etapa[x.est], n: proj ? "Projeto: " + x.titulo : x.n, h: proj ? x.horas : x.h, k: proj ? "i-proj-" + x.id : x.id, feito: proj ? E.ler("proj:" + x.id) === "pronto" : !!E.ler("passo:" + x.k) }; });
+    return L.find(x => x.feito) || L[0];
+  },
+  blocos: () => ROTA.map(b => ({ ...b, itens: b.itens.map(R.item) })),
+  pendentes: () => R.blocos().flatMap(b => b.itens.filter(x => !x.feito)),
+  resto: () => R.pendentes().reduce((a, x) => a + x.h, 0),
+  prazo() { const m = R.meta(); if (!m) return null; const d = new Date(m + "T12:00:00"), semanas = (d - Date.now()) / 6048e5; return { d, semanas, passou: semanas <= 0, precisa: semanas > 0 ? R.resto() / semanas + R.ingles() : Infinity }; },
+  ativa() { const p = R.prazo(); return !!p && !p.passou && R.resto() > 0; },
+  proximo() { const x = R.pendentes()[0]; return x ? { tipo: x.tipo, x: x.x } : null; },
+  fila(horas) { const r = []; let soma = 0; for (const x of R.pendentes()) { if (soma >= horas - .01 || r.length > 5) break; r.push({ ...x, cabe: Math.min(x.h, horas - soma) }); soma += x.h; } return r; },
+  // Quando cada bloco começa e termina no ritmo atual
+  datas() { const v = Math.max(.5, R.horas() - R.ingles()); let h = 0; return R.blocos().map(b => { const f = b.itens.reduce((a, x) => a + (x.feito ? 0 : x.h), 0), dia = x => new Date(Date.now() + x / v * 6048e5), r = { ...b, falta: f, de: dia(h), ate: dia(h + f) }; h += f; return r; }); }
 };
 }

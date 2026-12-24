@@ -1015,7 +1015,7 @@ What's a mistake that made you a better engineer?
 - Você comentou em 20 posts de outras pessoas, com algo além de "ótimo conteúdo".
 
 :::projeto carreira | contratacao/primeira-rodada | Sua primeira rodada de candidaturas | essencial | 8
-**O que é.** Duas semanas de busca por estágio, back-end júnior em Python, dados ou automação, com o primeiro projeto de portfólio na mão. Faça quando chegar ao marco "Você já pode se candidatar", depois da etapa Programar com agentes.
+**O que é.** Duas semanas de busca por estágio, back-end júnior em Python, dados ou automação, com o primeiro projeto de portfólio na mão. Faça no fim do plano da vaga ou quando chegar ao marco "Você já pode se candidatar".
 
 **Passos**
 1. Escolha 10 vagas reais. Anote o que pedem, o que você já tem e o que falta.
@@ -1135,3 +1135,80 @@ Rodei com 200. O resultado foi [ ]%.
 Com poucos casos, a sorte pesa demais. Fiz um gráfico para ver isso acontecer.
 
 Antes de comemorar um número, pergunto: quantos casos?
+
+:::projeto carreira | carreira/curriculo | Currículo de uma página | extra | 3
+**O que é.** Um currículo simples, honesto e pronto para adaptar a cada vaga de estágio ou júnior em dados.
+
+**Passos**
+1. No topo: nome, cidade, contato, LinkedIn e GitHub. Logo abaixo, uma linha com o que você busca.
+2. Formação, com o semestre atual e a previsão de conclusão. Para estágio, isso é filtro.
+3. Projetos antes de cursos. Enquanto não houver um pronto, escreva só o que está em andamento, com esse nome.
+4. Experiência: conte o que você já fez com dados, planilha ou processo no trabalho atual, mesmo que o cargo não seja de tecnologia. Use números que você possa explicar.
+5. Ferramentas: só as que você aguenta em uma pergunta.
+6. Salve em PDF com seu nome no arquivo.
+
+**Pronto quando**
+- Cabe em uma página e abre bem no celular.
+- Outra pessoa leu em 20 segundos e disse para qual vaga ele é.
+- Não há nada que você não consiga explicar.
+
+:::projeto dados | dados/painel | Um painel que responde a uma pergunta | extra | 8
+**O que é.** Um painel no Power BI com os dados do seu projeto de dados públicos. Uma página, uma pergunta, uma resposta que se vê em dez segundos.
+
+**Passos**
+1. Escreva a pergunta no título do painel.
+2. Importe a tabela já limpa. Se a limpeza foi em Python ou SQL, conte isso no README.
+3. Crie três medidas simples em DAX, como total, média e variação.
+4. Use no máximo quatro gráficos. Tire o que não ajuda a responder.
+5. Grave um vídeo de 40 segundos usando os filtros.
+
+**Pronto quando**
+- Alguém de fora responde à pergunta olhando o painel, sem ajuda.
+- O arquivo, a imagem e o vídeo estão no repositório.
+- Não há dado de empresa nem de pessoa identificável.
+
+Sem Windows? Faça no Looker Studio, que roda no navegador.
+
+:::projeto dados | dados/comentarios | Comentários de clientes lidos por IA | extra | 12
+**O que é.** Um programa que lê comentários de clientes, diz o assunto e o sentimento de cada um e mostra em um gráfico do que as pessoas mais reclamam.
+
+**Por que importa.** Junta Python, dados e IA em um problema que toda empresa tem. E você mostra quanto a IA acerta.
+
+**Passos**
+1. Consiga 200 comentários públicos, sem nome de ninguém. O [conjunto da Olist no Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) tem avaliações reais em português.
+2. Leia 50 e classifique à mão: entrega, produto, atendimento, preço ou outro. Guarde essas respostas.
+3. Peça a um LLM para classificar os 200, com resposta em JSON e lista fechada de assuntos. O [Ollama](https://ollama.com/download) roda no seu computador, de graça.
+4. Compare com as suas 50 respostas. Quantas ele acertou?
+5. Melhore o pedido uma vez e meça de novo.
+6. Faça um gráfico com os assuntos e escreva o que a empresa deveria fazer primeiro.
+
+**Pronto quando**
+- O README mostra o acerto antes e depois, com números seus.
+- Há três exemplos em que o modelo errou e o seu palpite do motivo.
+- A conclusão cabe em duas frases que um gerente entenderia.
+
+:::post dados | dados/post-painel | Ensinar: tirar gráfico também é trabalho
+Meu primeiro painel tinha [N] gráficos.
+
+A versão que ficou tem [N].
+
+O que mudou foi uma pergunta: isto ajuda a responder [sua pergunta]?
+
+Se não ajudava, saiu.
+
+O resultado: [o que os dados mostraram, em uma frase].
+
+Painel e código no primeiro comentário.
+
+:::post dados | dados/post-comentarios | Mostrar: quanto a IA acerta de verdade
+Pedi para uma IA ler 200 comentários de clientes.
+
+Antes de confiar, li 50 e respondi eu mesmo.
+
+Acerto da IA: [ ] de 50.
+
+Mudei o pedido uma vez e foi para [ ] de 50.
+
+Onde ela mais errou: [exemplo].
+
+Sem as minhas 50 respostas, eu acharia que estava tudo certo.
