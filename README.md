@@ -4,11 +4,13 @@ Um roteiro do zero a engenheiro(a) de IA, em português: o que estudar, em que o
 
 **Endereço, quando o GitHub Pages estiver ativo:** https://gabriel-ribeiro-borba.github.io/Alar/
 
+- Plano da vaga: um caminho curto até um estágio ou vaga júnior em dados, com data, horas e dias da semana
+- Português primeiro, com o inglês em cinco degraus, e registro de certificados para horas complementares
 - 19 etapas em ordem, com inglês e carreira em paralelo
-- 111 cursos, vídeos e práticas, quase todos gratuitos, e 22 livros
-- 3 projetos de portfólio, que crescem ao longo das etapas, e 36 exercícios
+- 137 cursos, vídeos e práticas, quase todos gratuitos, e 22 livros
+- 3 projetos de portfólio, que crescem ao longo das etapas, e 39 exercícios
 - Um marco no meio do caminho: quando você já pode se candidatar
-- 48 modelos de post para o LinkedIn, todos com espaço para o seu caso real
+- 50 modelos de post para o LinkedIn, todos com espaço para o seu caso real
 - Etapa só conclui com critérios conferidos e uma explicação sua, que volta em 7 e 30 dias
 - Progresso, diário de estudo, busca e um tutor de IA
 
@@ -25,6 +27,7 @@ Preços, links e números foram vistos em dezembro de 2026 e podem mudar.
 
 - `dados/etapas.js`: etapas, passos, opções, leituras, livros e a lista do portfólio
 - `dados/perguntas.js`: as perguntas que fecham e revisam cada etapa
+- `dados/rota.js`: plano da vaga, degraus de inglês e cursos com certificado
 - `dados/projetos.md`: projetos, exercícios e posts
 - `js/conteudo.js`: junta os dados e converte o Markdown
 - `js/estado.js`: progresso e sincronização

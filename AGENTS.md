@@ -20,6 +20,9 @@ Não reverta sem pedido explícito do dono do projeto.
 - **Concluir é mostrar que aprendeu.** A etapa conclui com passos, projetos, critérios e uma explicação. A pergunta volta em 7 dias, e outra em 30. Funciona sem o tutor: ela marca os pontos que disse. Nada trava a navegação.
 - **Horas contam.** Curso longo que não é indispensável fica em `opcoes`, para o caminho obrigatório não crescer.
 - **Posts sem experiência inventada.** Todo post tem pelo menos um espaço `[ ]` para o caso real de quem publica.
+- **Português primeiro.** Priorizar português vem ligado. Passo em inglês deve ter, quando existir, uma alternativa boa em português (`sub`). O inglês é uma trilha lenta, em degraus, e nunca trava o resto.
+- **Rotina realista.** Quem usa estuda e trabalha. O padrão são 8 horas por semana, e o plano se recalcula a partir de hoje, sem acumular atraso.
+- **Plano da vaga (`dados/rota.js`).** Alvo: estágio ou júnior em dados. Reaproveita passos e projetos do roteiro. Não prometa a vaga.
 - **O nome é Alar.** Existiram versões com mapa de metrô e com asa em 3D. As duas foram descartadas por parecerem feitas por IA.
 - **Honestidade.** Nada de prometer emprego. Todo número precisa de fonte. Preço e gratuidade são ditos como são.
 
@@ -42,6 +45,7 @@ HTML, CSS e JavaScript puros. Sem framework, sem build, sem dependências. Todos
 |---|---|
 | `dados/etapas.js` | `FASES`, `ETAPAS`, `TRILHAS`, `LIVROS`, `PORTFOLIO` e `MARCO`. O formato está no comentário do topo |
 | `dados/perguntas.js` | `PERGUNTAS`: o que a pessoa explica para concluir a etapa e nas revisões |
+| `dados/rota.js` | `ROTA`, `ESTAGIO`, `ESCADA` (inglês) e `CERTIFICADOS` |
 | `dados/projetos.md` | Projetos e posts. O formato está no topo |
 | `js/conteudo.js` | Junta os dados em `Z` e converte Markdown |
 | `js/estado.js` | `E` guarda o estado; `P` calcula o progresso em horas |
