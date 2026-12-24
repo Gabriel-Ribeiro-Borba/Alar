@@ -7,9 +7,9 @@ Cada papel é um agente em `.claude/agents/`. Uma pessoa pode ocupar o lugar de 
 | Papel | Responde por |
 |---|---|
 | Dono do produto | Prioridade, decisões de `AGENTS.md`, integração e publicação. É sempre uma pessoa |
-| `pedagogia` | Competências, níveis, perguntas, reforço |
+| `pedagogia` | Explicação básica dos assuntos, ordem e o que ajuda saber antes |
 | `curadoria` | Cursos, livros, vídeos, custo, licença, validade |
-| `projetos` | Cenários, requisitos, rubricas |
+| `projetos` | Cenários, requisitos, destaques |
 | `carreira` | Tarefas, vagas, entrevistas, posts |
 | `experiencia` | Uso, acessibilidade, linguagem, visual |
 | `engenharia` | Código, regras de progresso, desempenho |
@@ -34,14 +34,13 @@ Quem não usa Git participa pelos formulários de issue.
 ## Trilha pronta
 
 - [ ] Público, tarefas da profissão e fontes com data
-- [ ] Competências com níveis e a evidência de cada um
+- [ ] Assuntos explicados em poucas linhas
 - [ ] Ordem e dependências conferidas, dentro do limite de horas
 - [ ] Material principal conferido: custo, obstáculo, idioma, licença e lacunas
 - [ ] Alternativa em português ou aviso de que não há
-- [ ] Perguntas revisadas, com código executado
-- [ ] Três projetos de portfólio com cenário e rubrica
+- [ ] Três projetos de portfólio com cenário e destaque
 - [ ] Posts ligados a algo que a pessoa fez
-- [ ] Revisão técnica, pedagógica, de linguagem e de acessibilidade por quem não escreveu
+- [ ] Revisão técnica, de linguagem e de acessibilidade por quem não escreveu
 - [ ] Um profissional da área leu a trilha
 - [ ] Responsável e data da próxima revisão registrados
 
@@ -73,7 +72,7 @@ Só entra quando todas as respostas têm evidência:
 1. **Demanda:** há 20 vagas públicas recentes, com data e região, e uma parte aceita quem está começando?
 2. **Interesse:** pessoas pediram, ou seria só entusiasmo nosso?
 3. **Material:** cada etapa tem um principal gratuito e bom?
-4. **Projetos:** dá para mostrar a competência sem equipamento caro nem serviço pago?
+4. **Projetos:** dá para mostrar o trabalho sem equipamento caro nem serviço pago?
 5. **Revisão:** há um profissional que aceite ler e voltar a ler?
 6. **Reaproveitamento:** pelo menos metade das etapas já existe?
 7. **Espaço:** as trilhas atuais estão com a revisão em dia?
@@ -82,7 +81,11 @@ Se faltar um item, a carreira pode aparecer como "por onde começar" em uma fam�
 
 ## Decisões pendentes do dono
 
-- **Licença do repositório.** Sem um arquivo de licença, outras pessoas não têm permissão clara para reutilizar o código e os textos. Código e conteúdo podem ter licenças diferentes. Antes de escolher, confira o que é de terceiros: as capas são dos autores e editoras, e o State of Data Brazil usa CC BY-NC-SA 4.0, que restringe uso comercial e pede a mesma licença em obras derivadas. Na dúvida, consulte um profissional.
+- **Licença do repositório.** Sem um arquivo de licença, outras pessoas não têm permissão clara para reutilizar nada. Em 24/12/2026, o dono decidiu deixar sem licença por enquanto. Se ele quiser abrir depois, a recomendação separa três partes:
+  - **Código** (`js/`, `css/`, `testes/`, `ferramentas/`, `sw.js`, `index.html`): MIT. É curta, conhecida e deixa usar com crédito.
+  - **Textos e curadoria nossos** (`dados/`, `docs/`): CC BY 4.0, que deixa reutilizar com crédito. Quem não quiser uso comercial por terceiros escolhe CC BY-NC-SA 4.0.
+  - **De terceiros, fora das duas:** capas de vídeos e livros em `img/`, a fonte Hanken Grotesk, os cursos indicados e os números tirados do State of Data Brazil, que usa CC BY-NC-SA 4.0. O arquivo de licença precisa dizer isso.
+  - Licença aberta não se retira de quem já copiou. Na dúvida, consulte um profissional.
 - **Proteção da `main`.** Exigir pull request e o teste antes de integrar, nas configurações do GitHub.
 - **Revisor humano** da área do piloto.
 - **Relato privado de falha de segurança.** Ativar nas configurações do GitHub, para ninguém precisar abrir issue pública.

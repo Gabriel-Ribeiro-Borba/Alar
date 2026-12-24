@@ -1,6 +1,6 @@
 // Primeiro a rede, para ninguém ficar com versão velha. Sem internet, usa a cópia guardada na última visita.
 // Na instalação, guarda o conjunto inteiro que a página precisa: o que index.html carrega e os dados lidos depois.
-const CAIXA = "alar-1", DEPOIS = ["dados/projetos.md", "dados/projetos-areas.md", "dados/links.json", ...["base", "software", "dados", "infra", "seguranca", "criacao"].map(g => `dados/treino/${g}.json`)];
+const CAIXA = "alar-2", DEPOIS = ["dados/projetos.md", "dados/projetos-areas.md", "dados/links.json"];
 self.addEventListener("install", e => e.waitUntil((async () => {
   const r = await fetch("./"), t = await r.clone().text(), c = await caches.open(CAIXA); await c.put("./", r);
   await Promise.all([...[...t.matchAll(/(?:src|href)="((?:css|js|dados|img)\/[^"]+|favicon\.svg|manifest\.webmanifest)"/g)].map(m => m[1]), ...DEPOIS].map(u => c.add(u).catch(() => {}))); await self.skipWaiting();

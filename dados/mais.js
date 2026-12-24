@@ -95,3 +95,16 @@ window.FINAIS = {
   "rpa": ["Cobrança automática e educada", "Relatório mensal que se faz sozinho", "Cadastro sem digitação dupla", "Atendimento inicial por mensagem"],
   "ia": ["Assistente para o regimento da faculdade", "Triagem de mensagens de um comércio", "Leitor de editais com prazo", "Buscador de leis do município"]
 };
+// O que faz um projeto chamar atenção de quem contrata, por tipo de trabalho (o mesmo "tipo" de BRIEFS). Curto e fácil de ver em poucos minutos.
+window.DESTAQUES = {
+  codigo: ["Uma imagem ou vídeo curto do projeto funcionando, logo no alto do README.", "Um link que abre e funciona, sem precisar instalar nada, quando der.", "O problema de uma pessoa de verdade, e o que mudou para ela.", "Um teste ou uma lista do que você conferiu, inclusive o que costuma dar errado.", "Uma decisão difícil, contada em duas frases: o que escolheu e o que descartou."],
+  dados: ["A resposta na primeira linha, com número e período.", "Um gráfico só, que se entende sem explicação.", "Uma pergunta sobre algo que as pessoas conhecem: a cidade, o ônibus, o preço do mercado.", "A fonte com link e data, e o que os dados não permitem dizer.", "Os passos para outra pessoa chegar ao mesmo número."],
+  ia: ["Um número de acerto, medido com casos que você separou antes.", "A comparação com uma solução mais simples, mesmo que ela ganhe.", "Exemplos reais de erro, com o motivo provável.", "Quanto custa e quanto demora cada resposta.", "Um vídeo curto do sistema respondendo, e recusando quando deve."],
+  infra: ["Um desenho simples do ambiente, no alto do README.", "Um passo a passo que recria tudo do zero.", "Uma falha que você provocou, e quanto tempo levou para voltar.", "O custo por mês, e como desligar.", "Nenhuma senha publicada, com a explicação de onde elas ficam."],
+  seguranca: ["Um resumo de uma página que quem não é técnico entende.", "Que o alvo era seu ou autorizado, escrito logo no começo.", "Cada achado com a prova e a correção.", "A ordem do que resolver primeiro, com o motivo.", "O teste depois da correção, mostrando que funcionou."],
+  design: ["O problema em uma frase, antes de qualquer tela.", "O que você viu ou ouviu de pessoas reais.", "Uma ideia que falhou no teste, e o que mudou depois.", "O antes e o depois, lado a lado.", "Um texto que se lê em cinco minutos, com legenda nas imagens."],
+  produto: ["O problema com número ou fala de quem o vive.", "O que você decidiu não fazer, e por quê.", "Como saber se deu certo, definido antes.", "Um documento curto, que se lê em cinco minutos.", "O que faria você mudar de ideia."],
+  texto: ["Um exemplo seu, com um detalhe que só quem fez conhece.", "O mais importante logo na primeira frase.", "Palavras que alguém de fora entende na primeira leitura.", "Fonte para cada número."],
+  dispositivo: ["Um vídeo curto do aparelho funcionando.", "Fotos da montagem e o esquema de ligação.", "A lista de peças com preço.", "Uma tabela com a medida do sensor e a medida de referência.", "O que acontece quando falta rede ou energia."],
+  jogo: ["Um GIF ou vídeo de dez segundos com a parte mais divertida.", "Um link para jogar no navegador, quando der.", "Os controles escritos na página.", "O que mudou depois de ver outras pessoas jogando.", "Crédito e licença de cada arte e som."]
+};

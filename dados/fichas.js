@@ -1,6 +1,7 @@
 // Fichas dos recursos de etapas.js e dos livros. Formato em docs/DATABASE.md, seção "Ficha de recurso".
-// Vídeo só com v e ok: existência, título e canal conferidos; a descrição não pôde ser lida.
-// Recurso sem ficha: o site bloqueou a conferência automática. Confira no navegador antes de criar a ficha.
+// Só com v e ok: existência, título e autor conferidos; o conteúdo ainda não foi lido. Na tela, aparece como "Conferência pendente".
+// Recurso sem ficha: não foi possível abrir. Confira no navegador antes de criar a ficha.
+// O estado que a pessoa vê (verificado, pendente ou desatualizado) é calculado em D.material, em js/dominio.js.
 {
 const v = "2026-12-24", so = { v, ok: 1 };
 const PRO = "Atividades avaliadas e certificado exigem o plano pago.";
@@ -38,12 +39,13 @@ window.FICHAS = {
   "dados/pgex": { ...so, cobre: "Consultas básicas, JOINs, subconsultas, alteração de dados, agregação, datas, textos e consultas recursivas.", lic: "CC BY-SA 3.0" },
   "dados/excel-hashtag": so,
   "dados/powerbi-hashtag": so,
+  "dados/kaggle-pandas": so,
   "dados/pandas-hashtag": so,
 
   // Python profissional
   "pyprof/live-python": { ...so, cobre: "Seis episódios: ambientes virtuais, exceções, type hints, introdução ao pytest, fixtures e pyproject.toml." },
   "pyprof/pytest-fcc": { ...so, cobre: "Primeiros testes, testes em classes, fixtures, marcação, parametrização e mocking." },
-  "pyprof/pydantic": { cobre: "Criação de modelos, modelos aninhados, validação, erros, valores padrão, restrições e apelidos de campos.", lic: "MIT" },
+  "pyprof/pydantic": { ...so, cobre: "Criação de modelos, modelos aninhados, validação, erros, valores padrão, restrições e apelidos de campos.", lic: "MIT" },
   "pyprof/neetcode-py": so,
   "pyprof/pytest-hashtag": so,
   "pyprof/pydantic-hashtag": so,
@@ -199,6 +201,11 @@ window.FICHAS = {
   "livro/handbook": { ...so, barra: "O repositório é grátis e traz só o código. O livro é pago.", lic: "MIT (só o código)" },
   "livro/momtest": { ...so, barra: "Pago." },
   "livro/show": { ...so, barra: "Pago. A página é da edição em inglês." },
-  "livro/inspired": { ...so, barra: "Pago. A página é da edição em inglês." }
+  "livro/inspired": { ...so, barra: "Pago. A página é da edição em inglês." },
+
+  // Conferidos na página oficial em 24/12/2026. Antes, o site recusava a conferência automática.
+  "llm/cs230-8": { ...so, cobre: "Aula 8 do curso CS230, de Stanford, gravada no fim de 2025: agentes, prompts e RAG, em 1 hora e 50 minutos." },
+  "arquitetura/primer": { ...so, cobre: "Escala, latência, disponibilidade, cache, filas, bancos de dados e comunicação entre sistemas, com oito exercícios de projeto resolvidos.", falta: "Não há tradução pronta para o português.", lic: "CC BY 4.0" },
+  "ingles/latent": { ...so, barra: "O site também vende um plano pago. A página não diz se todo episódio é aberto." }
 };
 }

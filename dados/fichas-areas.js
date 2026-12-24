@@ -123,5 +123,15 @@ Object.assign(window.FICHAS ||= {}, {
   "dominio/pwsh": { v: "2026-12-24", ok: 1 },
   "dominio/intune": { v: "2026-12-24", ok: 1 },
   "suporte/google-ti": { v: "2026-12-24", ok: 1, barra: "Pago, com período de teste grátis." },
-  "suporte/cisco-suporte": { v: "2026-12-24", ok: 1, barra: "Exige cadastro." }
+  "suporte/cisco-suporte": { v: "2026-12-24", ok: 1, barra: "Exige cadastro." },
+
+  // Conferidos na página oficial em 24/12/2026. Antes, o site recusava a conferência automática.
+  "pipelines/de-zoomcamp": { v: "2026-12-24", ok: 1, barra: "Grátis. Há certificado só para quem acompanha a turma com prazos e entrega o projeto final. Sozinho, dá para fazer a qualquer hora, sem certificado.", antes: "Noções de programação e de SQL. Python ajuda, mas não é exigido.", cobre: "Contêineres, infraestrutura como código, orquestração, data warehouse, transformação, processamento em lote e em tempo real, com projeto final." },
+  "mlops/zoomcamp-mlops": { v: "2026-12-24", ok: 1, barra: "Grátis. Não houve turma em 2026, e só a turma dá certificado. O material completo está aberto.", antes: "Python, Docker, terminal, o básico de machine learning e cerca de um ano de programação.", cobre: "Registro de experimentos, orquestração, publicação, monitoramento e boas práticas, com projeto final." },
+  "cloud-prof/aws-builder": { v: "2026-12-24", ok: 1, barra: "Os cursos digitais são grátis, com conta. Parte dos laboratórios e da preparação para prova exige assinatura paga.", cobre: "Mais de 500 cursos sobre os serviços da AWS, com português do Brasil entre os idiomas." },
+  "seg-base/thm-pre": { v: "2026-12-24", ok: 1, barra: "As salas da lista são grátis. Exige conta grátis para abrir os laboratórios.", cobre: "As seis salas indicadas estão na lista de gratuitas: redes, DNS, HTTP, aplicações web e introdução à defesa." },
+  "soc/thm-soc": { v: "2026-12-24", ok: 1, barra: "As salas da lista são grátis. Exige conta grátis para abrir os laboratórios.", cobre: "As seis salas indicadas estão na lista de gratuitas: registros, SIEM, EDR, Windows, indicadores de ataque e phishing." },
+  "jogo-pub/itch": { v: "2026-12-24", ok: 1, barra: "Exige conta grátis no itch.io.", antes: "Um jogo exportado para o navegador.", cobre: "Criar a página do jogo, enviar o arquivo, escolher etiquetas, publicar e atualizar." },
+  "jogo-pub/jams": { v: "2026-12-24", ok: 1, cobre: "Agenda de jams abertas e futuras, com prazo, duração e número de participantes. Cada jam tem as próprias regras." },
+  "carreira/swyx": { v: "2026-12-24", ok: 1, cobre: "Por que registrar em público o que você aprende e como começar, em um texto curto de 2018.", leg: "A página aponta traduções para o português feitas pela comunidade" }
 });

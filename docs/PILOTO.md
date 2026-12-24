@@ -1,6 +1,6 @@
 # Piloto com estudantes
 
-Objetivo: ver se uma pessoa sozinha entende o que fazer, começa e consegue mostrar o que aprendeu. São 5 a 8 pessoas. A primeira sessão mostra problemas de uso; as quatro semanas, se a pessoa continua. Isso revela problemas de uso, mas não prova resultado de carreira.
+Objetivo: ver se uma pessoa sozinha entende o que fazer, começa e publica um projeto. São 5 a 8 pessoas. A primeira sessão mostra problemas de uso; as quatro semanas, se a pessoa continua. Isso revela problemas de uso, mas não prova resultado de carreira.
 
 ## Quem convidar
 
@@ -32,7 +32,7 @@ Peça para pensar em voz alta. Leia a tarefa e fique em silêncio.
 2. "Escolha uma área que te interesse e me conte o que essa pessoa faz no trabalho."
 3. "Comece a trilha. Qual é a primeira coisa que você faria hoje, e por quê?"
 4. "Imagine que você já sabe a primeira etapa. Descubra se dá para não repetir tudo."
-5. "Abra o treino de um assunto e responda. Depois me diga: o que mudou no seu progresso?"
+5. "Escolha um assunto que você não conhece. Depois me diga o que ele é e qual curso você faria primeiro."
 6. "Encontre o primeiro projeto e me diga quando ele estaria pronto."
 7. "Feche tudo. Agora abra de novo e continue de onde parou."
 
@@ -44,7 +44,7 @@ Marque cada uma como sem ajuda, com ajuda ou não conseguiu.
 - O que ela acha que é e não é.
 - Se entende por que aquele passo vem agora.
 - Se percebe custo, idioma e tempo antes de sair para o curso.
-- Se distingue material visto de competência mostrada.
+- Se entende que quem ensina é o curso, e não a Alar.
 - O que lê, o que pula e o que a faz desistir.
 
 Se pedir ajuda, responda: "O que você faria se eu não estivesse aqui?" Ajude depois de dois minutos e anote como falha.
@@ -56,15 +56,15 @@ A pessoa estuda no ritmo dela. Uma mensagem por semana: "O que você fez, e onde
 ## Sessão 2, 45 minutos
 
 1. "Mostre algo que você fez." Peça para explicar uma decisão e o que faria diferente.
-2. Dê uma situação pequena da competência que o site marca como demonstrada. Ela resolve?
-3. "Cole uma vaga e me diga o que falta para você."
+2. "Abra o seu GitHub e o seu LinkedIn. O que mudou neles?"
+3. "Cole uma vaga e me diga o que ela pede e o que você faria agora." Repare se a pessoa lê o mapa como nota ou desiste por não ter tudo.
 
 Depois, pergunte:
 
 - O que quase fez você desistir?
 - Conte a última vez que abriu a Alar. O que foi fazer?
 - Que parte você ignorou?
-- Em que o site estava errado sobre o que você sabe?
+- Algum curso indicado não valeu a pena?
 - O que você usaria se a Alar não existisse?
 
 Evite "você gostou?" e "você usaria?". As respostas costumam ser gentis.
@@ -77,8 +77,8 @@ São limites de trabalho. Com tão pouca gente, uma falha grave já basta para a
 |---|---|
 | 3 ou mais não sabem dizer o próximo passo | Refazer a tela inicial antes de qualquer função nova |
 | 3 ou mais não começam a primeira etapa em sete dias | Encurtar o começo e rever o primeiro material |
-| 2 ou mais têm competência marcada e não resolvem a situação | Endurecer as perguntas e a regra do nível |
-| 2 ou mais travam no mesmo material | Trocar o principal ou criar um reforço |
+| 2 ou mais acham que a Alar deveria ensinar o conteúdo | Rever os textos que explicam o que ela é |
+| 2 ou mais travam no mesmo material | Trocar o principal |
 | Qualquer pessoa perde progresso | Corrigir antes de convidar mais gente |
 | Alguém não consegue usar por acessibilidade | Corrigir antes de convidar mais gente |
 | Metade ou mais termina um projeto e sabe explicar | Repetir em uma segunda área da mesma família |

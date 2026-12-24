@@ -10,9 +10,9 @@ Resumo, em duas frases:
 Tarefas do dia a dia (5 a 7):
 Onde trabalha (empresa, time):
 O que se espera na entrada, no meio e de quem é experiente:
-O que a Alar não consegue validar:
+O que a Alar não cobre:
 O que precisa saber ou ter antes:
-Competências centrais, em ordem:
+Assuntos centrais, em ordem:
 Evidências que mostram capacidade:
 Cuidado ético da área:
 Prova de 30 minutos:
@@ -21,19 +21,15 @@ Fontes, com link e data:
 Revisor e próxima revisão:
 ```
 
-## Competência
+## Assunto
 
 ```text
 Id e nome, sem marca nem ferramenta quando possível:
-O que a pessoa passa a conseguir fazer:
-Nível 1, comportamento observável:
-Nível 2:
-Nível 3:
-Nível 4, com revisão de outra pessoa:
-Competências que sustentam esta:
-Etapas e materiais que ensinam:
-Exercícios:
-Evidências aceitas:
+O que é, para que serve e um exemplo, em até 330 letras:
+O que dá para fazer com isso:
+Assuntos que ajudam antes:
+Etapas e cursos que ensinam:
+Projetos que usam:
 Áreas que usam, e com que profundidade:
 Revisor e data:
 ```
@@ -64,14 +60,14 @@ Nome:
 Quem tem o problema e em que situação:
 O que a solução torna possível:
 Histórias (como, quero, para):
-Competências necessárias antes:
+Assuntos que ajudam antes:
 Requisitos, que dão para conferir:
 Qualidade (desempenho, segurança, acessibilidade, erro):
 O que fica de fora:
 Passos e horas:
 Entregas:
 Decisões que a pessoa vai defender:
-Rubrica (inicial, adequado, forte):
+O que faz ele chamar atenção:
 O que dá para crescer depois:
 Dados, licença, segurança e ética:
 Revisor e data:
