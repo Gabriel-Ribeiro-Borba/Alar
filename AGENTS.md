@@ -19,9 +19,11 @@ Os papéis estão em `.claude/agents/`: `pedagogia`, `curadoria`, `projetos`, `c
 - A etapa conclui com os cursos e os projetos essenciais feitos. "Já sei isto" dispensa os cursos pela palavra da pessoa, e nunca o projeto.
 - Um assunto (`#k-`) tem três situações: há projeto pronto, há curso marcado ou nada. Currículo, portfólio e comparação com vaga usam só isso.
 - Projeto `pronto` quer dizer que funciona. "Pronto para mostrar" é calculado: pede a lista "Antes de publicar" completa.
-- Endereços: `#a-` área, `#e-` etapa, `#p-` projeto, `#k-` assunto, `#c-` comparação de áreas, `#x-` desafio. Os antigos `#t-` e `#d-` levam ao assunto e à etapa.
+- Endereços: `#a-` área, `#e-` etapa, `#p-` projeto, `#k-` assunto, `#c-` comparação de áreas, `#x-` desafio (`#x-fim` é o resultado). Os antigos `#t-` e `#d-` levam ao assunto e à etapa.
 - Passo novo em etapa que já existe leva `desde: "AAAA-MM-DD"`, para não reabrir a etapa de quem já concluiu.
 - Progresso colado passa por `aceita`, em `js/estado.js`. Chave ou formato novo precisa entrar lá.
+- **Voltar** (`#voltar`, no topo) leva à tela de onde a pessoa veio, no mesmo ponto da página, e nunca sai do site. Quem abriu um link direto sobe para a tela que contém aquela (`acima`, em `js/app.js`). Tela nova precisa abrir por endereço `#`. Troca que não é tela nova usa `ir(h, null, true)`.
+- Refazer o teste de área apaga só `cfg:exp`. Nunca mexe no progresso nem na área.
 - Uma ação principal por tela. O dono já rejeitou excesso de carga e de informação.
 
 ## Como as áreas funcionam
@@ -134,9 +136,10 @@ node testes/verifica.mjs
 node testes/regras.mjs
 node testes/navegador.mjs 360 820 1280
 node testes/caminhos.mjs
+node testes/voltar.mjs
 ```
 
-O último precisa do Playwright. Além dele, no navegador (`python3 -m http.server`), confira também:
+Os três últimos precisam do Playwright. Além deles, no navegador (`python3 -m http.server`), confira também:
 
 - larguras de 360, 700, 1081 e 1400 px, sem rolagem lateral, nos temas claro e escuro;
 - marcar um passo, recarregar e ver que continua marcado;

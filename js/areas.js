@@ -62,7 +62,7 @@ const salario = a => { const c = a.cf, s = a.sod;
   if (s) return `<table class="sal"><tbody>${s.map(([n, v, k]) => `<tr><th>${n}</th><td>${v}</td><td class="meta">${k} respostas</td></tr>`).join("")}</tbody></table><p class="fonte">Faixa do meio por nível, no fim de 2025. ${a.sodnota || "Cálculo próprio sobre os dados abertos."} ${fora(FONTES.sod[1], FONTES.sod[0])}.</p>`;
   return "<p>Não encontrei uma pesquisa brasileira aberta com amostra boa para esta área, então prefiro não dar um número. Olhe vagas reais da sua região.</p>"; };
 function vArea(id) {
-  const a = AREAS.find(x => x.id === id); if (!a) return UI.ir("areas");
+  const a = AREAS.find(x => x.id === id); if (!a) return UI.ir("areas", null, true);
   visitar(escolhida() === a.id ? "" : a.id); const c = conta(a), minha = escolhida() === a.id, k = CARREIRAS[a.id], li = L => `<ul class="simples-l">${L.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
   const trilha = com(a, () => { let n = 0; return FASES.map((f, i) => `<details class="nivel" ${i ? "" : "open"}><summary><div><span class="meta">Nível ${i + 1} de ${FASES.length}</span><h3>${esc(f.nome)}</h3><p>${esc(f.texto)}</p></div><span class="quanto">${br(c.niveis[i])} h<small>${UI.semanas(Math.max(1, c.niveis[i]))}</small></span></summary><ol>${ETAPAS.filter(e => e.fase === f.id).map(e => UI.linhaEtapa(e, null, ++n)).join("")}</ol></details>`).join(""); });
   const port = com(a, () => PORTFOLIO.map(v => `<li><b>${esc(v.n)}.</b> ${esc(v.d)}</li>`).join(""));
@@ -101,7 +101,7 @@ function vComparar(ids) {
     <section class="duvida"><h2>Ainda em dúvida?</h2><p>Faça os dois desafios, dois minutos cada, e veja qual você quis repetir.</p><div class="acoes"><a class="botao cheio" href="#x-${dA}">${esc(nome(dA))}</a><a class="botao cheio" href="#x-${dB}">${esc(nome(dB))}</a></div>
     <p>${comum.length ? `As duas têm ${comum.length === 1 ? "uma etapa" : comum.length + " etapas"} em comum: ${esc(comum.map(e => e.nome).join(", ").replace(/, ([^,]*)$/, " e $1"))}. Se você mudar de ideia, isso não se perde.` : "As duas não têm etapas de estudo em comum."}</p></section>
     <p class="fonte">Salários: ${fora(FONTES.cf[1], FONTES.cf[0])} e ${fora(FONTES.sod[1], FONTES.sod[0])}. As cenas são exemplos do dia a dia, e cada empresa divide o trabalho do seu jeito.</p></div>`;
-  $("#c-a").onchange = e => UI.ir(`c-${e.target.value}-${B}`); $("#c-b").onchange = e => UI.ir(`c-${A}-${e.target.value}`);
+  $("#c-a").onchange = e => UI.ir(`c-${e.target.value}-${B}`, null, true); $("#c-b").onchange = e => UI.ir(`c-${A}-${e.target.value}`, null, true);
 }
 
 // ---------- criador de imagem para o post ----------

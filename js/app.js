@@ -133,7 +133,7 @@ const passoHTML = ({ p, no }) => { const ok = P.feito(p); return `<li class="pas
 const cartao = p => `<li id="i-${p.id}">${p.y ? fora(p.u, foto(p.y), "capa").replace("<a ", '<a tabindex="-1" aria-hidden="true" ') : ""}<div><h4>${fora(p.u, esc(p.n))}</h4><p class="autor">${esc(p.a)}</p><p>${esc(p.p)}</p><p class="meta">${meta(p)}. ${Confianca.estadoHTML(p)}</p>${partes(p)}<button class="texto-b" data-op="${p.k}" aria-pressed="${P.feito(p)}">${P.feito(p) ? "Concluído" : "Marcar como feito"}</button></div></li>`;
 const livroHTML = (id, nota) => { const l = LIVROS[id]; return `<li>${fora(l.u, l.sem ? `<span class="lombada">${esc(l.n)}</span>` : `<img src="img/livros/${id}.webp" alt="" loading="lazy">`, "livro").replace("<a ", '<a tabindex="-1" aria-hidden="true" ')}<h4>${fora(l.u, esc(l.n))}</h4><p class="autor">${esc(l.a)}</p><p>${esc(nota || l.d)}</p><p class="meta">Em ${l.l === "pt" ? "português" : "inglês"}, ${esc(l.c)}${l.q ? ". " + fora(l.q[1], esc(l.q[0])) : ""}</p></li>`; };
 function vEtapa(id, foco) {
-  const e = Z.etapa[id]; if (!e) return ir("inicio");
+  const e = Z.etapa[id]; if (!e) return ir("inicio", null, true);
   const s = P.situacao(e), L = e.trilha ? TRILHAS : ETAPAS, i = L.indexOf(e), prox = i >= 0 && L[i + 1], at = P.atual(), lig = Object.entries(LIGA[e.id]?.c || {}), oq = lig.filter(([c, n]) => (n > 1 || lig.every(x => x[1] < 2)) && !["carreira", "comunicar"].includes(c)).map(x => x[0]), antes = D.antes(e), rec = E.ler("rec:" + e.id), tr = !e.trilha;
   const antigos = ["explica", "volta7", "volta30"].map(k => E.ler(`txt:${e.id}/${k}`, "")).filter(Boolean); // respostas de quando a etapa pedia uma explicação
   const G = [["pt", "Em português"], [undefined, "Outros caminhos"], ["fundo", "Para ir mais fundo"]].map(([g, t]) => [t, (e.opcoes || []).filter(o => o.g === g && !P.passos(e).some(x => x.p === o))]).filter(x => x[1].length);
@@ -368,10 +368,30 @@ function vHoras() {
 
 // ---------- rotas ----------
 let irPara = null;
-window.UI = { aviso, foto, ir, linhaEtapa, linhaP, meta, fora, hs, semanas, leveza, abas: seg, abasDiario: abas };
+window.UI = { aviso, foto, ir, fixa: h => fixa(h), linhaEtapa, linhaP, meta, fora, hs, semanas, leveza, abas: seg, abasDiario: abas };
 const V = { areas: () => Areas.vAreas(), inicio: vInicio, vaga: vVaga, horas: vHoras, projetos: vProjetos, linkedin: vLinkedin, biblioteca: vBiblioteca, mercado: vMercado, diario: vDiario, competencias: Guia.vAssuntos, comecar: Guia.vComecar, nivelar: Guia.vNivelar, portfolio: Portfolio.vPortfolio, comparar: Carreira.vComparar, entrevista: Carreira.vEntrevista, curriculo: Carreira.vCurriculo, sobre: Confianca.vSobre, ajustes: Confianca.vAjustes, editorial: Confianca.vEditorial };
 const PAI = { horas: "diario", ajustes: "diario", portfolio: "projetos", comparar: "vaga", entrevista: "vaga", curriculo: "vaga" }, TIT = { inicio: "Trilha", areas: "Áreas", comecar: "Ponto de partida", nivelar: "O que você já sabe", portfolio: "Meu portfólio", comparar: "Comparar com uma vaga", entrevista: "Entrevista", curriculo: "Currículo", sobre: "Sobre", ajustes: "Ajustes", editorial: "Painel editorial", horas: "Horas complementares", mercado: "Mercado" };
-function ir(h, sec) { if (sec?.startsWith("i-proj-")) { h = "p-" + sec.slice(7); sec = null; } irPara = sec || null; if (location.hash === "#" + h) troca(() => rota()); else location.hash = h; }
+// noLugar: a tela nova ocupa o lugar da atual, e "voltar" não passa de novo por ela
+function ir(h, sec, noLugar) { if (sec?.startsWith("i-proj-")) { h = "p-" + sec.slice(7); sec = null; } irPara = sec || null; if (noLugar) { fixa(h); queueMicrotask(() => { troca(() => rota()); tela.focus({ preventScroll: true }); }); } else if (location.hash === "#" + h) troca(() => rota()); else location.hash = h; }
+// ---------- voltar ----------
+// Cada tela aberta guarda no histórico do navegador a sua posição. Assim o botão sabe se existe uma tela anterior dentro da Alar, e nunca sai do site.
+// visto: como a pessoa deixou cada tela (endereço, altura e o que estava aberto), para voltar ao mesmo ponto.
+let pos = -1, voltando = 0; const visto = {}; history.scrollRestoration = "manual";
+const fixa = (h, p = pos) => history.replaceState({ alar: p }, "", "#" + h);
+const guardaTela = h => visto[pos] = { h, y: scrollY, d: $$("details", tela).map(x => x.open) };
+function situa() { const s = history.state?.alar, antes = pos; if (Number.isInteger(s)) { pos = s; return s === antes ? null : visto[s]; } delete visto[++pos]; history.replaceState({ alar: pos }, ""); return null; }
+// Quem abriu um link direto não tem tela anterior: sobe para a tela que contém esta. No começo, não há para onde voltar.
+function acima(h) {
+  const id = Areas.escolhida(), casa = id ? "inicio" : "areas", t = h.slice(2);
+  if (h === casa || h === "inicio") return null; if (/^p-/.test(h) && Z.projeto[t]) return "e-" + Z.projeto[t].est; if (/^[ek]-/.test(h) && !id) return "a-" + contexto(h).id;
+  return /^k-/.test(h) ? "competencias" : /^[acx]-/.test(h) || h === "experimente" ? "areas" : PAI[h] || casa;
+}
+$("#voltar").onclick = () => {
+  if (voltando) return; const h = location.hash.slice(1) || "inicio", de = pos; if (de < 1) return ir(acima(h) || "inicio", null, true);
+  // Se o navegador não deixar usar o histórico, abre a tela anterior por conta própria
+  voltando = setTimeout(() => { voltando = 0; if (pos !== de) return; const v = visto[de - 1]?.h || acima(h) || "inicio"; guardaTela(h); fixa(v, de - 1); troca(() => rota()); }, 700); history.back();
+};
+
 // Troca de tela com transição suave, onde o navegador permite
 // As capas visíveis nas duas telas viajam de um lugar ao outro.
 const nomeia = () => { const v = new Set(); for (const i of $$('img[src^="img/v/"]', tela)) { const r = i.getBoundingClientRect(), n = "v-" + i.getAttribute("src").slice(6, -5); if (r.bottom > 62 && r.top < innerHeight && r.width && !v.has(n)) { v.add(n); i.style.viewTransitionName = n; } } };
@@ -401,21 +421,22 @@ function ondeEstou(c, h) {
 function rota(manter) {
   // Endereços de quando havia treino (#t-) e diagnóstico (#d-): levam ao assunto e à etapa
   if (/^#[td]-/.test(location.hash)) return location.replace(location.hash.replace("#t-", "#k-").replace("#d-", "#e-"));
-  const h = location.hash.slice(1) || "inicio", y = scrollY; Tutor.contexto(null);
+  const h = location.hash.slice(1) || "inicio", y = scrollY, antes = situa(); Tutor.contexto(null);
   const id = Areas.escolhida(), et = h.startsWith("e-"), ar = h.startsWith("a-"), pr = h.startsWith("p-"), co = h.startsWith("k-"), cp = h.startsWith("c-"), ex = h === "experimente" || h.startsWith("x-"), livre = ar || cp || ex || ["areas", "mercado", "sobre", "editorial"].includes(h) || h === "ajustes" && !id, base = livre || h === "comecar" || h === "nivelar" ? "" : PAI[h] || (pr ? "projetos" : co ? "competencias" : V[h] ? h : "inicio");
   const ctx = contexto(h); if (Z.area?.id !== ctx.id) Z.usar(ctx.id); if (E.modo === "nuvem" || !window.claude?.use) ETAPAS.forEach(P.confere); // quem já tinha terminado antes ganha a data da conclusão
   const falta = !id && !Areas.visita() && PEDE.includes(h);
   $("#nav").innerHTML = NAV.map(([k, v]) => `<a href="#${k}" ${k === base ? 'aria-current="page"' : ""}>${v}</a>`).join(""); { const n = $("#nav"), a = $("[aria-current]", n); n.scrollLeft = a ? a.offsetLeft - n.offsetLeft - 60 : 0; }
-  const at = $("#area"); at.hidden = $("#nav").hidden = !id; if (id) at.textContent = AREAS.find(a => a.id === id).nome; document.body.classList.toggle("sem-area", !id);
+  const at = $("#area"); at.hidden = $("#nav").hidden = !id; if (id) at.innerHTML = `<span>${esc(AREAS.find(a => a.id === id).nome)}</span>`; document.body.classList.toggle("sem-area", !id);
   if (falta || !id && h === "inicio") Areas.vAreas(falta ? h : ""); else if (et) vEtapa(h.slice(2)); else if (pr) vProjeto(h.slice(2)); else if (ar) Areas.vArea(h.slice(2)); else if (cp) Areas.vComparar(h.slice(2)); else if (ex) Exp.vExperimente(h.startsWith("x-") ? h.slice(2) : null); else if (co) Guia.vAssunto(h.slice(2)); else (V[h] || V.inicio)();
   if (!falta) { const o = ondeEstou(ctx, h); if (o) { tela.insertAdjacentHTML("afterbegin", o); const b = $("[data-adota]", tela); if (b) b.onclick = () => Areas.adotar(b.dataset.adota); } }
   if (E.modo === "erro") tela.insertAdjacentHTML("afterbegin", '<p class="alerta">Não consegui salvar na sua conta. Seu progresso está guardado neste navegador e será enviado quando você recarregar a página.</p>');
-  relogio(); document.title = `${et ? Z.etapa[h.slice(2)]?.nome || "Trilha" : pr ? Z.projeto[h.slice(2)]?.titulo || "Projetos" : ar ? AREAS.find(a => a.id === h.slice(2))?.nome || "Áreas" : cp ? "Comparar áreas" : ex ? "Experimente" : co ? D.comp(h.slice(2))?.n || "Assuntos" : TIT[h] || NAV.find(x => x[0] === h)?.[1] || "Trilha"} | Alar`;
+  $("#voltar").hidden = pos < 1 && !acima(h); relogio(); document.title = `${et ? Z.etapa[h.slice(2)]?.nome || "Trilha" : pr ? Z.projeto[h.slice(2)]?.titulo || "Projetos" : ar ? AREAS.find(a => a.id === h.slice(2))?.nome || "Áreas" : cp ? "Comparar áreas" : ex ? "Experimente" : co ? D.comp(h.slice(2))?.n || "Assuntos" : TIT[h] || NAV.find(x => x[0] === h)?.[1] || "Trilha"} | Alar`;
   if (manter === true) return scrollTo(0, y);
   if (irPara) { const s = $("#" + CSS.escape("s-" + irPara)) || document.getElementById(irPara) || $("#i-" + CSS.escape(irPara.split("/").at(-1))); irPara = null; if (s) { if (s.matches("details")) s.open = true; s.scrollIntoView({ block: "start" }); s.classList.add("achado"); return; } }
-  scrollTo(0, 0);
+  if (antes) { const L = $$("details", tela); if (L.length === antes.d.length) L.forEach((x, i) => x.open = antes.d[i]); }
+  scrollTo(0, antes?.y || 0);
 }
-addEventListener("hashchange", () => { const d = $("#dialogo"); if (d.open) d.close("volta"); troca(() => rota()); tela.focus({ preventScroll: true }); });
+addEventListener("hashchange", ev => { clearTimeout(voltando); voltando = 0; guardaTela(new URL(ev.oldURL).hash.slice(1) || "inicio"); const d = $("#dialogo"); if (d.open) d.close("volta"); troca(() => rota()); tela.focus({ preventScroll: true }); });
 document.addEventListener("click", async e => {
   const a = e.target.closest?.("[data-ir]"); if (a) { e.preventDefault(); ir(a.getAttribute("href").slice(1), a.dataset.ir); return; }
   const c = e.target.closest?.("[data-copia]"); if (c) { try { await navigator.clipboard.writeText(c.parentElement.querySelector("code").textContent); c.textContent = "Copiado"; } catch { c.textContent = "Selecione e copie"; } setTimeout(() => c.textContent = "Copiar", 1800); }
