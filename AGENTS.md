@@ -94,7 +94,6 @@ Diga o que testou e o que não testou.
 
 ## O que falta
 
-- [ ] Ativar o GitHub Pages em Settings, Pages, branch `main`, pasta `/ (root)`. Só o dono consegue.
 - [ ] Testar o tutor respondendo dentro do claude.ai na versão atual.
 - [ ] Abrir os links abaixo, que ainda não foram conferidos, e corrigir os que falharem:
   - Tutorial oficial do Python: <https://docs.python.org/pt-br/3/tutorial/>
