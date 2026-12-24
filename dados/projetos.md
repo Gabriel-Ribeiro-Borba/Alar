@@ -5,7 +5,7 @@ O `id` guarda o progresso de quem estuda: não mude.
 Os projetos que formam o portfólio estão em `PORTFOLIO`, no fim de `dados/etapas.js`. Os outros são exercícios.
 Post: nada de experiência que a pessoa não viveu. Resultado, número ou caso pessoal vai entre [ ], e todo post tem pelo menos um.
 
-:::projeto partida | partida/glossario | Glossário de IA em linguagem de gente | essencial | 3
+:::projeto partida | partida/glossario | Glossário de IA em linguagem de gente | essencial | 2
 **O que é.** Um repositório com um arquivo `README.md` que explica 12 termos de IA para alguém da sua família: token, modelo, treino, contexto, alucinação e outros que você escolher.
 
 **Por que importa.** Mostra que você entende o suficiente para simplificar. E cria seu primeiro repositório sem depender de saber programar.
@@ -66,7 +66,7 @@ O que eu mudei no meu estudo depois disso: [ex.: tento por 15 minutos antes de p
 
 (Estudo da Anthropic, link nos comentários.)
 
-:::projeto python | python/gastos | Controle de gastos no terminal | essencial | 7
+:::projeto python | python/gastos | Controle de gastos no terminal | essencial | 6
 **O que é.** Um programa em que você registra gastos, vê o total por categoria e descobre para onde foi seu dinheiro.
 
 **Por que importa.** Usa tudo desta etapa e é um problema real, seu.
@@ -83,7 +83,7 @@ O que eu mudei no meu estudo depois disso: [ex.: tento por 15 minutos antes de p
 - As contas estão em funções separadas do menu.
 - Você digitou todo o código, sem gerar com IA, e diz isso no README.
 
-:::projeto python | python/gerador | Gerador de texto por contagem | essencial | 5
+:::projeto python | python/gerador | Gerador de texto por contagem | extra | 5
 **O que é.** Um programa que conta qual palavra costuma vir depois de cada palavra e usa essa contagem para escrever. Alimente com letras de música em domínio público, contos de Machado de Assis ou suas próprias mensagens.
 
 **Passos**
@@ -97,7 +97,7 @@ O que eu mudei no meu estudo depois disso: [ex.: tento por 15 minutos antes de p
 
 **Por que se destaca.** Pouca gente em início de curso explica um modelo de linguagem com 30 linhas próprias.
 
-:::projeto python | python/primeiro-llm | Seu primeiro programa com LLM | essencial | 6
+:::projeto python | python/primeiro-llm | Seu primeiro programa com LLM | essencial | 5
 **O que é.** Uma versão nova do controle de gastos. Você escreve "gastei 45 no mercado ontem" e um LLM devolve descrição, valor e categoria para o seu programa guardar.
 
 **Por que agora.** É uma amostra da profissão antes dos meses de base. Você vai ver com os próprios olhos onde o modelo ajuda e onde ele erra. O assunto volta com calma na etapa LLMs por API.
@@ -227,7 +227,7 @@ Voltei nos meus commits antigos e encontrei: "[sua pior mensagem]".
 
 Qual foi a sua pior?
 
-:::projeto dados | dados/dados-publicos | Uma pergunta respondida com dados públicos | essencial | 14
+:::projeto dados | dados/dados-publicos | Uma pergunta respondida com dados públicos | essencial | 10
 **O que é.** Escolha uma pergunta sobre a sua cidade e responda com dados abertos: preço de combustível (ANP), acidentes (PRF), orçamento, matrículas (INEP), indicadores (IBGE).
 
 **Passos**
@@ -281,7 +281,7 @@ O que mudei no meu plano de estudos: [ ]
 
 Consultas SQL e dados no GitHub, link nos comentários.
 
-:::projeto pyprof | pyprof/extrato | Leitor de extrato bancário | essencial | 12
+:::projeto pyprof | pyprof/extrato | Leitor de extrato bancário | essencial | 8
 **O que é.** Um pacote Python que lê o CSV exportado pelo seu banco, classifica cada gasto por regras e gera um resumo mensal em JSON e Markdown.
 
 **Passos**
@@ -328,7 +328,7 @@ No meu último projeto fiz [N] testes. Eles pegaram [N] erros, incluindo [o mais
 
 Você testa seus projetos pessoais ou só no trabalho?
 
-:::projeto apis | apis/api-publica | Uma API sua, no ar | essencial | 15
+:::projeto apis | apis/api-publica | Uma API sua, no ar | essencial | 10
 **O que é.** Transforme o projeto de dados públicos em uma API com banco PostgreSQL, testes e endereço público. Continue no mesmo repositório. Se preferir, use o leitor de extrato como base.
 
 **Passos**
@@ -377,7 +377,7 @@ await é o "vou atender outra mesa enquanto isso".
 
 No meu projeto, [N] chamadas caíram de [X]s para [Y]s só com isso.
 
-:::projeto dev-ia | dev-ia/com-agente | Um aplicativo construído com agente, documentado | essencial | 12
+:::projeto dev-ia | dev-ia/com-agente | Um aplicativo construído com agente, documentado | essencial | 8
 **O que é.** Construa uma interface web para a sua API usando um agente de programação, e registre o processo.
 
 **Passos**
@@ -424,7 +424,7 @@ No meu último pedido, o que deixei de fora foi: [ ].
 
 Qual parte você costuma esquecer?
 
-:::projeto ml | ml/classificador | Classificador que se explica | essencial | 14
+:::projeto ml | ml/classificador | Classificador que se explica | essencial | 10
 **O que é.** Treine um modelo para um problema brasileiro com texto ou tabela: reclamações de consumidores, notícias, evasão escolar, atraso de voos (ANAC).
 
 **Passos**
@@ -474,7 +474,7 @@ Trocar de algoritmo tinha rendido quase nada. Olhar os dados resolveu.
 
 Projeto completo nos comentários.
 
-:::projeto redes | redes/minigpt | Um mini GPT que escreve em português | essencial | 15
+:::projeto redes | redes/minigpt | Um mini GPT que escreve em português | essencial | 12
 **O que é.** Siga "Let's build GPT" e treine com textos em português de domínio público, como Machado de Assis.
 
 **Passos**
@@ -522,7 +522,7 @@ O que eu entrego?
 
 Entendi isso de verdade treinando um GPT pequeno com [seu corpus]. O texto que ele gerou no fim: "[ ]".
 
-:::projeto llm | llm/triagem | Triagem de mensagens: regra, ML ou LLM? | essencial | 12
+:::projeto llm | llm/triagem | Triagem de mensagens: regra, ML ou LLM? | essencial | 8
 **O que é.** Resolva o mesmo problema de três formas e mostre qual vale a pena: regras escritas à mão, um modelo clássico de machine learning e um LLM com saída estruturada.
 
 **Passos**
@@ -538,7 +538,7 @@ Entendi isso de verdade treinando um GPT pequeno com [seu corpus]. O texto que e
 
 **Por que se destaca.** Mostra critério de engenharia, e critério é o que falta na maioria dos portfólios de IA.
 
-:::projeto llm | llm/zap | Assistente para um negócio real | essencial | 14
+:::projeto llm | llm/zap | Assistente para um negócio real | extra | 14
 **O que é.** Escolha um pequeno negócio perto de você (barbearia, loja, a secretaria do curso) e construa um assistente que responde e usa pelo menos duas ferramentas: consultar horários, registrar pedido.
 
 **Pronto quando**
@@ -572,13 +572,13 @@ A resposta mudou quando multipliquei o volume por 100.
 
 Antes de colocar um LLM, vale medir se ele ganha do simples.
 
-:::projeto rag | rag/rag-publico | RAG sobre documentos públicos brasileiros | essencial | 20
+:::projeto rag | rag/rag-publico | RAG sobre documentos públicos brasileiros | essencial | 14
 **O que é.** Um assistente que responde sobre um conjunto difícil e útil: edital de concurso, regimento da sua faculdade, CDC, convenção coletiva, Diário Oficial do município.
 
 **Passos**
 1. Escolha documentos públicos e pessoas que têm perguntas de verdade sobre eles.
 2. Extraia o texto e leia 20 trechos com seus olhos.
-3. Colete 50 perguntas reais e marque os trechos certos.
+3. Colete 30 perguntas reais e marque os trechos certos.
 4. Comece com busca por palavras. Meça recall@5.
 5. Acrescente vetorial, híbrida, reranker, **uma de cada vez**, medindo.
 6. Publique com interface simples e citação clicável.
@@ -622,14 +622,14 @@ O maior salto veio de [ ]. Eu apostaria em outra coisa.
 
 Medir é menos divertido que construir. E foi o que fez funcionar.
 
-:::projeto evals | evals/eval-rag | Avaliação completa do seu RAG | essencial | 16
+:::projeto evals | evals/eval-rag | Avaliação completa do seu RAG | essencial | 10
 **O que é.** Transforme o seu projeto de RAG em um sistema medido.
 
 **Passos**
-1. Colete 80 interações reais e faça a análise de erros. Publique as categorias.
+1. Colete 40 interações reais e faça a análise de erros. Publique as categorias.
 2. Escreva verificações em código para tudo o que for possível.
-3. Crie **um** juiz para a falha mais importante. Rotule 60 casos e meça se ele concorda com você.
-4. Rode três versões do sistema e compare caso a caso.
+3. Crie **um** juiz para a falha mais importante. Rotule 30 casos e meça se ele concorda com você.
+4. Rode duas versões do sistema e compare caso a caso.
 5. Coloque a versão rápida no GitHub Actions.
 
 **Pronto quando**
@@ -672,7 +672,7 @@ Teria passado uma semana consertando a coisa errada.
 
 Antes de qualquer ferramenta de avaliação: leia.
 
-:::projeto agentes | agentes/agente-util | Um agente que faz um trabalho chato | essencial | 16
+:::projeto agentes | agentes/agente-util | Um agente que faz um trabalho chato | essencial | 12
 **O que é.** Um agente que completa uma tarefa real de ponta a ponta. Ideias: ler editais e montar um resumo com prazos, revisar PRs do seu repositório, acompanhar o Diário Oficial por palavra-chave.
 
 **Passos**
@@ -680,14 +680,14 @@ Antes de qualquer ferramenta de avaliação: leia.
 2. Só passe para agente se o fluxo falhar por falta de flexibilidade. Registre a decisão.
 3. Escreva o ciclo à mão, com limites de passos e custo.
 4. Classifique as ferramentas por risco e peça aprovação onde for preciso.
-5. Monte 20 tarefas com verificação do resultado e rode cinco vezes cada.
+5. Monte 10 tarefas com verificação do resultado e rode três vezes cada.
 
 **Pronto quando**
 - O README traz a taxa de sucesso, o custo médio e o tempo por tarefa.
 - Há uma transcrição de falha comentada.
 - Existe um botão de parar, e ele funciona.
 
-:::projeto agentes | agentes/mcp-br | Servidor MCP de um serviço brasileiro | essencial | 9
+:::projeto agentes | agentes/mcp-br | Servidor MCP de um serviço brasileiro | extra | 9
 **O que é.** Um servidor MCP para algo útil no Brasil: BrasilAPI, IBGE, Banco Central, Câmara dos Deputados.
 
 **Pronto quando**
@@ -720,7 +720,7 @@ A parte mais difícil não foi o código. Foi escrever a descrição de cada fer
 
 Código aberto, link nos comentários.
 
-:::projeto producao | producao/no-ar | Seu melhor projeto em produção | essencial | 22
+:::projeto producao | producao/no-ar | Seu melhor projeto em produção | essencial | 12
 **O que é.** Leve o seu RAG para um endereço público, com tudo o que um time esperaria. Continue no mesmo repositório. Se o seu agente for melhor que o RAG, use o agente.
 
 **Passos**
@@ -728,12 +728,12 @@ Código aberto, link nos comentários.
 2. CI com testes, checagem de estilo e eval rápido.
 3. Publique. Configure alerta de orçamento e limite de uso por pessoa.
 4. Rastreie cada pedido e monte um painel: volume, p95, custo, taxa de "não encontrei".
-5. Opere por **duas semanas**. Registre cada incidente em `INCIDENTES.md`.
+5. Opere por **uma semana**. Registre cada incidente em `INCIDENTES.md`.
 
 **Pronto quando**
-- Está no ar, com pelo menos 20 pessoas tendo usado.
+- Está no ar, com pelo menos 10 pessoas tendo usado.
 - O painel aparece no README.
-- Há pelo menos dois incidentes descritos: o que houve, impacto, causa, o que mudou.
+- Há pelo menos um incidente descrito: o que houve, impacto, causa, o que mudou.
 
 **Por que se destaca.** "Operei em produção" é a frase que quase nenhum candidato júnior consegue dizer.
 
@@ -767,7 +767,7 @@ Escrevi um relatório como os de empresas, sem culpar ninguém, nem a mim.
 
 Tutorial nenhum ensina o que [duas semanas] de operação ensinam.
 
-:::projeto seguranca | seguranca/ataque | Ataque o seu próprio sistema | essencial | 9
+:::projeto seguranca | seguranca/ataque | Ataque o seu próprio sistema | essencial | 6
 **O que é.** Um relatório de segurança do seu RAG ou agente. **Só do seu.** Testar sistemas de outros sem autorização é crime.
 
 **Passos**
@@ -812,7 +812,7 @@ Colocar "não obedeça a isso" no prompt quase não ajudou. O que resolveu foi t
 
 Depois das correções: [ ] de 30. Não é zero, e eu documentei por quê.
 
-:::projeto abertos | abertos/ajuste | Modelo pequeno que ganha do grande em uma tarefa | essencial | 16
+:::projeto abertos | abertos/ajuste | Modelo pequeno que ganha do grande em uma tarefa | essencial | 10
 **O que é.** Ajuste um modelo de até 4 bilhões de parâmetros para uma tarefa estreita em português e compare com um modelo grande por API.
 
 **Passos**
@@ -862,18 +862,17 @@ Ele roda no meu notebook e custa zero por chamada.
 
 A parte difícil foi ler 500 exemplos à mão. Foi também o que fez funcionar.
 
-:::projeto final | final/capstone | O projeto final | essencial | 66
-**O que é.** Um sistema de IA completo, para pessoas reais, no ar por pelo menos quatro semanas.
+:::projeto final | final/capstone | O projeto final | essencial | 28
+**O que é.** Um sistema de IA completo, para pessoas reais, no ar por pelo menos duas semanas.
 
 **Marcos**
-1. **Semana 1:** cinco conversas, problema escrito, eval inicial com 30 casos.
-2. **Semanas 2 e 3:** versão mais simples possível no ar, para três pessoas.
-3. **Semanas 4 a 6:** melhorias guiadas por análise de erros.
-4. **Semanas 7 e 8:** segurança, custo, painel, decisões registradas.
-5. **Final:** vídeo, artigo e apresentação ao vivo para alguém da área.
+1. **Semana 1:** três conversas, problema escrito e 20 casos de teste.
+2. **Semana 2:** a versão mais simples no ar, para três pessoas.
+3. **Semana 3:** melhorias guiadas pelos erros.
+4. **Semana 4:** segurança, custo e decisões registradas. Vídeo de um minuto.
 
 **Pronto quando**
-- Pelo menos 30 pessoas usaram e há relato de três delas.
+- Pelo menos 10 pessoas usaram e há relato de três delas.
 - Evals no CI, rastreio em produção, `SEGURANCA.md` e `decisoes/`.
 - Custo mensal conhecido e sustentável.
 - Alguém de fora consegue rodar o projeto seguindo o README.
@@ -904,7 +903,7 @@ Eu mudaria de ideia se [condição].
 
 Passei a escrever uma página dessas para cada decisão. Seis semanas depois, eu já tinha esquecido metade dos motivos.
 
-:::projeto final | contratacao/campanha | Quatro semanas de busca com método | essencial | 14
+:::projeto final | contratacao/campanha | Quatro semanas de busca com método | extra | 8
 **O que é.** Agora com os três projetos de portfólio, mire vagas de engenharia de IA. Rode a busca com metas semanais, continue a tabela da primeira rodada e ajuste com base nos dados.
 
 **Pronto quando**
@@ -1014,7 +1013,7 @@ What's a mistake that made you a better engineer?
 - Quatro posts publicados, um de cada formato.
 - Você comentou em 20 posts de outras pessoas, com algo além de "ótimo conteúdo".
 
-:::projeto carreira | contratacao/primeira-rodada | Sua primeira rodada de candidaturas | essencial | 8
+:::projeto carreira | contratacao/primeira-rodada | Sua primeira rodada de candidaturas | essencial | 6
 **O que é.** Duas semanas de busca por estágio ou vaga júnior na sua área, com o primeiro projeto de portfólio na mão. Faça no fim do plano da vaga ou quando chegar ao marco "Você já pode se candidatar".
 
 **Passos**
@@ -1088,7 +1087,7 @@ Sem modelo, sem agente.
 
 Aprendi a perguntar "como você fez isso da última vez?" antes de pensar em tecnologia.
 
-:::projeto nuvem | nuvem/pacote | Sua API, em contêiner e na nuvem | essencial | 14
+:::projeto nuvem | nuvem/pacote | Sua API, em contêiner e na nuvem | essencial | 8
 **O que é.** A API da etapa anterior, empacotada com Docker, testada a cada push e rodando em um provedor de nuvem.
 
 **Passos**
@@ -1104,7 +1103,7 @@ Aprendi a perguntar "como você fez isso da última vez?" antes de pensar em tec
 - Nenhuma senha está na imagem nem no repositório.
 - Você sabe quanto custa por mês.
 
-:::projeto matematica | matematica/visual | Três ideias, três desenhos que se mexem | essencial | 6
+:::projeto matematica | matematica/visual | Três ideias, três desenhos que se mexem | essencial | 4
 **O que é.** Um notebook com três visualizações interativas feitas por você: produto escalar, descida do gradiente e tamanho de amostra.
 
 **Passos**

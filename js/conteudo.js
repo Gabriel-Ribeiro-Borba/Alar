@@ -96,7 +96,21 @@ window.Z = {
       for (const p of e.projetos) Z.projeto[p.id] = p;
       for (const p of e.posts) Z.post[p.id] = p;
     }
+    for (const e of etapas) { e.base = { passos: e.passos, opcoes: e.opcoes, pronto: e.pronto }; for (const p of e.projetos) p.base = p.nivel; }
     for (const a of AREAS) { a.etapas = (a.original ? ORIGINAL[0] : a.fases.flatMap(f => f[2]).map(id => Z.etapa[id])); a.opcionais = a.original ? ORIGINAL[0].filter(e => e.opcional).map(e => e.id) : a.opc; }
+  },
+  // Posts da etapa para a área atual, primeiro os de estudo e depois os de projeto
+  postsDe: e => e.posts.filter(p => SO_IA.areas.includes(Z.area.id) || !SO_IA.posts.includes(p.id) || E.ler("post:" + p.id) === "publicado").sort((a, b) => (a.quando !== "estudo") - (b.quando !== "estudo")),
+  comeco() { const a = Z.area, id = "area/" + a.id; return Z.post[id] ||= { tipo: "post", est: "carreira", id, titulo: "O começo", quando: "estudo", texto: "", gancho: `Escolhi aprender ${a.nome.replace(/^[A-Z](?![A-Z])/, c => c.toLowerCase())}. Hoje é o dia [N].`, conte: ["Por que essa área, com um motivo seu", `O primeiro projeto que você vai fazer: ${PORTFOLIO[0].itens[0].titulo.toLowerCase()}`, "Que você vai contar o caminho, inclusive o que der errado"], imagem: "Foto sua onde você estuda, com o plano da semana escrito à mão. Rosto e papel de verdade aproximam." }; },
+  // Separa o texto de um projeto em: o que é, passos, critérios e o que sobrar
+  partes(p) {
+    if (p.lido) return p.lido; const r = { oque: "", passos: [], pronto: [], resto: "" }, item = t => t.split("\n").reduce((L, l) => { const m = l.match(/^\s*(?:\d+\.|-) (.*)/); if (m) L.push(m[1]); else if (l.trim() && L.length) L[L.length - 1] += " " + l.trim(); return L; }, []);
+    for (const b of p.texto.split(/\n(?=\*\*[A-ZÀ-Ú][^*\n]*\*\*)/)) { const [, t, corpo] = b.match(/^\*\*([^*]+?)\.?\*\*\s*([\s\S]*)$/) || [, "", b];
+      if (t === "O que é") { const [a, ...d] = corpo.split(/\n\n/); r.oque = a.trim(); if (d.join("").trim()) r.resto += d.join("\n\n") + "\n\n"; }
+      else if (t === "Passos" || t === "Marcos") r.passos = item(corpo);
+      else if (t === "Pronto quando") { const [a, ...d] = corpo.split(/\n\n/); r.pronto = item(a); if (d.join("").trim()) r.resto += d.join("\n\n") + "\n\n"; }
+      else r.resto += b + "\n\n"; }
+    r.resto = r.resto.trim(); return p.lido = r;
   },
   // Troca as listas globais para as da área. As etapas são as mesmas para todos, então o progresso acompanha a pessoa.
   usar(id) {
@@ -115,6 +129,9 @@ window.Z = {
         { id: "entrevista", nome: "Entrevistas", porque: "Treinar o formato antes de ele valer.", itens: ["proj:git/perfil", "proj:chegada/simulados", "proj:contratacao/primeira-rodada"] }];
       a.fases.forEach(([, , ids], i) => ids.forEach(x => Z.etapa[x].fase = i + 1));
     } else a.etapas.forEach(e => e.fase = FASE0[e.id]);
+    // Ajustes da área: passos promovidos, exercícios de IA só para quem segue IA
+    const ia = SO_IA.areas.includes(a.id);
+    for (const e of [...TODAS, ...TRILHAS]) { const mais = (a.mais || []).map(k => Z.item[k]).filter(p => e.base.opcoes.includes(p)); e.passos = [...e.base.passos, ...mais]; e.opcoes = e.base.opcoes.filter(p => !mais.includes(p)); e.pronto = e.base.pronto.filter(t => ia || !SO_IA.pronto.includes(t)); for (const p of e.projetos) p.nivel = SO_IA.projetos.includes(p.id) && !ia || SO_IA.outros.includes(p.id) && ia ? "extra" : p.base; }
     ETAPAS.forEach((e, i) => { e.n = i + 1; e.opcional = a.opcionais.includes(e.id); });
     // Cada parte do portfólio sabe a qual projeto pertence e em que posição
     for (const k in Z.projeto) { delete Z.projeto[k].port; delete Z.projeto[k].parte; }
@@ -126,7 +143,7 @@ const ORIGINAL = [], FASE0 = {};
 // Post novo: Gancho, Conte e Imagem. Post antigo: tem um modelo de texto, e a imagem vem de IMAGENS.
 function ideia(p) {
   const c = r => p.texto.match(r)?.[1].trim();
-  return p.texto.startsWith("Gancho:") ? { ...p, gancho: c(/^Gancho: (.+)$/m), conte: c(/^Conte: (.+)$/m).split(" ; "), imagem: c(/^Imagem: (.+)$/m), texto: "" }
-    : { ...p, gancho: p.texto.split("\n")[0], conte: null, imagem: IMAGENS[p.id], modelo: p.texto, texto: "" };
+  return p.texto.startsWith("Gancho:") ? { ...p, gancho: c(/^Gancho: (.+)$/m), conte: c(/^Conte: (.+)$/m).split(" ; "), imagem: c(/^Imagem: (.+)$/m), quando: c(/^Quando: (.+)$/m) || "projeto", texto: "" }
+    : { ...p, gancho: p.texto.split("\n")[0], conte: null, imagem: IMAGENS[p.id], modelo: p.texto, quando: /^(Ensinar|Opinião|Bastidor|Anunciar)/.test(p.titulo) ? "estudo" : "projeto", texto: "" };
 }
 }

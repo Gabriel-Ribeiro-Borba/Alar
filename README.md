@@ -4,13 +4,13 @@ Trilhas de estudo em português para 20 áreas de tecnologia: o que aprender, em
 
 **No ar:** https://gabriel-ribeiro-borba.github.io/Alar/
 
-- 20 áreas, de front-end a cibersegurança, com pesquisa, comparação e ajuda para escolher
-- 67 etapas compartilhadas: trocar de área não apaga o que já foi feito
-- 254 cursos, vídeos e práticas, mais da metade em português, e 35 livros
-- 98 projetos e exercícios, com três projetos de vitrine por área
-- 98 ideias de post para o LinkedIn, com sugestão de imagem e um criador de imagem
-- Plano até a primeira vaga, com data, horas e dias da semana
-- Inglês em cinco degraus, registro de horas complementares, diário e tutor de IA
+- A pessoa escolhe entre 20 áreas, e a plataforma inteira se organiza em volta dela
+- Cada etapa tem três partes: **estude** (poucos cursos, livros e vídeos), **construa** (um projeto) e **conte** (uma ideia de post no momento certo)
+- Níveis curtos, com um resultado em cada um. O primeiro leva de 17 a 48 horas
+- 134 projetos e exercícios, cada um com página própria: passos, critérios, README inicial, ideias para variar e revisão do tutor
+- 147 ideias de post, liberadas quando a pessoa já tem o que contar, com sugestão de imagem e criador de imagem
+- Plano até a primeira vaga, inglês em degraus, horas complementares e diário
+- Trocar de área não apaga nada: as etapas em comum continuam feitas
 
 As trilhas não dão aulas. Elas apontam para quem ensina bem e dizem o que fazer com cada material.
 
@@ -28,6 +28,7 @@ Preços, links e números foram vistos em dezembro de 2026 e podem mudar.
 - `dados/perguntas.js`: as perguntas que fecham e revisam cada etapa
 - `dados/areas.js`: as 20 áreas, a ajuda para escolher e as ideias de imagem
 - `dados/etapas-areas.js`, `dados/perguntas-areas.js` e `dados/projetos-areas.md`: etapas das outras áreas
+- `dados/mais.js`: o que cada projeto mostra, como variar e ideias de projeto final
 - `dados/rota.js`: plano da vaga, degraus de inglês e cursos com certificado
 - `dados/projetos.md`: projetos, exercícios e posts
 - `js/conteudo.js`: junta os dados e converte o Markdown

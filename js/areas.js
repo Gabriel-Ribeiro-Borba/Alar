@@ -3,8 +3,14 @@
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = Z.esc;
 const br = n => Math.round(n).toLocaleString("pt-BR"), semA = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-const escolhida = () => { const a = E.ler("cfg:area"); if (AREAS.some(x => x.id === a)) return a; return E.chaves("passo:").length || E.ler("cfg:meta") ? "ia" : null; };
-const conta = a => { const L = a.etapas.filter(e => !a.opcionais.includes(e.id)), s = P.soma(L), pr = L.reduce((n, e) => n + e.projetos.filter(p => p.nivel === "essencial").length, 0); return { etapas: L.length, horas: s.total, feitas: s.feitas, f: s.total ? s.feitas / s.total : 0, projetos: pr }; };
+const escolhida = () => { const a = E.ler("cfg:area"); return AREAS.some(x => x.id === a) ? a : null; };
+// Mostra uma área com os ajustes dela, sem trocar a área da pessoa
+const com = (a, f) => { const v = Z.area.id; Z.usar(a.id); const r = f(); Z.usar(v); return r; };
+const soma = L => P.soma(L.filter(e => !e.opcional));
+const conta = a => com(a, () => { const s = soma(ETAPAS), n = FASES.map(f => soma(ETAPAS.filter(e => e.fase === f.id)).total), ate = ETAPAS.findIndex(e => e.id === MARCO.depois) + 1; return { etapas: ETAPAS.filter(e => !e.opcional).length, horas: s.total, feitas: s.feitas, f: s.total ? s.feitas / s.total : 0, niveis: n, vaga: soma(ETAPAS.slice(0, ate)).total, projetos: ETAPAS.flatMap(e => e.projetos).filter(p => p.nivel === "essencial").length }; });
+// Quanto do que a pessoa fez é próprio de cada área: Git conta pouco para todas, React conta muito para front-end
+const raridade = {}; const quantas = k => raridade[k] ??= AREAS.filter(a => a.etapas.some(e => e.passos.some(p => "passo:" + p.k === k) || e.projetos.some(p => "proj:" + p.id === k))).length || 99;
+const proximas = () => { const F = [...E.chaves("passo:"), ...E.chaves("proj:").filter(k => E.ler(k) === "pronto")]; return AREAS.map(a => [a, F.filter(k => a.etapas.some(e => [...e.passos, ...e.opcoes].some(p => "passo:" + p.k === k) || e.projetos.some(p => "proj:" + p.id === k))).reduce((t, k) => t + 1 / quantas(k), 0)]).filter(x => x[1] >= .4).sort((x, y) => y[1] - x[1]).slice(0, 3).map(x => x[0]); };
 const reais = n => `R$ ${br(n)}`;
 const inicial = a => a.cf ? reais(a.cf.j) : a.sod ? a.sod[0][1].replace(/R\$ (\d+) mil a R\$ (\d+) mil/, "R$ $1 a $2 mil") : "";
 // As capas do que é mais próprio da área vêm primeiro
@@ -13,23 +19,26 @@ const imagens = a => [...a.etapas].sort((x, y) => raro(x) - raro(y)).flatMap(e =
 const vizinhas = a => AREAS.filter(b => b !== a).map(b => ({ b, n: b.etapas.filter(e => a.etapas.includes(e) && e.id !== "chegada" && e.id !== "git").length })).sort((x, y) => y.n - x.n).slice(0, 3);
 const fora = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 
-function seguir(id) { E.gravar("cfg:area", id, true); Z.usar(id); UI.aviso(`Sua área agora é ${Z.area.nome}. O que você já fez continua valendo.`); UI.ir("inicio"); }
+function seguir(id) { E.gravar("cfg:area", id, true); Z.usar(id); UI.ir("inicio"); UI.aviso(`Sua área agora é ${Z.area.nome}.`); }
 
 // ---------- lista de áreas ----------
 let q = "";
-const linha = a => { const c = conta(a), im = imagens(a).slice(0, 3); return `<li><a href="#a-${a.id}"><div class="leque" aria-hidden="true">${im.map(y => UI.foto(y)).join("")}</div><div><h3>${esc(a.nome)}</h3><p>${esc(a.resumo)}</p></div><span class="quanto">${c.feitas ? `${Math.round(c.f * 100)}% feito` : `${br(c.horas)} h`}${inicial(a) ? `<small>júnior: ${inicial(a)}</small>` : ""}</span></a></li>`; };
+const linha = a => { const c = conta(a), im = imagens(a).slice(0, 3); return `<li><a href="#a-${a.id}"><div class="leque" aria-hidden="true">${im.map(y => UI.foto(y)).join("")}</div><div><h3>${esc(a.nome)}</h3><p>${esc(a.resumo)}</p></div><span class="quanto">${c.f >= .05 ? `${Math.round(c.f * 100)}% feito` : `${br(c.niveis[0])} h`}<small>${c.f >= .05 ? "" : "primeiro nível"}</small></span></a></li>`; };
 function lista() {
   const t = semA(q.trim()), pal = t.split(/\s+/).filter(Boolean), nota = a => { const n = semA(a.nome), tudo = semA([a.nome, a.busca, a.resumo, a.dia, a.ferramentas.join(" "), ...a.etapas.map(e => e.nome)].join(" ")); return pal.every(p => tudo.includes(p)) ? (n.includes(t) ? 3 : 0) + (pal.every(p => semA(a.busca + " " + a.nome).includes(p)) ? 2 : 0) + 1 : 0; };
   const r = pal.length ? AREAS.map(a => [a, nota(a)]).filter(x => x[1]).sort((x, y) => y[1] - x[1]).map(x => x[0]) : AREAS;
   $("#l-areas").innerHTML = r.map(linha).join("") || `<li class="nota">Nenhuma área com “${esc(q)}”. Tente uma ferramenta, como Figma, ou um assunto, como jogos.</li>`;
 }
 function vAreas() {
-  const at = escolhida(), n = AREAS.length;
-  $("#tela").innerHTML = `<div class="pagina areas"><section class="abre"><h1>${at ? "Áreas de tecnologia" : "Qual área de tecnologia você quer aprender?"}</h1><p class="lide">${n} trilhas do zero ao avançado: o que estudar primeiro, o que vem depois, o que construir e como mostrar.</p>
-    <div class="procura"><label class="so-leitor" for="q-area">Pesquisar área</label><input id="q-area" type="search" autocomplete="off" placeholder="Pesquise uma área, ferramenta ou assunto" value="${esc(q)}"><button data-ajuda>Me ajude a escolher</button><button data-comparar>Comparar duas</button></div></section>
-    <section class="fase-areas"><ol id="l-areas" class="lista-areas"></ol><p class="fonte">Horas estimadas para as etapas obrigatórias, com cursos em português quando existem. Média de quem é júnior, em ${fora(FONTES.cf[1], FONTES.cf[0])}, ou faixa do meio no ${fora(FONTES.sod[1], FONTES.sod[0])}. As áreas foram escolhidas cruzando essas pesquisas, guias salariais de 2027 e o relatório do Fórum Econômico Mundial.</p></section></div>`;
+  const at = escolhida(), feitas = proximas().map(a => [a, conta(a).f]);
+  $("#tela").innerHTML = `<div class="pagina areas"><section class="abre"><h1>O que você quer aprender?</h1><p class="lide">Escolha uma área de tecnologia. A plataforma inteira se organiza em volta dela: a trilha, os projetos, os posts e o plano até a vaga.</p>
+    <div class="procura"><label class="so-leitor" for="q-area">Pesquisar área</label><input id="q-area" type="search" autocomplete="off" placeholder="Pesquise uma área, ferramenta ou assunto" value="${esc(q)}"><button data-ajuda>Me ajude a escolher</button><button data-comparar>Comparar duas</button></div>
+    ${feitas.length ? `<div class="continua"><p class="meta">${at ? "Continue" : "Você já começou"}</p>${feitas.map(([a, f]) => `<button data-vai="${a.id}">${esc(a.nome)}${f >= .05 ? ` <span>${Math.round(f * 100)}%</span>` : ""}</button>`).join("")}</div>` : ""}</section>
+    <section class="fase-areas"><ol id="l-areas" class="lista-areas"></ol></section>
+    <section class="como"><h2>Como funciona</h2><div class="trio"><div><h3>Estude</h3><p>Poucos cursos, livros e vídeos por etapa, escolhidos e na ordem. Gratuitos e em português sempre que possível.</p></div><div><h3>Construa</h3><p>Todo assunto termina em um projeto. Três deles formam a vitrine que você mostra em entrevista.</p></div><div><h3>Conte</h3><p>Quando você já tem o que dizer, aparece uma ideia de post para o LinkedIn, com sugestão de imagem.</p></div></div></section>
+    <p class="fonte">As 20 áreas saíram do cruzamento entre a ${fora(FONTES.cf[1], FONTES.cf[0])}, o ${fora(FONTES.sod[1], FONTES.sod[0])}, guias salariais de 2027 e o relatório do Fórum Econômico Mundial.</p></div>`;
   lista(); const i = $("#q-area"); i.oninput = () => { q = i.value; lista(); }; i.onkeydown = e => { if (e.key === "Enter") $("#l-areas a")?.click(); };
-  $("[data-ajuda]").onclick = ajuda; $("[data-comparar]").onclick = () => comparar();
+  $("[data-ajuda]").onclick = ajuda; $("[data-comparar]").onclick = () => comparar(); $$("[data-vai]").forEach(b => b.onclick = () => seguir(b.dataset.vai));
 }
 
 // ---------- uma área ----------
@@ -39,20 +48,21 @@ const salario = a => { const c = a.cf, s = a.sod;
   return "<p>Não encontrei uma pesquisa brasileira aberta com amostra boa para esta área, então prefiro não dar um número. Olhe vagas reais da sua região.</p>"; };
 function vArea(id) {
   const a = AREAS.find(x => x.id === id); if (!a) return UI.ir("areas");
-  const c = conta(a), minha = escolhida() === a.id, F = a.original ? Z.original()[1].map(f => [f.nome, f.texto, a.etapas.filter(e => FASEIA(e) === f.id).map(e => e.id)]) : a.fases, port = a.original ? Z.original()[2].map(v => [v.n, v.d, v.p, v.partes]) : a.port, sem = Math.ceil((c.horas - c.feitas) / R.horas()); let n = 0;
+  const c = conta(a), minha = escolhida() === a.id;
+  const trilha = com(a, () => { let n = 0; return FASES.map((f, i) => `<details class="nivel" ${i ? "" : "open"}><summary><div><span class="meta">Nível ${i + 1} de ${FASES.length}</span><h3>${esc(f.nome)}</h3><p>${esc(f.texto)}</p></div><span class="quanto">${br(c.niveis[i])} h<small>${UI.semanas(Math.max(1, c.niveis[i]))}</small></span></summary><ol>${ETAPAS.filter(e => e.fase === f.id).map(e => UI.linhaEtapa(e, null, ++n)).join("")}</ol></details>`).join(""); });
+  const port = com(a, () => PORTFOLIO.map(v => `<li><b>${esc(v.n)}.</b> ${esc(v.d)}</li>`).join(""));
   $("#tela").innerHTML = `<div class="pagina area"><p class="onde"><a href="#areas">Todas as áreas</a></p><h1>${esc(a.nome)}</h1><p class="lide">${esc(a.resumo)}</p>
-  <div class="acoes">${minha ? '<a class="botao cheio" href="#inicio">Continuar a trilha</a>' : `<button class="cheio" data-seguir>Seguir esta área</button>`}<button data-comparar>Comparar com outra</button></div>
-  <p class="resumo-area"><b>${c.etapas}</b> etapas, <b>${c.projetos}</b> projetos e cerca de <b>${br(c.horas)} horas</b>. ${c.feitas ? `Você já tem <b>${Math.round(c.f * 100)}%</b> feito. ` : ""}Com ${R.horas()} horas por semana, ${sem > 52 ? `uns ${(sem / 52).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} anos` : `${sem} semanas`}. Dá para se candidatar bem antes do fim.</p>
+  <div class="acoes">${minha ? '<a class="botao cheio" href="#inicio">Continuar a trilha</a>' : `<button class="cheio" data-seguir>${c.feitas ? "Continuar por aqui" : "Começar esta trilha"}</button>`}<button data-comparar>Comparar com outra</button></div>
+  <p class="resumo-area">O primeiro nível leva cerca de <b>${br(c.niveis[0])} horas</b>. Com ${br(c.vaga)}, você já tem projetos para se candidatar às primeiras vagas. ${c.f >= .05 ? `Você já fez <b>${Math.round(c.f * 100)}%</b> da trilha.` : ""}</p>
   <section class="trio"><div><h2>O dia a dia</h2><p>${esc(a.dia)}</p></div><div><h2>Combina com você se</h2><p>${esc(a.combina)}</p></div><div><h2>Por onde se entra</h2><p>${esc(a.entrada)}</p></div></section>
+  <section class="roteiro"><h2>A trilha</h2>${trilha}</section>
+  <section><h2>O que você vai construir para mostrar</h2><ol class="numerada">${port}</ol><p>E pode terminar com algo assim: ${FINAIS[a.id].slice(0, 3).map(x => esc(x.charAt(0).toLowerCase() + x.slice(1))).join("; ")}.</p></section>
   <section><h2>O que você vai usar</h2><p>${a.ferramentas.map(esc).join(", ").replace(/, ([^,]*)$/, " e $1")}.</p></section>
-  <section><h2>Quanto se ganha</h2>${salario(a)}</section>
-  <section class="roteiro"><h2>A trilha</h2>${F.map(([nome, texto, ids]) => `<div class="fase"><header><h3>${esc(nome)}</h3><p>${esc(texto)}</p></header><ol>${ids.map(x => UI.linhaEtapa(Z.etapa[x], null, ++n, a.opcionais.includes(x))).join("")}</ol></div>`).join("")}</section>
-  <section><h2>O que vai para a sua vitrine</h2><ol class="numerada">${port.map(([t, d, p]) => `<li><b>${esc(t)}.</b> ${esc(d)} Prova ${esc(p.charAt(0).toLowerCase() + p.slice(1))}</li>`).join("")}</ol></section>
+  <section><h2>Quanto se ganha</h2>${salario(a)}<p><a href="#mercado">Comparar com as outras áreas</a></p></section>
   ${a.cert ? `<section><h2>Certificações conhecidas</h2><p>São pagas e opcionais. Olhe se as vagas que você quer pedem antes de gastar.</p><ul class="simples-l">${a.cert.map(([t, u]) => `<li>${fora(u, t)}</li>`).join("")}</ul></section>` : ""}
   <section><h2>Áreas vizinhas</h2><p>Se mudar de ideia, estas aproveitam boa parte do que você já fez.</p><ul class="simples-l">${vizinhas(a).map(({ b, n }) => `<li><a href="#a-${b.id}">${esc(b.nome)}</a>, ${n} etapas em comum</li>`).join("")}</ul></section></div>`;
   $("[data-seguir]")?.addEventListener("click", () => seguir(a.id)); $("[data-comparar]").onclick = () => comparar(a.id);
 }
-const FASEIA = e => Z.faseIA[e.id];
 
 // ---------- ajuda para escolher ----------
 function ajuda() {
@@ -74,10 +84,10 @@ function comparar(x) {
   const d = $("#dialogo"); d.onclose = () => d.classList.remove("largo"); d.classList.add("largo"); let A = x || escolhida() || "front", B = A === "back" ? "front" : "back";
   const op = v => AREAS.map(a => `<option value="${a.id}" ${a.id === v ? "selected" : ""}>${esc(a.nome)}</option>`).join("");
   const mostra = () => {
-    const a = AREAS.find(y => y.id === A), b = AREAS.find(y => y.id === B), l = (n, f) => `<tr><th>${n}</th><td>${f(a)}</td><td>${f(b)}</td></tr>`, com = a.etapas.filter(e => b.etapas.includes(e));
+    const a = AREAS.find(y => y.id === A), b = AREAS.find(y => y.id === B), l = (n, f) => `<tr><th>${n}</th><td>${f(a)}</td><td>${f(b)}</td></tr>`, comum = a.etapas.filter(e => b.etapas.includes(e));
     d.innerHTML = `<div class="compara"><h2>Comparar áreas</h2><div class="scroll"><table><thead><tr><td></td><th><label class="so-leitor" for="c-a">Primeira área</label><select id="c-a">${op(A)}</select></th><th><label class="so-leitor" for="c-b">Segunda área</label><select id="c-b">${op(B)}</select></th></tr></thead><tbody>
-      ${l("Tempo", y => `cerca de ${br(conta(y).horas)} horas`)}${l("Já feito", y => `${Math.round(conta(y).f * 100)}%`)}${l("Júnior", y => inicial(y) || "sem dado bom")}${l("Dia a dia", y => esc(y.dia))}${l("Combina com quem", y => esc(y.combina.charAt(0).toLowerCase() + y.combina.slice(1)))}${l("Entrada", y => esc(y.entrada))}
-      </tbody></table></div><p>${A === B ? "Escolha duas áreas diferentes." : com.length ? `Em comum: ${com.map(e => esc(e.nome)).join(", ")}. Começar por aí serve para as duas.` : "Não têm etapas em comum."}</p><div class="acoes"><button data-v="${A}">Ver ${esc(a.nome)}</button><button data-v="${B}">Ver ${esc(b.nome)}</button><button class="simples" data-x>Fechar</button></div></div>`;
+      ${l("Primeiro nível", y => `${br(conta(y).niveis[0])} horas`)}${l("Até se candidatar", y => `cerca de ${br(conta(y).vaga)} horas`)}${l("Já feito", y => `${Math.round(conta(y).f * 100)}%`)}${l("Júnior", y => inicial(y) || "sem dado bom")}${l("Dia a dia", y => esc(y.dia))}${l("Combina com quem", y => esc(y.combina.charAt(0).toLowerCase() + y.combina.slice(1)))}${l("Entrada", y => esc(y.entrada))}
+      </tbody></table></div><p>${A === B ? "Escolha duas áreas diferentes." : comum.length ? `Em comum: ${comum.map(e => esc(e.nome)).join(", ")}. Começar por aí serve para as duas.` : "Não têm etapas em comum."}</p><div class="acoes"><button data-v="${A}">Ver ${esc(a.nome)}</button><button data-v="${B}">Ver ${esc(b.nome)}</button><button class="simples" data-x>Fechar</button></div></div>`;
     $("#c-a", d).onchange = e => { A = e.target.value; mostra(); }; $("#c-b", d).onchange = e => { B = e.target.value; mostra(); }; $$("[data-v]", d).forEach(b => b.onclick = () => { d.close(); UI.ir("a-" + b.dataset.v); }); $("[data-x]", d).onclick = () => d.close();
   };
   mostra(); if (!d.open) d.showModal();

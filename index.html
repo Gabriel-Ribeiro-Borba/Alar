@@ -14,10 +14,11 @@
 <body>
 <header class="topo"><div>
   <a class="marca" href="#inicio" aria-label="Alar, início">alar</a>
+  <a id="area" href="#areas" title="Trocar de área" hidden></a>
   <nav id="nav" aria-label="Principal"></nav>
   <div class="ferramentas"><button id="sessao" class="simples" hidden></button><button id="abre-busca" class="campo"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.3"/><path d="M12.8 12.8L17 17"/></svg><span>Buscar</span></button><button id="abre-tutor" class="simples">Tutor</button><claude-share></claude-share></div>
 </div></header>
-<main id="tela" tabindex="-1"><p class="carregando">Carregando o roteiro…</p></main>
+<main id="tela" tabindex="-1"><p class="carregando">Carregando…</p></main>
 <aside id="tutor" aria-label="Tutor" hidden></aside>
 <dialog id="dialogo"></dialog>
 <div id="aviso" role="status" aria-live="polite"></div>
@@ -27,6 +28,7 @@
 <script src="dados/perguntas-areas.js"></script>
 <script src="dados/rota.js"></script>
 <script src="dados/areas.js"></script>
+<script src="dados/mais.js"></script>
 <script src="js/conteudo.js"></script>
 <script src="js/estado.js"></script>
 <script src="js/tutor.js"></script>

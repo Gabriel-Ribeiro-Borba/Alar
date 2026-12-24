@@ -1,5 +1,5 @@
 // Estado = mapa plano { chave: {v, t} }. Em conflito entre aparelhos, vence o t mais novo.
-// Chaves: passo: pronto: proj: post: dia: ses: cand: cert: cfg: chat: txt:<etapa>/... (aula:, carta: e outras são da versão antiga e ficam guardadas)
+// Chaves: passo: pronto: proj: check: post: dia: ses: cand: cert: cfg: chat: txt:<etapa>/... (aula:, carta: e outras são da versão antiga e ficam guardadas)
 {
 const LOCAL = "linha-zero-v1", M = {}, sujos = new Set(), ouvintes = [];
 let col = null, pronto = false, ocupado = false, relogio = 0, modo = "local";
@@ -55,7 +55,7 @@ window.E = {
   importar(texto) {
     const d = JSON.parse(texto); if (d?.alar !== 1 || typeof d.k !== "object") throw new Error("formato");
     let n = 0;
-    for (const [k, x] of Object.entries(d.k)) if (/^(passo|pronto|aula|quiz|lab|prova|proj|post|dia|cfg|carta|chat|txt|ses|cand|cert):/.test(k) && x && typeof x.t === "number" && x.t <= Date.now() + 864e5 && (!M[k] || x.t > M[k].t)) { M[k] = { v: x.v, t: x.t }; sujos.add(docDe(k)); n++; }
+    for (const [k, x] of Object.entries(d.k)) if (/^(passo|pronto|aula|quiz|lab|prova|proj|post|dia|cfg|carta|chat|txt|ses|cand|cert|check):/.test(k) && x && typeof x.t === "number" && x.t <= Date.now() + 864e5 && (!M[k] || x.t > M[k].t)) { M[k] = { v: x.v, t: x.t }; sujos.add(docDe(k)); n++; }
     guardaLocal(); agenda(); avisa(false); return n;
   },
   hoje: (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`,
@@ -96,7 +96,7 @@ window.P = {
   // Passos na ordem em que aparecem. Com "priorizar português", a alternativa brasileira assume o lugar do passo original.
   passos(e) {
     const pt = E.ler("cfg:pt", 1);
-    return e.passos.map(p => { const alt = e.opcoes?.find(o => o.sub === p.id); if (!alt) return { p }; const usaAlt = P.feito(alt) || (pt && !P.feito(p)); return usaAlt ? { p: alt, no: p } : { p, no: alt }; });
+    return e.passos.map(p => { const A = (e.opcoes || []).filter(o => o.sub === p.id), alt = A.find(P.feito) || A[0]; if (!alt) return { p }; const usaAlt = P.feito(alt) || (pt && !P.feito(p)); return usaAlt ? { p: alt, no: p } : { p, no: alt }; });
   },
   situacao(e) {
     const ps = P.passos(e), ess = e.projetos.filter(p => p.nivel === "essencial"), fp = p => E.ler("proj:" + p.id) === "pronto";
@@ -137,11 +137,14 @@ window.P = {
     }
     return r;
   },
-  // Próxima coisa a fazer dentro de uma etapa: os passos, os projetos essenciais e, por fim, mostrar que aprendeu
+  // Um post fica disponível quando a pessoa já tem o que contar: terminou os cursos ou terminou um projeto da etapa
+  liberado: (p, e = Z.etapa[p.est]) => p.quando === "estudo" ? P.passos(e).every(x => P.feito(x.p)) : e.projetos.some(q => E.ler("proj:" + q.id) === "pronto"),
+  paraContar: () => [...ETAPAS, ...TRILHAS].flatMap(e => Z.postsDe(e).filter(p => !E.ler("post:" + p.id) && P.liberado(p, e))),
+  // Próxima coisa a fazer dentro de uma etapa: estudar, construir, contar e, por fim, mostrar que aprendeu
   proximo(e) {
     if (!e) return null;
     const x = P.passos(e).find(x => !P.feito(x.p)); if (x) return { tipo: "passo", x: x.p };
-    const p = e.projetos.find(p => p.nivel === "essencial" && E.ler("proj:" + p.id) !== "pronto"); return p ? { tipo: "projeto", x: P.antes(p) } : P.situacao(e).completa ? null : { tipo: "prova", x: e };
+    const p = e.projetos.find(p => p.nivel === "essencial" && E.ler("proj:" + p.id) !== "pronto"); if (p) return { tipo: "projeto", x: P.antes(p) }; const c = !e.trilha && Z.postsDe(e).find(c => c.quando === "projeto" && !E.ler("post:" + c.id) && P.liberado(c, e)); if (c) return { tipo: "post", x: c }; return P.situacao(e).completa ? null : { tipo: "prova", x: e };
   }
 };
 

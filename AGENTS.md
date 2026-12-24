@@ -14,6 +14,10 @@ Público: brasileiros no começo da carreira. Texto claro, frases curtas, sem ja
 - `Z.usar(id)` troca as listas globais `ETAPAS`, `FASES`, `PORTFOLIO`, `MARCO` e `ROTA`. `TODAS` tem todas as etapas.
 - `{ ref: "etapa/id" }` reaproveita um item de outra etapa. Não duplique um curso que já existe.
 - A área `ia` é a trilha original e usa os dados de `etapas.js`. Quem tinha progresso antes das áreas cai nela.
+- A área é o contexto de tudo, e não uma aba. Sem área escolhida, só aparece a escolha. Texto, projeto ou post de etapa compartilhada não pode supor uma área: o que for só de IA vai em `SO_IA`.
+- Ciclo de cada etapa: estude, construa, conte. `P.proximo` segue essa ordem. O post tem `Quando: estudo` ou projeto, e só aparece quando a pessoa já tem o que contar.
+- **Carga curta.** Trilha de até 330 horas e nível de até 75, conferidos no teste. Curso longo vira opção "para ir mais fundo", e `f` diz qual parte ver. Não esconda horas: corte.
+- Todo projeto essencial precisa de uma linha em `dados/mais.js`.
 - Post: ideia (gancho, o que contar e imagem), e não texto pronto.
 - Salário só com fonte e tamanho da amostra. Sem dado bom, diga que não há.
 

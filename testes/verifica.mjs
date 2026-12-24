@@ -1,9 +1,9 @@
 // Confere os dados: ids únicos, campos, imagens, referências entre etapas, projetos, perguntas e as 20 áreas.
 import fs from "node:fs"; import vm from "node:vm";
 const raiz = new URL("..", import.meta.url).pathname, le = f => fs.readFileSync(raiz + f, "utf8"), w = {}; w.window = w;
-w.fetch = async f => ({ ok: true, text: async () => le(f) }); vm.createContext(w);
-for (const f of ["etapas", "perguntas", "etapas-areas", "perguntas-areas", "rota", "areas"].map(f => `dados/${f}.js`).concat("js/conteudo.js")) vm.runInContext(le(f), w);
-const erros = [], exige = (c, m) => c || erros.push(m), ids = new Set(), unico = id => { exige(!ids.has(id), "id repetido: " + id); ids.add(id); };
+w.localStorage = { getItem: () => null, setItem() {} }; w.setTimeout = () => 0; w.clearTimeout = () => {}; w.addEventListener = () => {}; w.fetch = async f => ({ ok: true, text: async () => le(f) }); vm.createContext(w);
+for (const f of ["etapas", "perguntas", "etapas-areas", "perguntas-areas", "rota", "areas", "mais"].map(f => `dados/${f}.js`).concat("js/conteudo.js", "js/estado.js")) vm.runInContext(le(f), w);
+const horas = [], erros = [], exige = (c, m) => c || erros.push(m), ids = new Set(), unico = id => { exige(!ids.has(id), "id repetido: " + id); ids.add(id); };
 const brutas = [...w.ETAPAS, ...w.EXTRA, ...w.TRILHAS], existe = new Set(brutas.flatMap(e => [...e.passos, ...(e.opcoes || [])].filter(p => !p.ref).map(p => `${e.id}/${p.id}`)));
 for (const e of brutas) for (const p of [...e.passos, ...(e.opcoes || [])]) if (p.ref) exige(existe.has(p.ref), `${e.id}: ref inexistente ${p.ref}`);
 if (erros.length) { console.log(erros.join("\n")); process.exit(1); }
@@ -15,7 +15,7 @@ for (const e of brutas) {
   exige(e.passos.length && e.pronto.length, e.id + ": sem passos ou sem critérios");
   exige(e.projetos.some(p => p.nivel === "essencial") && e.posts.length, e.id + ": falta projeto essencial ou post");
   for (const p of e.passos) exige(p.f, `${p.k}: diga o que fazer`);
-  for (const o of e.opcoes) if (o.sub && o.est === e.id) exige(e.passos.some(x => x.id === o.sub) && o.f && e.opcoes.filter(x => x.sub === o.sub).length === 1, `${o.k}: substitui o quê?`);
+  for (const o of e.opcoes) if (o.sub && o.est === e.id) exige(e.passos.some(x => x.id === o.sub) && o.f, `${o.k}: substitui o quê?`);
   for (const l of e.leituras || []) exige(l.n && l.a && l.p && /^https:/.test(l.u), `${e.id}: leitura ${l.id}`);
   for (const l of e.livros) { const [k, n] = [l.split(":")[0], l.slice(l.indexOf(":") + 1)]; livros.add(k); exige(w.LIVROS[k] && n, `${e.id}: livro ${k}`); }
   if (!e.trilha) for (const k of ["explica", "aplica"]) { const q = w.PERGUNTAS[e.id]?.[k]; exige(q && q[0].length > 20 && q[1].length >= 3 && q[1].every(p => p.length > 6), `${e.id}: pergunta "${k}"`); }
@@ -29,7 +29,7 @@ for (const p of itens) {
 for (const [k, l] of Object.entries(w.LIVROS)) { exige(livros.has(k), "livro sem uso: " + k); exige(l.sem || fs.existsSync(`${raiz}img/livros/${k}.webp`), "sem capa " + k); }
 const brutos = ["dados/projetos.md", "dados/projetos-areas.md"].flatMap(f => Z.ler(le(f)));
 for (const p of brutos) { unico(p.tipo + p.id); exige(brutas.some(e => e.id === p.est), p.id + ": etapa " + p.est); if (p.tipo === "projeto") exige(["essencial", "extra"].includes(p.nivel) && p.horas > 0 && /Pronto quando/.test(p.texto) && p.texto.length > 80, p.id); }
-for (const p of Object.values(Z.post)) { exige(p.gancho && p.imagem, p.id + ": post sem gancho ou sem ideia de imagem"); exige(p.modelo ? /\[[^\]]*\]/.test(p.modelo) : p.conte.length >= 3, p.id + ": post incompleto"); }
+for (const p of Object.values(Z.post)) { exige(p.gancho && p.imagem && ["estudo", "projeto"].includes(p.quando), p.id + ": post sem gancho ou sem ideia de imagem"); exige(p.modelo ? /\[[^\]]*\]/.test(p.modelo) : p.conte.length >= 3, p.id + ": post incompleto"); }
 exige(w.AREAS.length === 20 && new Set(w.AREAS.map(a => a.id)).size === 20, "são 20 áreas");
 for (const a of w.AREAS) {
   for (const k of ["nome", "busca", "resumo", "dia", "combina", "entrada"]) exige(a[k], `${a.id}: falta ${k}`);
@@ -45,6 +45,13 @@ for (const a of w.AREAS) {
   for (const id of [...w.MARCO.precisa, w.MARCO.tarefa]) exige(Z.projeto[id], `${a.id}: marco ${id}`); exige(w.ETAPAS.some(e => e.id === w.MARCO.depois), a.id + ": marco sem etapa");
   for (const x of w.ROTA.flatMap(b => b.itens.flatMap(x => x.split("|")))) { const id = x.slice(x.indexOf(":") + 1); exige(x.startsWith("proj:") ? Z.projeto[id] : Z.item[id], `${a.id}: plano da vaga, item ${x}`); }
 }
+for (const p of Object.values(Z.projeto)) { const q = Z.partes(p); exige(q.oque && (q.passos.length || p.base === "extra" || w.TRILHAS.some(e => e.id === p.est)) && q.pronto.length, p.id + ": não consegui ler as partes"); if (p.base === "essencial" && !w.TRILHAS.some(e => e.id === p.est) && !/^contratacao/.test(p.id)) exige(w.MAIS[p.id]?.length === 3, p.id + ": falta em mais.js"); }
+for (const k in w.MAIS) exige(Z.projeto[k], "mais.js: projeto " + k);
+for (const a of w.AREAS) {
+  exige(w.FINAIS[a.id]?.length === 4, a.id + ": ideias de projeto final"); Z.usar(a.id);
+  const h = L => w.P.soma(L.filter(e => !e.opcional)).total, N = w.FASES.map(f => h(w.ETAPAS.filter(e => e.fase === f.id))); horas.push(`${a.id} ${h(w.ETAPAS)} (${N.join(" ")})`);
+  exige(h(w.ETAPAS) <= 330, `${a.id}: trilha com ${h(w.ETAPAS)} horas, o limite é 330`); exige(N.every(n => n >= 10 && n <= 75), `${a.id}: nível longo demais: ${N}`);
+}
 for (const e of w.EXTRA) exige(w.AREAS.some(a => a.etapas.includes(e)), "etapa sem área: " + e.id);
 exige(w.ESCOLHA.every(q => q[1].every(o => o[1].every(x => w.AREAS.some(a => a.id === x)))), "ajuda para escolher: área inexistente");
 exige(w.AREAS.every(a => w.ESCOLHA.filter(q => q[1].some(o => o[1].includes(a.id))).length >= 2), "ajuda para escolher: área quase nunca sugerida: " + w.AREAS.filter(a => w.ESCOLHA.filter(q => q[1].some(o => o[1].includes(a.id))).length < 2).map(a => a.id));
@@ -52,4 +59,5 @@ exige(w.ESCADA.length === 5 && w.ESCADA.every((d, i) => d.dias.length === 5 && d
 for (const c of w.CERTIFICADOS) exige(c.n && c.i && c.h > 0 && /^https:/.test(c.u), "certificado " + c.n);
 for (const f of fs.readdirSync(raiz + "img/v")) exige(usadas.has(f), "imagem sem uso: " + f);
 console.log(`${w.AREAS.length} áreas, ${brutas.length - w.TRILHAS.length} etapas, ${w.TRILHAS.length} trilhas paralelas, ${itens.length} cursos, vídeos e práticas (${itens.filter(p => p.l === "pt").length} em português), ${Object.keys(w.LIVROS).length} livros, ${Object.keys(Z.projeto).length} projetos e exercícios, ${Object.keys(Z.post).length} ideias de post`);
+console.log("Horas por área e nível: " + horas.join(" | "));
 console.log(erros.length ? erros.join("\n") : "Tudo certo."); process.exit(erros.length ? 1 : 0);
