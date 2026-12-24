@@ -25,6 +25,7 @@ Público: brasileiros no começo da carreira. Texto claro, frases curtas, sem ja
 - Post: ideia (gancho, o que contar e imagem), e não texto pronto.
 - **Escolher é experimentar.** Não há questionário: quem nunca programou não sabe dizer se gosta. A pessoa faz oito situações de trabalho (`DESAFIOS`), diz se quer repetir, e o resultado mostra o que ela fez, a parte chata e o que não combinou. O gosto pesa mais que o acerto. O teste simula respostas ao acaso: toda área precisa poder sair em primeiro, e nenhuma passa de 12%.
 - Comparar (`#c-<área>-<área>`) usa a mesma cena nas duas áreas (`LADO`). Área nova precisa de uma linha em `LADO` e de peso 4 a 6 nos desafios.
+- **Vaga decide o peso.** Antes de aprofundar uma área, leia pelo menos 25 anúncios de entrada, tire repetidos, conte o que pedem e guarde em `vagas` (`dados/areas.js`). Leia os trechos: palavra solta engana ("rede de hotéis" não é rede). Diga que a amostra é pequena. Feito em `infra`; o que mais aparece vem antes do marco, e o que quase não aparece fica opcional.
 - Salário só com fonte e tamanho da amostra. Sem dado bom, diga que não há.
 
 ## Decisões já tomadas
@@ -124,5 +125,6 @@ Diga o que testou e o que não testou.
 ## O que falta
 
 - [ ] Testar o tutor respondendo dentro do claude.ai na versão atual.
+- [ ] Aprofundar, com contagem de vagas: back-end, análise de dados, front-end, QA e IA. Suporte está feito.
 - [ ] Achar indicação de terceiros para os materiais que ainda não têm, a começar pelos obrigatórios.
 - [ ] Repetir a conferência dos links de tempos em tempos. A última lista pendente foi conferida em 24/12/2026. A O'Reilly bloqueia acesso automático: confira os livros dela no navegador.

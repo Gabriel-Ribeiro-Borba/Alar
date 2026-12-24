@@ -447,10 +447,10 @@ window.EXTRA = [
   livros: [],
   pronto: ["Envio dados com segurança.", "Trato queda de rede.", "Meço o consumo de energia."] },
 { id: "hardware", nome: "Computadores por dentro", titulo: "Descubra o que está errado",
-  porque: "É a base do suporte técnico, uma das portas mais abertas da área.",
+  porque: "Consertar computador, impressora e conexão é o que mais aparece nas vagas de entrada em suporte.",
   passos: [
     { id: "cisp", t: "curso", n: "Manutenção de computadores", a: "AndreCisp", l: "pt", c: "grátis", h: 10, u: "https://www.youtube.com/playlist?list=PLrhGs9QBzk74jE4AZDprI7ZV9c2qQ7QIZ", f: "Pratique em um computador velho.", p: "Vinte e cinco aulas práticas.", y: "In5auxp51Xs" },
-    { id: "ms-win", t: "leitura", n: "Ajuda e solução de problemas do Windows", a: "Microsoft", l: "pt", c: "grátis", h: 2, u: "https://support.microsoft.com/pt-br/windows", f: "Aprenda o caminho de cinco problemas comuns.", p: "A fonte que você vai consultar no trabalho." }
+    { id: "ms-win", t: "leitura", n: "Impressora, Wi-Fi e ajuda à distância no Windows", a: "Microsoft", l: "pt", c: "grátis", h: 3, u: "https://support.microsoft.com/pt-br/windows", m: [["Impressora que não imprime", "https://support.microsoft.com/pt-br/windows/hardware/printer/fix-printer-connection-and-printing-problems-in-windows"], ["Wi-Fi que não conecta", "https://support.microsoft.com/pt-br/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows"], ["Assistência Rápida, para ajudar de longe", "https://support.microsoft.com/pt-br/windows/apps/solve-pc-problems-remotely-using-quick-assist"]], f: "Faça os três caminhos em um computador de verdade. Limpe a fila de impressão, rode os comandos de rede e ajude alguém de longe com o código de seis dígitos.", p: "A fonte que você vai consultar no trabalho, com os pedidos que mais se repetem." }
   ],
   opcoes: [],
   livros: [],
@@ -458,12 +458,29 @@ window.EXTRA = [
 { id: "suporte", nome: "Suporte e atendimento", titulo: "Resolva e deixe a pessoa tranquila",
   porque: "Suporte é onde muita carreira de infraestrutura começa. Educação e registro contam tanto quanto técnica.",
   passos: [
-    { id: "ms-entra", t: "curso", n: "Introdução à administração do Microsoft 365 e do Entra", a: "Microsoft Learn", l: "pt", c: "grátis", h: 4, u: "https://learn.microsoft.com/pt-br/training/browse/?roles=administrator&levels=beginner", f: "Escolha as trilhas de usuários e grupos.", p: "Contas e acessos são o pedido mais comum." },
+    { id: "glpi-guia", t: "leitura", n: "GLPI: chamados, equipamentos e base de respostas", a: "Documentação oficial", l: "en", c: "grátis", h: 2, u: "https://help.glpi-project.org/documentation/modules/assistance/tickets", m: [["Chamados", "https://help.glpi-project.org/documentation/modules/assistance/tickets"], ["Equipamentos", "https://help.glpi-project.org/documentation/modules/assets/computers"], ["Base de respostas", "https://help.glpi-project.org/documentation/modules/tools/knowledgebase"]], f: "Leia cada parte na hora de usar no projeto, com o tradutor. O programa tem tela em português.", p: "Registrar chamado aparece em 20 dos 33 anúncios que lemos. O GLPI é aberto e usado no Brasil." },
+    { id: "m365-admin", t: "curso", n: "Explore a administração do Microsoft 365", a: "Microsoft Learn", l: "pt", c: "grátis", h: 5, u: "https://learn.microsoft.com/pt-br/training/paths/explore-microsoft-365-administration/", f: "Comece pelo módulo de serviços e controles, onde se cuida de pessoas e grupos. Depois faça os outros dois.", p: "E-mail, Teams e contas são pedidos de todo dia em empresa que usa Microsoft." },
     { id: "rota-suporte", t: "video", n: "Guia de suporte técnico para iniciantes", a: "ROTA CLOUD", l: "pt", c: "grátis", h: 1, u: "https://www.youtube.com/watch?v=XfpRhLY2L1M", f: "Anote os termos que não conhece.", p: "Hardware, manutenção e atendimento em um lugar.", y: "XfpRhLY2L1M" }
   ],
-  opcoes: [],
+  opcoes: [
+    { ref: "dados/excel-hashtag" },
+    { id: "google-ti", t: "curso", n: "Certificado Profissional de Suporte em TI", a: "Google, no Coursera", l: "pt", c: "pago, com teste grátis", h: 120, u: "https://www.coursera.org/professional-certificates/google-it-support", f: "Só se você quiser um certificado conhecido e puder pagar. A trilha não depende dele.", g: "fundo", p: "Seis cursos, do computador à segurança, também em português.", q: ["2,2 milhões de inscritos", "https://www.coursera.org/professional-certificates/google-it-support"] },
+    { id: "cisco-suporte", t: "curso", n: "IT Customer Support Basics", a: "Cisco Networking Academy", l: "en", c: "grátis", h: 6, u: "https://www.netacad.com/courses/it-customer-support-basics", f: "Quando seu inglês permitir. Pede cadastro.", g: "fundo", p: "Atendimento e central de ajuda, com o selo da Cisco." }
+  ],
   livros: [],
-  pronto: ["Atendo com calma e registro tudo.", "Crio usuários e permissões.", "Transformo problema repetido em guia."] },
+  pronto: ["Atendo com calma e registro tudo.", "Crio usuários e permissões.", "Transformo problema repetido em guia.", "Sei quais equipamentos existem, com quem estão e em que estado."] },
+{ id: "dominio", nome: "Contas e servidores Windows", titulo: "Cuide de quem entra e do que cada um pode",
+  porque: "Em empresa, ninguém cria conta de máquina em máquina. O servidor decide quem entra e o que cada um abre. Saber isso separa quem atende de quem administra.",
+  passos: [
+    { id: "ad-ms", t: "curso", n: "Administrar o Active Directory", a: "Microsoft Learn", l: "pt", c: "grátis", h: 5, u: "https://learn.microsoft.com/pt-br/training/paths/administer-active-directory-domain-services/", f: "Os quatro primeiros módulos, na ordem. O quinto é o projeto guiado, que você faz na parte Construa.", p: "A trilha oficial, em português: contas, grupos, políticas e segurança." },
+    { id: "dhcp-dns", t: "curso", n: "DHCP e DNS no Windows Server", a: "Microsoft Learn", l: "pt", c: "grátis", h: 3, u: "https://learn.microsoft.com/pt-br/training/modules/deploy-manage-dynamic-host-configuration-protocol/", m: [["DHCP: quem recebe qual endereço", "https://learn.microsoft.com/pt-br/training/modules/deploy-manage-dynamic-host-configuration-protocol/"], ["DNS: quem é quem na rede", "https://learn.microsoft.com/pt-br/training/modules/implement-windows-server-dns/"]], f: "Os dois módulos, na ordem. Explique cada um com as suas palavras antes de seguir.", p: "Quando \"a rede caiu\", muitas vezes o problema está em um destes dois." }
+  ],
+  opcoes: [
+    { id: "pwsh", t: "curso", n: "Introdução ao Windows PowerShell", a: "Microsoft Learn", l: "pt", c: "grátis", h: 4, u: "https://learn.microsoft.com/pt-br/training/paths/get-started-windows-powershell/", f: "Os três módulos. Depois crie dez contas de teste com um comando só.", g: "fundo", p: "Faz em um comando o que levaria uma tarde de cliques." },
+    { id: "intune", t: "curso", n: "Conceitos básicos do Microsoft Intune", a: "Microsoft Learn", l: "pt", c: "grátis", h: 5, u: "https://learn.microsoft.com/pt-br/training/paths/endpoint-manager-fundamentals/", f: "Faça se as vagas que você quer citam Intune.", g: "fundo", p: "Cuidar de notebook e celular da empresa pela internet." }
+  ],
+  livros: [],
+  pronto: ["Crio pessoa, grupo e pasta com a permissão certa.", "Aplico uma política e provo que funcionou.", "Descubro por que um computador não recebe endereço ou não entra na rede da empresa."] },
 { id: "dba", nome: "Administração de banco de dados", titulo: "Guarde, acelere e recupere",
   porque: "Quando o banco para, a empresa para. Quem cuida dele precisa ser metódico.",
   passos: [
