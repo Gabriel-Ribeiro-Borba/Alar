@@ -64,6 +64,7 @@ window.MAIS = {
   "arduino/alerta": ["Que você resolve um problema físico.", "Faça funcionar com bateria por uma semana.", "Porta, planta, aquário ou janela."],
   "esp32/estacao": ["Que o seu aparelho aguenta a vida real.", "Atualize o programa sem cabo.", "Temperatura do quarto, barulho da rua ou umidade."],
   "hardware/diagnostico": ["Que você pergunta antes de abrir.", "Transforme em uma página que a família usa.", "Celular, impressora ou internet."],
+  "dominio/empresa": ["Que você administra, e não só atende.", "Tire o servidor do ar e recupere a partir de uma cópia.", "Uma clínica, uma escola ou a empresa onde alguém da família trabalha."],
   "suporte/central": ["Que você atende e documenta.", "Mostre os três problemas que mais se repetem em um gráfico.", "Laboratório da faculdade ou comércio de um conhecido."],
   "dba/desastre": ["Que a empresa pode dormir tranquila.", "Repita com metade do tempo.", "Dados abertos de compras, voos ou escolas."],
   "automacao/hora": ["Que você entende o processo antes da ferramenta.", "Calcule quanto isso vale em um ano.", "Relatório, lembrete de cobrança ou agenda."],

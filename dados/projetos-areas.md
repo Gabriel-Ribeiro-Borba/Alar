@@ -792,7 +792,7 @@ Imagem: O gráfico dos sete dias com a foto do aparelho no canto.
 **O que é.** Um passo a passo para os dez problemas mais comuns, testado em computadores de verdade.
 
 **Passos**
-1. Liste o que família e amigos mais reclamam.
+1. Liste o que família e amigos mais reclamam. Inclua impressora e Wi-Fi.
 2. Escreva perguntas antes de ações.
 3. Faça cópia dos dados antes de mexer.
 4. Resolva três casos com o guia.
@@ -806,19 +806,23 @@ Gancho: Disseram que precisava trocar. Custou zero.
 Conte: O que a pessoa contou ; As perguntas que você fez ; A causa
 Imagem: Foto do computador com um papel mostrando as três perguntas que resolveram.
 
-:::projeto suporte | suporte/central | Uma central de ajuda de verdade | essencial | 8
-**O que é.** Um sistema de chamados aberto, com base de respostas e dez atendimentos simulados ou reais.
+:::projeto suporte | suporte/central | Uma central de ajuda de verdade | essencial | 10
+**O que é.** Um sistema de chamados aberto, com inventário, base de respostas e dez atendimentos simulados ou reais.
 
 **Passos**
-1. Instale o GLPI em uma máquina virtual.
+1. Abra o GLPI no [teste gratuito de 45 dias](https://www.glpi-project.org/br/), na nuvem. Se quiser aprender mais, instale em uma máquina virtual.
 2. Crie categorias e prioridades.
-3. Atenda dez casos de amigos ou simulados.
+3. Atenda dez casos de amigos ou simulados. Faça pelo menos três à distância.
 4. Escreva um artigo para os três que mais se repetem.
+5. Cadastre dez equipamentos, com quem está cada um e em que estado.
 
 **Pronto quando**
 - Dez chamados estão registrados do começo ao fim.
 - Três artigos resolvem sem você.
 - Nenhum dado pessoal aparece.
+- Cada chamado aponta para o equipamento dele.
+
+Guarde imagens das telas antes que o teste gratuito acabe. São elas que vão para o seu portfólio.
 
 :::post suporte | suporte/post | O chamado que se repetia toda segunda
 Gancho: Resolvi o mesmo problema [N] vezes. Na última, escrevi um guia.
@@ -1594,3 +1598,44 @@ Quando: estudo
 
 **Pronto quando**
 - O total bate com a soma à mão.
+
+:::projeto dominio | dominio/empresa | Uma empresa de dez pessoas, em laboratório | essencial | 10
+**O que é.** Uma rede de empresa montada em máquinas virtuais, com contas, pastas, políticas e três problemas que você mesmo provoca e resolve.
+
+**Antes de começar.** O [projeto guiado da Microsoft](https://learn.microsoft.com/pt-br/training/modules/guided-project-administer-active-directory-domain-services/) usa Windows Pro ou Enterprise e 16 GB de memória. Também aceita outro programa de máquina virtual. Se o seu computador não aguenta, use o laboratório da faculdade ou faça com uma máquina virtual só, e diga isso no relatório.
+
+**Passos**
+1. Siga a preparação do projeto guiado e crie as máquinas com a versão de avaliação do Windows Server.
+2. Crie o domínio, três setores e dez pessoas inventadas.
+3. Crie uma pasta por setor. Só quem é do setor pode abrir a pasta dele.
+4. Aplique duas políticas: senha forte e tela que bloqueia sozinha.
+5. Provoque e resolva três problemas: conta bloqueada, pasta sem acesso e computador sem endereço. Registre cada um como chamado.
+
+**Pronto quando**
+- Uma tabela mostra quem acessa o quê, e você testou com três contas.
+- Cada problema tem sintoma, causa, conserto e prova.
+- Outra pessoa refaz o começo seguindo o seu guia.
+- Não há nome, senha nem dado de gente de verdade.
+
+:::projeto dominio | dominio/dez-contas | Dez contas com um comando | extra | 4
+**O que é.** Um comando que cria dez contas a partir de uma planilha, cada uma no setor certo.
+
+**Passos**
+1. Monte a planilha com nome, setor e usuário.
+2. Crie uma conta com PowerShell. Depois, as dez.
+3. Rode de novo e trate quem já existe.
+
+**Pronto quando**
+- Rodar duas vezes não cria conta repetida.
+- O registro mostra o que foi criado e o que foi pulado.
+
+:::post dominio | dominio/ensina | Por que você não abre a pasta do financeiro
+Gancho: Não é defeito. É alguém fazendo o trabalho direito.
+Conte: O que é uma permissão ; Por que se dá acesso ao grupo, e não à pessoa ; Um exemplo do dia a dia
+Imagem: Três portas desenhadas à mão, uma por setor, e quem tem a chave de cada uma.
+Quando: estudo
+
+:::post dominio | dominio/post | Montei uma empresa inteira no meu computador
+Gancho: Dez pessoas, três setores e um servidor. Nenhuma delas existe.
+Conte: O que você montou ; O problema que deu mais trabalho ; O que você faria diferente em uma empresa de verdade
+Imagem: O desenho da rede com os três setores e um dos problemas circulado.

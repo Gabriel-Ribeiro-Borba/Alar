@@ -130,14 +130,15 @@ window.Z = {
     if (!a.original) {
       window.ETAPAS = a.etapas; window.FASES = a.fases.map(([nome, texto], i) => ({ id: i + 1, nome, texto }));
       window.PORTFOLIO = a.port.map(([n, d, p, partes], i) => ({ id: `${a.id}-${i}`, n, d, p, partes }));
-      const porta = a.porta.map(x => Z.etapa[x]), ess = porta.flatMap(e => e.projetos.filter(p => p.nivel === "essencial")).map(p => p.id);
+      const porta = a.porta.map(x => Z.etapa[x]), pos = id => a.etapas.findIndex(e => e.id === id), git = pos("git") >= 0 && pos("git") <= Math.max(...a.porta.map(pos)), // só pede GitHub a quem já aprendeu Git
+         ess = porta.flatMap(e => e.projetos.filter(p => p.nivel === "essencial")).map(p => p.id);
       window.MARCO = { depois: a.etapas.filter(e => a.porta.includes(e.id)).at(-1).id, antes: "Quando você já pode se candidatar", n: "Você já pode se candidatar",
         d: "Com estas etapas e projetos prontos, você tem o que mostrar para tentar estágio. " + (aj.ponte ? `Mas é raro começar direto nesta área: tente também vagas de ${aj.ponte}.` : "Vaga júnior costuma pedir mais, então siga a trilha enquanto procura.") + " Não é garantia de vaga: é quando a busca passa a fazer sentido.",
-        precisa: [...new Set([...ess, ...(a.etapas.some(e => e.id === "git") ? ["git/perfil"] : []), "vitrine/perfil-li"])], tarefa: "contratacao/primeira-rodada" };
+        precisa: [...new Set([...ess, ...(git ? ["git/perfil"] : []), "vitrine/perfil-li"])], tarefa: "contratacao/primeira-rodada" };
       if (a.rota !== "dados") window.ROTA = [
-        { id: "largada", nome: "Largada", porque: "Perfil e currículo prontos desde a primeira semana.", itens: ["passo:carreira/viccari", "proj:carreira/curriculo", ...(a.porta.includes("git") || !a.etapas.some(e => e.id === "git") ? [] : ["passo:git/kipper-git"])] },
+        { id: "largada", nome: "Largada", porque: "Perfil e currículo prontos desde a primeira semana.", itens: ["passo:carreira/viccari", "proj:carreira/curriculo", ...(a.porta.includes("git") || !git ? [] : ["passo:git/kipper-git"])] },
         ...porta.map((e, i) => ({ id: e.id, nome: e.nome, porque: e.porque, candidata: i === porta.length - 2 || porta.length === 1, itens: [...e.passos.map(p => { const o = e.opcoes.find(o => o.sub === p.id); return (o ? `passo:${o.k}|` : "") + "passo:" + p.k; }), ...e.projetos.filter(p => p.nivel === "essencial").map(p => "proj:" + p.id)] })),
-        { id: "entrevista", nome: "Entrevistas", porque: "Treinar o formato antes de ele valer.", itens: [...(a.etapas.some(e => e.id === "git") ? ["proj:git/perfil"] : []), "proj:chegada/simulados", "proj:contratacao/primeira-rodada"] }];
+        { id: "entrevista", nome: "Entrevistas", porque: "Treinar o formato antes de ele valer.", itens: [...(git ? ["proj:git/perfil"] : []), "proj:chegada/simulados", "proj:contratacao/primeira-rodada"] }];
       a.fases.forEach(([, , ids], i) => ids.forEach(x => Z.etapa[x].fase = i + 1));
     } else a.etapas.forEach(e => e.fase = FASE0[e.id]);
     ETAPAS.forEach((e, i) => { e.n = i + 1; e.opcional = a.opcionais.includes(e.id); });

@@ -60,9 +60,10 @@ for (const a of w.AREAS) {
   exige((aj.mais || []).every(k => tem(k) >= 0), a.id + ": item promovido que não apareceu");
   const pd = tem("dados/kaggle-pandas"); exige(pd < 0 || onde("python") >= 0 && onde("python") <= pd, a.id + ": pandas antes do Python");
   if (aj.codigo === false) exige(!E.filter(e => !e.opcional).some(e => e.passos.some(p => /leet|neetcode|carreira\/kich/.test(p.k))), a.id + ": cobra código de quem não programa");
-  if (onde("chegada") >= 0) exige(aj.treino?.length === 3, a.id + ": treino de entrevista com três itens"); if (onde("git") < 0) exige(!w.MARCO.precisa.includes("git/perfil"), a.id + ": marco pede GitHub sem ensinar");
+  if (onde("chegada") >= 0) exige(aj.treino?.length === 3, a.id + ": treino de entrevista com três itens"); if (onde("git") < 0 || onde("git") > onde(w.MARCO.depois)) exige(!w.MARCO.precisa.includes("git/perfil"), a.id + ": marco pede GitHub sem ensinar");
   exige(w.MARCO.precisa.every(id => !Z.projeto[id] || E.some(e => e.id === Z.projeto[id].est) || w.TRILHAS.some(e => e.id === Z.projeto[id].est)), a.id + ": marco com projeto de fora da trilha");
 }
+for (const a of w.AREAS) if (a.vagas) exige(a.vagas.n >= 25 && a.vagas.pede.length >= 6 && a.vagas.pede.every(([t, n], i, L) => t && n >= 0 && n <= a.vagas.n && (!i || n <= L[i - 1][1])) && a.vagas.onde && a.vagas.quando && a.vagas.leia, a.id + ": contagem de vagas fora de ordem ou incompleta");
 for (const e of w.EXTRA) exige(w.AREAS.some(a => a.etapas.includes(e)), "etapa sem área: " + e.id);
 // Experimente: pesos, textos e uma simulação de respostas ao acaso. Toda área precisa poder sair em primeiro, e nenhuma pode dominar.
 const ID = w.AREAS.map(a => a.id), { ORDEM, pontos, CENAS } = w.Exp; exige([...ORDEM].sort().join() === w.DESAFIOS.map(d => d.id).sort().join() && ORDEM.every(d => CENAS[d]), "desafio sem cena ou fora da ordem");

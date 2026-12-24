@@ -176,6 +176,10 @@ Object.assign(window.PERGUNTAS, {
     explica: ["O que um bom registro de chamado precisa ter?", ["O que a pessoa tentava fazer.", "O que foi testado.", "Como foi resolvido."]],
     aplica: ["O diretor não consegue entrar e tem reunião em cinco minutos. O que você faz?", ["Confirma a identidade, mesmo com pressa.", "Dá uma saída provisória.", "Volta depois para a causa."]]
   },
+  "dominio": {
+    explica: ["Por que dar permissão a um grupo, e não a cada pessoa?", ["A pessoa muda de setor, e basta trocar o grupo.", "Fica fácil ver quem acessa o quê.", "Evita acesso esquecido de quem já saiu."]],
+    aplica: ["Um computador novo não entra na rede da empresa. Qual a sua ordem?", ["Vê se ele recebeu um endereço.", "Vê se ele encontra o servidor pelo nome.", "Confere data, hora e a conta usada para entrar."]]
+  },
   "dba": {
     explica: ["Por que não criar índice em todas as colunas?", ["Cada índice deixa a gravação mais lenta.", "Ocupa espaço.", "Só ajuda se a consulta usar."]],
     aplica: ["O sistema ficou lento de repente às 10h. O que você olha?", ["Consultas em execução e bloqueios.", "O que mudou desde ontem.", "O plano da consulta mais pesada."]]
