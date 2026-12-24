@@ -57,6 +57,8 @@ window.FICHAS = { "python/cs50p": {
 } };
 ```
 
+A tela calcula a situação de cada material em `D.material`: "Verificado" quando a ficha diz o que ele cobre (`cobre`) e está no prazo; "Conferência pendente" quando só o link e o título foram vistos ou a conferência venceu; "Desatualizado" com `ok: 0`.
+
 Não há nota de 0 a 100: uma nota exigiria assistir ao material inteiro, e isso não foi feito.
 
 ## Carreiras: `dados/carreiras.js`
@@ -101,7 +103,7 @@ Mapa plano `{ chave: { v, t } }` em `localStorage["linha-zero-v1"]`. Em conflito
 | `rec:` | "já sei isto": `{ a, de }`. Hoje os dois são 0; antes eram os acertos do diagnóstico |
 | `pronto:` | `/ok` guarda a data em que a etapa foi concluída. Os outros são de versões antigas |
 | `treino:` | respostas do treino que existiu até 24/12/2026. Nada lê, mas fica guardado e entra nas cópias |
-| `cfg:` `ses:` `dia:` `cand:` `cert:` `post:` `txt:` `chat:` | preferências, sessões, dias, candidaturas, certificados, posts, textos e conversas |
+| `cfg:` `ses:` `dia:` `cand:` `cert:` `post:` `txt:` `chat:` | preferências, sessões, dias, candidaturas, certificados, posts, textos e conversas. `cfg:copia` é o dia da última cópia, `cfg:lembra` é até quando o lembrete fica quieto e `cfg:cv` marca que o currículo foi montado |
 
 ## Se um dia houver servidor
 

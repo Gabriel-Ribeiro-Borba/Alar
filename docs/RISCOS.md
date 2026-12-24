@@ -6,7 +6,7 @@ Revisto em 24/12/2026. Prioridade considera a chance e o estrago.
 |---|---|---|---|---|
 | alta | Expansão rasa: 20 áreas sem revisor humano | Projetos parecidos, dúvida técnica sem resposta | Limite de horas, teste de dados, revisão por agente | Profissional por família e piloto em uma área |
 | alta | Conteúdo escrito com IA e errado | Explicação errada, fato sem fonte | Regra de não inventar e revisão separada | Amostra conferida por profissional em cada grupo |
-| alta | Perda de progresso | Relato de navegador limpo ou aparelho trocado | Copiar e importar, ids que não mudam | Lembrete para guardar uma cópia e teste com progresso antigo |
+| alta | Perda de progresso | Relato de navegador limpo ou aparelho trocado | Copiar e importar, ids que não mudam, lembrete para guardar uma cópia | Teste com progresso antigo em mais aparelhos |
 | alta | Falta de manutenção | Fila parada por mais de um mês, fichas vencidas | Conferência semanal de links | Responsável por família e tempo reservado |
 | média | Catálogo desatualizado | Link quebrado, curso que virou pago | Links automáticos e formulário | Fichas com data. A automação não percebe conteúdo velho em página que abre |
 | média | Sobrecarga e abandono | A pessoa para sempre na mesma etapa | Trilha curta, plano que recalcula, sem punição | Observar no piloto |

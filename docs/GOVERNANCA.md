@@ -81,7 +81,11 @@ Se faltar um item, a carreira pode aparecer como "por onde começar" em uma fam�
 
 ## Decisões pendentes do dono
 
-- **Licença do repositório.** Sem um arquivo de licença, outras pessoas não têm permissão clara para reutilizar o código e os textos. Código e conteúdo podem ter licenças diferentes. Antes de escolher, confira o que é de terceiros: as capas são dos autores e editoras, e o State of Data Brazil usa CC BY-NC-SA 4.0, que restringe uso comercial e pede a mesma licença em obras derivadas. Na dúvida, consulte um profissional.
+- **Licença do repositório.** Sem um arquivo de licença, outras pessoas não têm permissão clara para reutilizar nada. A recomendação separa três partes, e a escolha é do dono:
+  - **Código** (`js/`, `css/`, `testes/`, `ferramentas/`, `sw.js`, `index.html`): MIT. É curta, conhecida e deixa usar com crédito.
+  - **Textos e curadoria nossos** (`dados/`, `docs/`): CC BY 4.0, que deixa reutilizar com crédito. Quem não quiser uso comercial por terceiros escolhe CC BY-NC-SA 4.0.
+  - **De terceiros, fora das duas:** capas de vídeos e livros em `img/`, a fonte Hanken Grotesk, os cursos indicados e os números tirados do State of Data Brazil, que usa CC BY-NC-SA 4.0. O arquivo de licença precisa dizer isso.
+  - Licença aberta não se retira de quem já copiou. Na dúvida, consulte um profissional.
 - **Proteção da `main`.** Exigir pull request e o teste antes de integrar, nas configurações do GitHub.
 - **Revisor humano** da área do piloto.
 - **Relato privado de falha de segurança.** Ativar nas configurações do GitHub, para ninguém precisar abrir issue pública.

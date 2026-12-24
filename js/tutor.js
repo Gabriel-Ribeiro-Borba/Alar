@@ -18,7 +18,7 @@ const erroMsg = e => e?.code === "rate_limited" ? "Muitos pedidos em pouco tempo
 // Fora do claude.ai não há acesso direto ao modelo: a pergunta vai pronta, com contexto, para uma conversa no Claude.
 function porFora(el, pedido) {
   const curto = pedido.length > 5000 ? pedido.slice(0, 5000) + "\n[texto cortado]" : pedido;
-  el.innerHTML = '<p>Neste endereço o tutor responde em uma conversa do Claude. A pergunta já vai com o contexto do que você está estudando.</p><div class="acoes"><a class="botao cheio" target="_blank" rel="noopener">Abrir no Claude</a><button type="button">Copiar pergunta</button></div>';
+  el.innerHTML = '<p><b>Nada foi enviado ainda.</b> O tutor responde fora daqui, em uma conversa do Claude, um serviço da Anthropic que pede conta e tem limites próprios. Ao abrir, vão a pergunta e o contexto do que você está estudando.</p><div class="acoes"><a class="botao cheio" target="_blank" rel="noopener">Abrir no Claude</a><button type="button">Copiar pergunta</button></div>';
   el.querySelector("a").href = "https://claude.ai/new?q=" + encodeURIComponent(curto);
   const b = el.querySelector("button"); b.onclick = async () => { try { await navigator.clipboard.writeText(pedido); b.textContent = "Copiada"; } catch { b.textContent = "Não foi possível copiar"; } };
 }
@@ -44,7 +44,7 @@ function desenha() {
   painel.innerHTML = `<header><h2>Tutor</h2><button data-x aria-label="Fechar tutor">Fechar</button></header>
     <div class="modos"><label for="t-modo">Modo</label><select id="t-modo">${Object.entries(MODOS).map(([k, m]) => `<option value="${k}" ${k === modo ? "selected" : ""}>${m[0]}</option>`).join("")}</select>${h.length ? "<button data-limpa>Limpar</button>" : ""}</div>
     <details class="sobre"><summary>O que o tutor sabe sobre você</summary><textarea id="t-sobre" rows="3" maxlength="600" aria-label="Sobre você" placeholder="O que você estuda, o que já sabe, quanto tempo tem e onde quer chegar.">${Z.esc(E.ler("cfg:sobre", ""))}</textarea></details>
-    <div class="falas" aria-live="polite"></div><p class="nota aviso-t">O tutor pode errar. Confira o que for importante.</p>
+    <div class="falas" aria-live="polite"></div><p class="nota aviso-t">${window.claude?.use ? "Ao enviar, sua mensagem e o contexto da etapa vão para o Claude." : "Responde pelo Claude, um serviço externo. Nada sai daqui até você abrir a conversa lá."} Ele pode errar, e você não precisa dele para seguir. Não cole senhas nem dados pessoais.</p>
     <form><div class="ideias"></div><textarea id="t-texto" rows="3" placeholder="${Z.esc(modo === "ingles" ? "Write here…" : "Escreva sua dúvida…")}" aria-label="Mensagem para o tutor"></textarea><button class="cheio" type="submit">Enviar</button></form>`;
   const f = painel.querySelector(".falas");
   if (!h.length) f.innerHTML = `<p class="vazio">${Z.esc(dica)}</p>`;
@@ -98,7 +98,7 @@ window.Tutor = {
   // Resposta dentro da página. saida: elemento onde escrever.
   async responder(botao, saida, pedido, opcoes = {}) {
     const rot = botao.textContent;
-    botao.disabled = true; botao.textContent = "Lendo…"; saida.hidden = false; saida.innerHTML = "<p>Um momento…</p>";
+    botao.disabled = true; botao.textContent = "Lendo…"; saida.hidden = false; saida.innerHTML = `<p>${window.claude?.use ? "Enviando ao Claude…" : "Um momento…"}</p>`;
     try {
       const s = await pega();
       if (!s) { porFora(saida, (opcoes.busca ? "" : base() + "\n\n") + pedido); return null; }

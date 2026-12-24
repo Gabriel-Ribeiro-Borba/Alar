@@ -36,12 +36,14 @@ Os papéis estão em `.claude/agents/`: `pedagogia`, `curadoria`, `projetos`, `c
 - **Etapa compartilhada muda por área em `AJUSTES`** (`dados/areas.js`): promover, tirar ou mover um passo, dizer que a área não entrega código, por onde se entra (`ponte`) e o ensaio de entrevista (`treino`). O teste barra pandas antes do Python e LeetCode para quem não programa.
 - Projeto de etapa compartilhada não pode supor a etapa anterior ("a sua API"): diga o que fazer se a pessoa não tiver.
 - Não indique aula solta de uma série como passo obrigatório. Prefira a série inteira ou o guia oficial.
+- **Conferido é diferente de encontrado.** Só preencha `cobre` depois de ler o conteúdo: é o que faz a tela mostrar "Verificado". Sem ele, aparece "Conferência pendente". Não marque como conferido o que não abriu.
+- **Comparar com vaga é um mapa, e não uma nota.** Mostra o trecho, separa requisito de desejável e nunca soma pontos. Não guarde anúncio real no repositório: escreva um parecido para o teste.
 - Material sem `q` aparece como "Escolha da Alar, sem indicação de terceiros conferida". Só ponha `q` depois de abrir a página e ler o nome nela. Texto dos próprios autores não conta.
 - Todo projeto essencial precisa de uma linha em `dados/mais.js`. O que faz um projeto chamar atenção, por tipo, fica em `DESTAQUES`, no mesmo arquivo.
 - Post: ideia (gancho, o que contar e imagem), e não texto pronto.
 - **Escolher é experimentar.** Não há questionário: quem nunca programou não sabe dizer se gosta. A pessoa faz oito situações de trabalho (`DESAFIOS`), diz se quer repetir, e o resultado mostra o que ela fez, a parte chata e o que não combinou. O gosto pesa mais que o acerto. O teste simula respostas ao acaso: toda área precisa poder sair em primeiro, e nenhuma passa de 12%.
 - Comparar (`#c-<área>-<área>`) usa a mesma cena nas duas áreas (`LADO`). Área nova precisa de uma linha em `LADO` e de peso 4 a 6 nos desafios.
-- **Vaga decide o peso.** Antes de aprofundar uma área, leia pelo menos 25 anúncios de entrada, tire repetidos, conte o que pedem e guarde em `vagas` (`dados/areas.js`). Leia os trechos: palavra solta engana ("rede de hotéis" não é rede). Diga que a amostra é pequena. Feito em `infra`; o que mais aparece vem antes do marco, e o que quase não aparece fica opcional.
+- **Vaga decide o peso.** Antes de aprofundar uma área, leia pelo menos 25 anúncios de entrada, tire repetidos, conte o que pedem e guarde em `vagas` (`dados/areas.js`). Leia os trechos: palavra solta engana ("rede de hotéis" não é rede). Diga que a amostra é pequena. Feito em `infra` e `analise`; o que mais aparece vem antes do marco, e o que quase não aparece fica opcional.
 - Salário só com fonte e tamanho da amostra. Sem dado bom, diga que não há.
 
 ## Decisões já tomadas
@@ -93,7 +95,8 @@ HTML, CSS e JavaScript puros. Sem framework, sem build, sem dependências. Todos
 | `dados/competencias.js`, `dados/explica.js` | Assuntos, o que ajuda saber antes e a explicação básica de cada um. Formatos em `docs/DATABASE.md` |
 | `dados/briefs*.js`, `dados/fichas*.js` | Situação e rubrica dos projetos; ficha de cada material |
 | `dados/carreiras.js`, `entrevistas.js`, `termos.js` | Fichas de carreira, perguntas de entrevista e palavras de anúncio de vaga |
-| `js/dominio.js` | `D`: regras de assunto, projeto e próximo passo |
+| `js/dominio.js` | `D`: regras de assunto, projeto, próximo passo, marcos e situação de cada material |
+| `js/vaga.js` | `Vaga.ler`: acha os termos de um anúncio, o trecho e se parece requisito ou desejável |
 | `js/guia.js`, `portfolio.js`, `carreira.js`, `confianca.js` | Telas de assuntos e primeiro acesso, portfólio, vaga e transparência |
 | `ferramentas/links.mjs` | Confere os links e grava `dados/links.json` |
 | `sw.js` | Uso sem internet, sempre com a rede primeiro |
@@ -152,6 +155,7 @@ Diga o que testou e o que não testou.
 ## O que falta
 
 - [ ] Testar o tutor respondendo dentro do claude.ai na versão atual.
-- [ ] Aprofundar, com contagem de vagas: back-end, análise de dados, front-end, QA e IA. Suporte está feito.
+- [ ] Aprofundar, com contagem de vagas: back-end, front-end, QA e IA. Suporte e análise de dados estão feitos.
+- [ ] Abrir e conferir o conteúdo dos 142 materiais com conferência pendente, a começar pelos obrigatórios. A lista está no painel editorial.
 - [ ] Achar indicação de terceiros para os materiais que ainda não têm, a começar pelos obrigatórios.
 - [ ] Repetir a conferência dos links de tempos em tempos. A última lista pendente foi conferida em 24/12/2026. A O'Reilly bloqueia acesso automático: confira os livros dela no navegador.

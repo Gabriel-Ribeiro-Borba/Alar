@@ -36,6 +36,18 @@ window.D = {
     return vitrine().has(p.id) || D.lista(p).some(k => E.ler(k)) ? ["feito", "Falta acabamento"] : ["pronto", "Pronto"];
   },
 
+  // ---- materiais ----
+  // Assunto que muda rápido é revisto a cada 3 meses, linguagem a cada 6, fundamento a cada 12
+  rapido: e => /^(llm|rag|evals|agentes|producao|seguranca|abertos|dev-ia|final|partida|mlops|nuvem|cloud-prof|k8s|iac|observ|soc|pentest|seg-base|react|rnative|android|loja|spring|unity|automacao)$/.test(e),
+  vence(p, f = FICHAS[p.k]) { if (!f?.v) return null; const m = D.rapido(p.est) ? 3 : /^(logica|matematica|estatistica|redes-comp|algoritmos|c|ux-base|hardware|historias|ingles|carreira|agil)$/.test(p.est) ? 12 : 6; return new Date(new Date(f.v + "T12:00:00").getTime() + m * 30.4 * DIA); },
+  // Verificado só quando alguém abriu e leu o conteúdo, e não só o link. Devolve [chave, nome, o que falta]
+  material(p, hoje = new Date()) {
+    const f = FICHAS[p.k]; if (f?.ok === 0) return ["velho", "Desatualizado", "Tem um problema conhecido e precisa ser trocado ou reavaliado."];
+    if (!f?.v) return ["pendente", "Conferência pendente", "Ainda não conseguimos abrir para conferir. Se algo não bater, avise."];
+    if (D.vence(p) < hoje) return ["pendente", "Conferência pendente", "A última conferência já venceu."];
+    return f.cobre ? ["ok", "Verificado", "Link, custo, idioma e conteúdo conferidos."] : ["pendente", "Conferência pendente", "Link, título e autor conferidos. Falta ler o conteúdo e confirmar o que cobre."];
+  },
+
   // ---- assuntos ----
   etapasDe: id => todas().filter(e => LIGA[e.id]?.c[id]),
   // Primeiro as etapas da trilha atual, depois as paralelas, e por fim as de outras áreas
@@ -66,15 +78,19 @@ window.D = {
   // "Já sei isto" é a palavra da pessoa, sem prova. O formato { a, de } vem de quando havia perguntas, e as cópias antigas o usam.
   jaSei(e, v = true) { E.gravar("rec:" + e.id, v ? { a: 0, de: 0 } : 0, true); if (v) { E.marcaDia(); P.confere(e); } },
 
+  // ---- cópia de segurança ----
+  // Só lembra quem já tem pelo menos cinco coisas feitas ou escritas, e só depois da data combinada
+  pedeCopia: () => ["passo:", "proj:", "post:", "txt:", "ses:", "cand:"].flatMap(E.chaves).length >= 5 && (E.ler("cfg:lembra") || "") <= E.hoje(),
+
   // ---- ritmo e marcos ----
   ultimoDia: () => E.chaves("dia:").map(k => k.slice(4)).filter(d => d < E.hoje()).sort().at(-1),
   parado() { const u = D.ultimoDia(); return u && !E.ler("dia:" + E.hoje()) ? Math.round((new Date(E.hoje() + "T12:00:00") - new Date(u + "T12:00:00")) / DIA) : 0; },
   marcos() {
     const min = L => L.length ? Math.min(...L.map(E.quando).filter(Boolean)) : 0, proj = E.chaves("proj:").filter(k => E.ler(k) === "pronto" && Z.projeto[k.slice(5)]);
     const mostrar = proj.map(k => Z.projeto[k.slice(5)]).filter(D.apresentavel).map(p => Math.max(...D.lista(p).map(E.quando)));
-    return [["Primeiro curso ou vídeo terminado", min(E.chaves("passo:"))], ["Primeiro projeto funcionando", min(proj)], ["Primeira etapa concluída", min(E.chaves("pronto:").filter(k => k.endsWith("/ok")))],
+    return [["Primeiro curso ou vídeo terminado", min(E.chaves("passo:"))], ["Primeiro projeto começado", min(E.chaves("proj:").filter(k => ["fazendo", "pronto"].includes(E.ler(k)) && Z.projeto[k.slice(5)]).flatMap(k => [k, ...E.chaves(`check:${k.slice(5)}/`)]))], ["Primeiro projeto funcionando", min(proj)], ["Primeiro projeto com link para mostrar", min(proj.map(k => { const p = Z.projeto[k.slice(5)]; return `txt:${p.est}/url-${p.id}`; }).filter(k => E.ler(k)))], ["Primeira etapa concluída", min(E.chaves("pronto:").filter(k => k.endsWith("/ok")))],
       ["Primeiro projeto pronto para mostrar", mostrar.length ? Math.min(...mostrar) : 0], ["Primeiro post no LinkedIn", min(E.chaves("post:").filter(k => E.ler(k) === "publicado"))],
-      ["Primeira contribuição em projeto de outra pessoa", min(["proj:git/pr-publico", "proj:front-prof/contribuicao"].filter(k => E.ler(k) === "pronto"))], ["Primeiro trabalho revisado por alguém", min(E.chaves("rub:").filter(k => E.ler(k).q))], ["Primeira candidatura", min(E.chaves("cand:"))]];
+      ["Primeira vez explicando um projeto sem ler", min(proj.map(k => D.lista({ id: k.slice(5) })[6]).filter(k => E.ler(k)))], ["Primeiro currículo montado", E.ler("cfg:cv") ? E.quando("cfg:cv") : 0], ["Primeira contribuição em projeto de outra pessoa", min(["proj:git/pr-publico", "proj:front-prof/contribuicao"].filter(k => E.ler(k) === "pronto"))], ["Primeiro trabalho revisado por alguém", min(E.chaves("rub:").filter(k => E.ler(k).q))], ["Primeira candidatura", min(E.chaves("cand:"))]];
   }
 };
 }

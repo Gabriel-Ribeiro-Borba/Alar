@@ -57,7 +57,7 @@ A pessoa estuda no ritmo dela. Uma mensagem por semana: "O que você fez, e onde
 
 1. "Mostre algo que você fez." Peça para explicar uma decisão e o que faria diferente.
 2. "Abra o seu GitHub e o seu LinkedIn. O que mudou neles?"
-3. "Cole uma vaga e me diga o que falta para você."
+3. "Cole uma vaga e me diga o que ela pede e o que você faria agora." Repare se a pessoa lê o mapa como nota ou desiste por não ter tudo.
 
 Depois, pergunte:
 

@@ -35,7 +35,7 @@ Quem muda uma situação para feito diz no pull request como testou. `T` quer di
 | Id | Requisito | Critério de aceitação | Como testar | Situação |
 |---|---|---|---|---|
 | M1 | Cada item diz o que fazer e por que está ali | Autor, idioma, custo, horas e motivo preenchidos | T | feito |
-| M2 | Ficha do material | Obstáculos, o que cobre, o que falta, licença e data real de conferência | Abrir dez fichas e comparar com a fonte | parcial: 251 de 265 materiais conferidos; muitos vídeos avulsos só têm a data |
+| M2 | Ficha do material | Obstáculos, o que cobre, o que falta, licença e data real de conferência | Abrir dez fichas e comparar com a fonte | parcial: 123 de 265 com o conteúdo conferido. Nos outros 142, quase sempre só o link, o título e o autor foram vistos. A tela mostra a situação de cada um |
 | M3 | Conferência automática de links | Toda segunda; site que bloqueia robô nunca conta como quebrado; o conteúdo não muda sozinho | `node ferramentas/links.mjs`, e acionar o fluxo Links no GitHub | parcial: a ferramenta roda; o fluxo ainda não rodou no GitHub |
 | M4 | Avisar de um material com problema | A pessoa abre um formulário já com a chave do item | N: usar o botão e conferir o campo `chave` | feito |
 | M5 | Painel editorial | Mostra o que está vencido, sem ficha ou com link em dúvida, só para consulta | N: comparar três itens com os arquivos | feito |
@@ -55,7 +55,7 @@ Quem muda uma situação para feito diz no pull request como testou. `T` quer di
 | Id | Requisito | Critério de aceitação | Como testar | Situação |
 |---|---|---|---|---|
 | V1 | Plano até a vaga | Recalcula a partir de hoje, com a data e as horas da pessoa | N: mudar a data e pular uma semana | feito |
-| V2 | Comparar com uma vaga | Mostra onde há projeto, onde só há curso e o que falta, com o próximo passo; não prevê aprovação; o texto da vaga não sai do aparelho | N: colar três anúncios e olhar a aba de rede | parcial: testado com anúncios escritos por nós, falta testar com vagas reais |
+| V2 | Comparar com uma vaga | Mostra cada termo no trecho em que aparece, separa requisito de desejável e diz onde há projeto; não dá nota nem prevê aprovação; o texto da vaga não sai do aparelho | N: colar três anúncios e olhar a aba de rede | feito: conferido com 25 anúncios reais de análise de dados, que não entram no repositório. Falta conferir com outras áreas |
 | V3 | Ensaio de entrevista | Perguntas por assunto, área e comportamento, com o que uma boa resposta costuma trazer; sem nota; funciona sem IA | N: sem o tutor | feito |
 
 ## Confiança
@@ -67,6 +67,6 @@ Quem muda uma situação para feito diz no pull request como testou. `T` quer di
 | C3 | Página de confiança | Diz o que é guardado, onde, como apagar, como os materiais são escolhidos e os limites | N: fazer o que ela diz e conferir | feito |
 | C4 | Tutor opcional | Tudo funciona sem ele; no site público, a pergunta e o contexto só vão ao Claude quando a pessoa clica | N: percorrer a trilha sem abrir o tutor e olhar a aba de rede | feito |
 | C5 | Acessibilidade WCAG 2.2, nível AA | Teclado, foco, contraste, leitor de tela, zoom de 200% e 360 px sem rolagem lateral | Roteiro manual em celular e computador | parcial: conferida por ferramenta e teclado em 24/12/2026, falta leitor de tela com pessoa que usa |
-| C6 | Testes a cada mudança | O teste de dados roda em push e pull request | Ver a aba Actions | parcial: o fluxo foi criado e ainda não rodou no GitHub |
+| C6 | Testes a cada mudança | O teste de dados roda em push e pull request | Ver a aba Actions | feito |
 | C7 | Testes com estudantes | De 5 a 8 pessoas seguem o [roteiro](PILOTO.md) | Resumo sem dado pessoal | plano |
 | C8 | Conta e servidor | Só com os sinais de [`ARCHITECTURE.md`](ARCHITECTURE.md) | | plano |

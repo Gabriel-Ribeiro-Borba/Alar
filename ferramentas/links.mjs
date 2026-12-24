@@ -14,7 +14,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms)), curto = t => String(t)
 
 // ---- lista de links ----
 w.localStorage = { getItem: () => null, setItem() {} }; w.setTimeout = () => 0; w.clearTimeout = () => {}; w.addEventListener = () => {}; w.fetch = async f => ({ ok: true, text: async () => le(f) }); vm.createContext(w);
-const arquivos = ["etapas", "perguntas", "etapas-areas", "perguntas-areas", "rota", "areas", "mais"].map(f => `dados/${f}.js`).concat("js/conteudo.js", "js/estado.js");
+const arquivos = ["etapas", "etapas-areas", "rota", "areas", "mais"].map(f => `dados/${f}.js`).concat("js/conteudo.js", "js/estado.js");
 if (fs.existsSync(raiz + "dados/carreiras.js")) arquivos.unshift("dados/carreiras.js");
 for (const f of arquivos) vm.runInContext(le(f), w);
 const brutas = [...w.ETAPAS, ...w.EXTRA, ...w.TRILHAS]; await w.Z.carregar();

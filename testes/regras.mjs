@@ -20,6 +20,29 @@ await teste("progresso colado só entra no formato certo", "front", (w, E) => {
   const bom = { "passo:web/x": 1, "pronto:web/ok": 1, "pronto:web/r7": { n: 2, de: 3 }, "proj:web/comercio": "pronto", "check:web/comercio/c0": 1, "post:web/ensina": "publicado", "dia:2026-12-01": 3, "ses:1700000000000": { i: 1.7e12, m: 30, n: "oi", f: ["x"] }, "cand:1700000000000": { e: "a", v: "b", u: "", d: "2026-01-01", s: "Teste" }, "cert:1700000000000": { n: "a", i: "b", h: 2.5, d: "2026-01-01", u: "https://a.b/c" }, "cfg:perfil": { xp: "zero", visto: 1 }, "cfg:dias": [1, 2], "cfg:meta": "2027-01-01", "cfg:area": "front", "cfg:horas": 12, "chat:tutor": [{ role: "user", content: "oi" }], "txt:python/url-python/gastos": "https://x.y/z", "txt:carreira/ent-c-git-0": "resposta", "rub:web/comercio": { n: [1, 1, -1], c: ["js"], q: { quem: "A", nota: "b", t: 5 } }, "treino:html": { r: { "html-1": [1, 5, "x"] }, pula: 0 }, "rec:git": { a: 5, de: 6 }, "arq:js/cep": 1 };
   assert.equal(E.importar(JSON.stringify({ alar: 1, k: Object.fromEntries(Object.entries(bom).map(([k, v]) => [k, { v, t }])) })), Object.keys(bom).length); });
 await teste("passo novo não reabre etapa concluída, mas vale para quem começa", "front", async (w, E, P, D, Z) => { assert.equal(P.passos(Z.etapa.js).length, 2); const t = Date.UTC(2026, 11, 20), g = await carrega({ "passo:js/js-cev": { v: 1, t }, "proj:js/cep": { v: "pronto", t } }); await g.Z.carregar(); g.Z.usar("front"); assert.equal(g.P.situacao(g.Z.etapa.js).completa, true); });
+const vaga = (w, t) => { const r = w.Vaga.ler(t), q = Object.fromEntries([...r.c.map(x => [x.id, x]), ...r.f.map(x => [x.nome, x])]); return { ...r, q, p: k => q[k]?.peso }; };
+// Os anúncios abaixo foram escritos para o teste. Os erros que eles vigiam apareceram em anúncios reais.
+await teste("vaga: separa requisito, desejável e benefício", "analise", w => {
+  const r = vaga(w, "Analista de Dados Jr\nAtividades:\nAtualizar dashboards da operação\nRequisitos:\nExcel avançado\nCursando Estatística, Banco de Dados ou áreas afins\nDiferenciais:\nSQL\nPython\nBenefícios:\nCurso de inglês");
+  assert.equal(r.p("planilhas"), "obr"); assert.equal(r.p("sql"), "des"); assert.equal(r.p("python"), "des"); assert.equal(r.p("ingles"), "fora"); assert.equal(r.nivel, "júnior"); assert.equal(r.formacao, true);
+  assert.equal(r.q.estatistica, undefined, "nome de curso não é requisito"); assert.equal(r.q.banco, undefined); assert.deepEqual([...r.q.sql.trecho], ["", "SQL", ""]); });
+await teste("vaga: 'perfil desejado' é requisito, e a marca entre parênteses vale só para o termo dela", "analise", w => {
+  assert.equal(vaga(w, "Perfil desejado:\nConhecimento em SQL").p("sql"), "obr");
+  const r = vaga(w, "Requisitos:\nExcel, SQL e Python (desejável)"); assert.equal(r.p("planilhas"), "obr"); assert.equal(r.p("sql"), "obr"); assert.equal(r.p("python"), "des");
+  assert.equal(vaga(w, "Requisitos:\nExcel. Não é necessário saber Python.").p("python"), "des"); });
+await teste("vaga: anúncio em um parágrafo só, benefício na mesma linha e rede que não é de computador", "analise", w => {
+  const r = vaga(w, "Vaga para o time comercial. Responsabilidades: atualizar planilhas. Requisitos: conhecimento em SQL. Diferenciais: Python."); assert.equal(r.p("sql"), "obr"); assert.equal(r.p("python"), "des");
+  assert.equal(vaga(w, "Horário: das 8h às 18h\nInglês intermediário").p("ingles"), "");
+  assert.equal(vaga(w, "Requisitos:\nExcel\nDescontos em nossas redes de lojas").q.redes, undefined); assert.equal(vaga(w, "Requisitos:\nConhecimento em redes").p("redes"), "obr"); });
+await teste("vaga: tempo e nível falam da vaga, e não da empresa", "back", w => {
+  assert.equal(vaga(w, "Empresa com 20 anos de experiência no mercado. Desenvolvedor pleno. Java.").anos, 0); assert.equal(vaga(w, "Requisitos: mínimo de 3 anos de experiência com Java").anos, 3);
+  const vazio = vaga(w, "Venha crescer com a gente!"); assert.equal(vazio.c.length + vazio.f.length, 0); });
+await teste("material mostra se foi conferido, se falta conferir ou se está velho", "analise", (w, E, P, D, Z) => {
+  const conta = {}; for (const p of Object.values(Z.item)) { const [s, nome, texto] = D.material(p); conta[s] = (conta[s] || 0) + 1; assert.ok(["ok", "pendente", "velho"].includes(s) && nome && texto, p.k); }
+  assert.ok(conta.ok > 0 && conta.pendente > 0); const bom = Object.values(Z.item).find(p => D.material(p)[0] === "ok"); assert.notEqual(D.material(bom, new Date("2030-01-01"))[0], "ok"); });
+await teste("o lembrete de cópia só aparece com progresso, e respeita o adiamento", "analise", (w, E, P, D) => {
+  assert.equal(D.pedeCopia(), false); for (let i = 0; i < 5; i++) g(E, "passo:x/" + i); assert.equal(D.pedeCopia(), true); g(E, "cfg:lembra", "2999-01-01"); assert.equal(D.pedeCopia(), false);
+  const t = 1e12; assert.equal(E.importar(JSON.stringify({ alar: 1, k: { "cfg:copia": { v: "2026-12-01", t }, "cfg:lembra": { v: "<b>", t } } })), 1); });
 for (const a of (await carrega()).AREAS.map(a => a.id)) await teste(`área ${a}: todo assunto leva a um curso e depois a um projeto da trilha`, a, (w, E, P, D, Z) => {
   const nela = h => { const e = h[1] === "e" ? Z.etapa[h.slice(3)] : Z.etapa[Z.projeto[h.slice(3)]?.est]; return e && (w.ETAPAS.includes(e) || e.trilha); };
   for (const c of D.doArea()) { const h = D.acao(c.id)[1]; assert.match(h, /^#e-/, `${c.id}: começa em ${h}`); assert.ok(nela(h), `${c.id}: começa fora da trilha em ${h}`); }

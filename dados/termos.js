@@ -35,7 +35,7 @@ defeitos|casos de teste;caso de teste;cenarios de teste;cenarios de testes;plano
 testeauto|automacao de testes;automacao de teste;testes de interface;testes e2e;testes end-to-end;testes de ponta a ponta;playwright;cypress;test automation;automation testing;e2e tests;e2e testing;end-to-end tests;end-to-end testing;ui testing
 sql|sql;postgresql;postgres;mysql;mariadb;sqlite;sql server;t-sql;banco de dados relacional;bancos de dados relacionais;bancos relacionais;conhecimento em banco de dados;conhecimentos em banco de dados;conhecimento em bancos de dados;nocoes de banco de dados;modelagem de dados;modelagem relacional;relational database;relational databases;data modeling;data modelling
 analise|analise de dados;analise exploratoria;analisar dados;tratamento de dados;limpeza de dados;extracao de dados;pandas;numpy;jupyter;data analysis;data analytics;exploratory analysis;data cleaning
-planilhas|excel;google sheets;google planilhas;planilha;planilhas;spreadsheets;tabela dinamica;tabelas dinamicas;pivot tables;procv;vlookup;pacote office;power bi;powerbi;dax;power query;looker studio;data studio;ferramentas de bi;ferramenta de bi;paineis de bi;dashboards de bi;bi tools;business intelligence
+planilhas|excel;google sheets;google planilhas;planilha;planilhas;spreadsheets;tabela dinamica;tabelas dinamicas;pivot tables;procv;vlookup;pacote office;power bi;powerbi;dax;power query;looker studio;data studio;ferramentas de bi;ferramenta de bi;paineis de bi;dashboards de bi;dashboards;dashboard;bi tools;business intelligence
 estatistica|estatistica descritiva;estatistica basica;estatistica aplicada;estatistica inferencial;conhecimento em estatistica;conhecimentos em estatistica;conhecimentos de estatistica;nocoes de estatistica;conceitos de estatistica;conceitos estatisticos;analise estatistica;analises estatisticas;metodos estatisticos;modelos estatisticos;inferencia estatistica;teste de hipotese;testes de hipotese;testes de hipoteses;teste a/b;testes a/b;a/b test;a/b tests;a/b testing;statistical analysis;statistical methods;statistical modeling;hypothesis testing;descriptive statistics;estatistica
 historias|storytelling com dados;storytelling de dados;data storytelling;visualizacao de dados;visualizacoes de dados;data visualization;dataviz;apresentacao de insights;apresentar insights;comunicar insights;apresentacao de analises;presenting insights;communicate insights;matplotlib;seaborn
 pipelines|pipeline de dados;pipelines de dados;data pipeline;data pipelines;etl;elt;etl/elt;airflow;dbt;ingestao de dados;data ingestion;data warehouse;data lake;data lakes;data lakehouse;lakehouse;orquestracao de dados;data orchestration
@@ -133,7 +133,6 @@ window.OUTROS_TERMOS = [
   ["Zabbix", ["zabbix"], "observ"],
   ["Datadog", ["datadog"], "observ"],
   ["New Relic", ["new relic"], "observ"],
-  ["Windows Server e Active Directory", ["windows server", "active directory"], "suporte"],
   ["PowerShell", ["powershell"], "terminal"],
   ["VMware", ["vmware", "vsphere"], "linux"],
   ["Splunk", ["splunk"], "defesa"],
