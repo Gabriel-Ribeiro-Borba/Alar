@@ -123,12 +123,25 @@ window.P = {
   },
   revisoes: () => ETAPAS.map(P.revisao).filter(r => r?.hoje),
   soma(lista = ETAPAS) { return lista.reduce((a, e) => { const s = P.situacao(e); return { total: a.total + s.total, feitas: a.feitas + s.feitas }; }, { total: 0, feitas: 0 }); },
-  atual: () => ETAPAS.find(e => !e.opcional && !P.situacao(e).completa) || ETAPAS.find(e => !P.situacao(e).completa),
+  atual: () => ETAPAS.find(e => !e.opcional && !P.situacao(e).completa) || [...ETAPAS, ...TRILHAS].find(e => !P.situacao(e).completa),
+  // Uma parte do portfólio só vem depois das partes anteriores, mesmo que elas estejam em outra etapa
+  antes: p => p.port?.itens.slice(0, p.parte - 1).find(x => E.ler("proj:" + x.id) !== "pronto") || p,
+  // O que cabe em tantas horas, a partir de onde a pessoa está
+  fila(horas) {
+    const r = []; let soma = 0;
+    for (const e of ETAPAS) {
+      if (e.opcional || P.situacao(e).completa) continue;
+      const L = [...P.passos(e).filter(x => !P.feito(x.p)).map(x => ({ e, n: x.p.n, h: x.p.h, k: x.p.id })),
+        ...e.projetos.filter(p => p.nivel === "essencial" && E.ler("proj:" + p.id) !== "pronto").flatMap(p => P.antes(p) === p ? [p] : [P.antes(p), p]).map(p => ({ e: { id: p.est }, n: "Projeto: " + p.titulo, h: p.horas, k: "i-proj-" + p.id })), { e, n: "Mostre que aprendeu", h: .3, k: "prova" }];
+      for (const x of L) { if (soma >= horas || r.length > 5) return r; r.push({ ...x, cabe: Math.min(x.h, horas - soma) }); soma += x.h; }
+    }
+    return r;
+  },
   // Próxima coisa a fazer dentro de uma etapa: os passos, os projetos essenciais e, por fim, mostrar que aprendeu
   proximo(e) {
     if (!e) return null;
     const x = P.passos(e).find(x => !P.feito(x.p)); if (x) return { tipo: "passo", x: x.p };
-    const p = e.projetos.find(p => p.nivel === "essencial" && E.ler("proj:" + p.id) !== "pronto"); return p ? { tipo: "projeto", x: p } : P.situacao(e).completa ? null : { tipo: "prova", x: e };
+    const p = e.projetos.find(p => p.nivel === "essencial" && E.ler("proj:" + p.id) !== "pronto"); return p ? { tipo: "projeto", x: P.antes(p) } : P.situacao(e).completa ? null : { tipo: "prova", x: e };
   }
 };
 }

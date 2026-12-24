@@ -104,18 +104,19 @@ O que eu mudei no meu estudo depois disso: [ex.: tento por 15 minutos antes de p
 
 **Antes de começar.** Instale o [Ollama](https://ollama.com/download), que roda modelos no seu computador, de graça e sem chave. Comece pelo [llama3.2:3b](https://ollama.com/library/llama3.2:3b), que ocupa 2 GB, e siga o exemplo da [biblioteca para Python](https://pypi.org/project/ollama/). Modelo pequeno erra mais, e aqui isso ajuda a aprender.
 
-Se o computador não aguentar, use o [llama3.2:1b](https://ollama.com/library/llama3.2:1b), de 1,3 GB, ou a [API do Gemini](https://ai.google.dev/gemini-api/docs/quickstart?hl=pt-br), que tem nível gratuito em parte dos modelos. Nela, confira os [limites](https://ai.google.dev/gemini-api/docs/pricing?hl=pt-br), guarde a chave em uma variável de ambiente e não envie dados pessoais: no nível gratuito, o Google pode usar o que você manda para melhorar os produtos dele.
+Se o computador não aguentar, não desça para um modelo menor: o de 1,3 GB foi testado neste exercício e quase não acerta. Use a [API do Gemini](https://ai.google.dev/gemini-api/docs/quickstart?hl=pt-br), que tem nível gratuito em parte dos modelos. Nela, confira os [limites](https://ai.google.dev/gemini-api/docs/pricing?hl=pt-br), guarde a chave em uma variável de ambiente e não envie dados pessoais: no nível gratuito, o Google pode usar o que você manda para melhorar os produtos dele.
 
 **Passos**
 1. Faça o modelo responder a uma pergunta qualquer dentro de um programa seu.
-2. Escreva a função `entende(frase)`. Peça a resposta em JSON, com descrição, valor e categoria, e leia com `json.loads`.
-3. Confira a resposta antes de guardar: o valor é um número? A categoria existe na sua lista? Se não, peça para a pessoa corrigir.
-4. Escreva 20 frases como você fala, com gíria, vírgula e erro de digitação. Anote antes a resposta certa de cada uma.
-5. Rode as 20 e conte os acertos. Mude só o texto do pedido, rode de novo e compare.
+2. Escreva a função `entende(frase)`. Peça a resposta em JSON, com descrição, valor e categoria, e leia com `json.loads`. Vai dar errado, e tudo bem: olhe o texto que voltou.
+3. Conserte o que você viu. O modelo costuma pôr texto em volta do JSON: passe `format="json"` na chamada ([exemplo](https://docs.ollama.com/capabilities/structured-outputs)). Ele também inventa categorias: escreva no pedido a lista que você aceita.
+4. Confira a resposta antes de guardar: o valor é um número? A categoria existe na sua lista? Se não, peça para a pessoa corrigir.
+5. Escreva 20 frases como você fala, com gíria, vírgula e erro de digitação. Anote antes a resposta certa de cada uma.
+6. Rode as 20 e conte os acertos. Depois ponha no pedido dois exemplos de frase com a resposta certa, rode de novo e compare.
 
 **Pronto quando**
 - Uma resposta torta do modelo não derruba o programa nem entra na lista.
-- O README mostra os acertos antes e depois da mudança, como "13 de 20 para 17 de 20".
+- O README mostra os acertos antes e depois da mudança, como "2 de 20 para 10 de 20". Foi o que o modelo de 2 GB fez no teste deste exercício. Metade certa já é um bom resultado aqui.
 - Há três exemplos do que o modelo errou, com o seu palpite do motivo.
 
 **Por que se destaca.** Você já mede um LLM no segundo ou terceiro mês de estudo. Muita gente só mostra que ele respondeu.

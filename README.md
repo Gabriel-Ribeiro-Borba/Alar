@@ -5,7 +5,7 @@ Um roteiro do zero a engenheiro(a) de IA, em português: o que estudar, em que o
 **Endereço, quando o GitHub Pages estiver ativo:** https://gabriel-ribeiro-borba.github.io/Alar/
 
 - 19 etapas em ordem, com inglês e carreira em paralelo
-- 110 cursos, vídeos e práticas, quase todos gratuitos, e 22 livros
+- 111 cursos, vídeos e práticas, quase todos gratuitos, e 22 livros
 - 3 projetos de portfólio, que crescem ao longo das etapas, e 36 exercícios
 - Um marco no meio do caminho: quando você já pode se candidatar
 - 48 modelos de post para o LinkedIn, todos com espaço para o seu caso real

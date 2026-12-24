@@ -6,7 +6,7 @@ Leia este arquivo inteiro antes de mudar qualquer coisa. O `README.md` explica o
 
 Um roteiro em português do Brasil para quem quer ir do zero a engenheiro(a) de IA. A pessoa vê o que estudar, em que ordem e com qual material, constrói projetos, publica no LinkedIn e registra o progresso.
 
-Público: brasileiros no começo da carreira. Texto claro, frases curtas, sem jargão sem explicação.
+Quem usa: o dono do projeto, uma pessoa só, partindo do zero. Decida pelo que ajuda essa pessoa a estudar, e teste você mesmo. Nada de planos de divulgação ou teste com usuários. Texto claro, frases curtas, sem jargão sem explicação.
 
 ## Decisões já tomadas
 
@@ -54,7 +54,7 @@ HTML, CSS e JavaScript puros. Sem framework, sem build, sem dependências. Todos
 A mesma base roda em dois lugares:
 
 - **GitHub Pages ou local:** o progresso fica no `localStorage`, e o tutor abre a pergunta em uma conversa do Claude.
-- **Artefato no claude.ai:** `window.claude` existe, o progresso vai para a conta e o tutor responde na página. Não remova esses caminhos nem a tag `<claude-share>`. O artefato não se atualiza a partir do GitHub.
+- **Artefato no claude.ai:** `window.claude` existe, o progresso vai para a conta e o tutor responde na página. Não remova esses caminhos nem a tag `<claude-share>`. O artefato não se atualiza a partir do GitHub: é por ele que a pessoa estuda, então publique lá também, só os arquivos que mudaram.
 
 ## Regras que protegem o progresso de quem já usa
 
@@ -98,18 +98,13 @@ Diga o que testou e o que não testou.
 - [ ] Testar o tutor respondendo dentro do claude.ai na versão atual.
 - [ ] Abrir os links abaixo, que ainda não foram conferidos, e corrigir os que falharem:
   - Tutorial oficial do Python: <https://docs.python.org/pt-br/3/tutorial/>
-  - Learn Git Branching: <https://learngitbranching.js.org/?locale=pt_BR>
-  - Pandas: <https://www.kaggle.com/learn/pandas>
   - PostgreSQL Exercises: <https://pgexercises.com/>
   - Pydantic: Models e Fields: <https://docs.pydantic.dev/latest/concepts/models/>
   - Tutorial oficial do FastAPI: <https://fastapi.tiangolo.com/pt/tutorial/>
   - Full Stack Open: <https://fullstackopen.com/en/>
   - BrasilAPI: <https://brasilapi.com.br/docs>
-  - DevOps with Docker: <https://devopswithdocker.com/>
   - Pesquisa com desenvolvedores, seção de IA: <https://survey.stackoverflow.co/2026/ai>
-  - Neural Networks: Zero to Hero: <https://karpathy.ai/zero-to-hero.html>
   - Prompt Engineering Guide: <https://www.promptingguide.ai/pt>
-  - Langfuse: rastreio, prompts e avaliação: <https://langfuse.com/docs>
   - Building a Generative AI Platform: <https://huyenchip.com/2024/07/25/genai-platform.html>
   - What We Learned from a Year of Building with LLMs: <https://applied-llms.org/>
   - LLMOps Database: <https://www.zenml.io/llmops-database>
