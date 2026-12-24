@@ -23,14 +23,15 @@ function porFora(el, pedido) {
 }
 
 const base = () => {
-  const p = P.atual(), t = P.soma();
-  return `Contexto: a pessoa estuda na plataforma Alar para ir do zero a engenheiro(a) de IA. Mora no Brasil e tem cerca de 1 ano de curso de Análise e Desenvolvimento de Sistemas. Etapa atual: ${p ? p.nome : "todas concluídas"} (${Math.round(t.feitas)} de ${t.total} horas do roteiro). Responda em português do Brasil, salvo no modo de inglês. Seja breve: até 180 palavras, a não ser que peçam mais. Formato: Markdown simples, sem títulos.`;
+  const p = P.atual(), t = P.soma(ETAPAS.filter(e => !e.opcional));
+  return `Contexto: a pessoa estuda na plataforma Alar para ir do zero a engenheiro(a) de IA. Mora no Brasil. ${E.ler("cfg:sobre") ? `Ela escreveu sobre si: "${E.ler("cfg:sobre")}".` : "Não suponha formação nem experiência: pergunte se precisar."} Etapa atual: ${p ? p.nome : "todas concluídas"} (${Math.round(t.feitas)} de ${t.total} horas do roteiro). Responda em português do Brasil, salvo no modo de inglês. Seja breve: até 180 palavras, a não ser que peçam mais. Formato: Markdown simples, sem títulos.`;
 };
 
 function desenha() {
   const h = hist(), [nome, dica] = MODOS[modo];
   painel.innerHTML = `<header><h2>Tutor</h2><button data-x aria-label="Fechar tutor">Fechar</button></header>
     <div class="modos"><label for="t-modo">Modo</label><select id="t-modo">${Object.entries(MODOS).map(([k, m]) => `<option value="${k}" ${k === modo ? "selected" : ""}>${m[0]}</option>`).join("")}</select>${h.length ? "<button data-limpa>Limpar</button>" : ""}</div>
+    <details class="sobre"><summary>O que o tutor sabe sobre você</summary><textarea id="t-sobre" rows="3" maxlength="600" aria-label="Sobre você" placeholder="O que você estuda, o que já sabe, quanto tempo tem e onde quer chegar.">${Z.esc(E.ler("cfg:sobre", ""))}</textarea></details>
     <div class="falas" aria-live="polite"></div>
     <form><div class="ideias"></div><textarea id="t-texto" rows="3" placeholder="${Z.esc(modo === "ingles" ? "Write here…" : "Escreva sua dúvida…")}" aria-label="Mensagem para o tutor"></textarea><button class="cheio" type="submit">Enviar</button></form>`;
   const f = painel.querySelector(".falas");
@@ -42,7 +43,8 @@ function desenha() {
   painel.querySelector("[data-x]").onclick = fechar;
   painel.querySelector("[data-limpa]")?.addEventListener("click", () => { falando?.abort(); E.gravar("chat:" + modo, [], true); desenha(); });
   painel.querySelector("#t-modo").onchange = e => { falando?.abort(); modo = e.target.value; desenha(); };
-  const ta = painel.querySelector("textarea");
+  painel.querySelector("#t-sobre").onchange = e => E.gravar("cfg:sobre", e.target.value.trim(), true);
+  const ta = painel.querySelector("#t-texto");
   ta.value = rascunho; ta.oninput = () => rascunho = ta.value;
   ta.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); painel.querySelector("form").requestSubmit(); } };
   painel.querySelector("form").onsubmit = e => { e.preventDefault(); const v = ta.value.trim(); if (v && !falando) { rascunho = ta.value = ""; envia(v); } };
@@ -72,7 +74,7 @@ async function envia(texto, ver) {
   } catch (e) { if (!ac.signal.aborted) b.innerHTML = Z.md(erroMsg(e)); }
   finally { if (falando === ac) falando = null; const x = painel.querySelector("[type=submit]"); if (x) x.disabled = false; }
 }
-function abrir(m) { if (m) modo = m; painel.hidden = false; document.body.classList.add("com-tutor"); desenha(); painel.querySelector("textarea").focus({ preventScroll: true }); }
+function abrir(m) { if (m) modo = m; painel.hidden = false; document.body.classList.add("com-tutor"); desenha(); painel.querySelector("#t-texto").focus({ preventScroll: true }); }
 function fechar() { painel.hidden = true; document.body.classList.remove("com-tutor"); document.getElementById("abre-tutor").focus(); }
 document.getElementById("abre-tutor").onclick = () => painel.hidden ? abrir() : fechar();
 painel.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });

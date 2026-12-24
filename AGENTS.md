@@ -6,7 +6,7 @@ Leia este arquivo inteiro antes de mudar qualquer coisa. O `README.md` explica o
 
 Um roteiro em português do Brasil para quem quer ir do zero a engenheiro(a) de IA. A pessoa vê o que estudar, em que ordem e com qual material, constrói projetos, publica no LinkedIn e registra o progresso.
 
-Público: brasileiros no começo da carreira. Texto claro, frases curtas, sem jargão sem explicação.
+Quem usa: o dono do projeto, uma pessoa só, partindo do zero. Decida pelo que ajuda essa pessoa a estudar, e teste você mesmo. Nada de planos de divulgação ou teste com usuários. Texto claro, frases curtas, sem jargão sem explicação.
 
 ## Decisões já tomadas
 
@@ -15,6 +15,11 @@ Não reverta sem pedido explícito do dono do projeto.
 - **Sem aulas próprias.** Já existiram e foram removidas de propósito. A Alar indica cursos, livros, vídeos e práticas de terceiros e diz o que fazer com cada um.
 - **Poucos e bons.** Cada item entra por um motivo: indicação de profissional reconhecido, relato de quem foi contratado ou alcance real. Preferência por material gratuito.
 - **O mercado define o peso.** Software, busca, avaliação e agentes recebem mais horas. Ajuste fino é etapa opcional.
+- **Três projetos de portfólio.** Ficam em `PORTFOLIO` e crescem no mesmo repositório, parte por parte. O resto é exercício. Projeto novo entra como exercício, a não ser que substitua uma parte.
+- **LLM cedo, candidatura no meio.** Há um projeto com LLM já na etapa Python, e o `MARCO` manda a pessoa se candidatar depois da fase de software, sem esperar o fim.
+- **Concluir é mostrar que aprendeu.** A etapa conclui com passos, projetos, critérios e uma explicação. A pergunta volta em 7 dias, e outra em 30. Funciona sem o tutor: ela marca os pontos que disse. Nada trava a navegação.
+- **Horas contam.** Curso longo que não é indispensável fica em `opcoes`, para o caminho obrigatório não crescer.
+- **Posts sem experiência inventada.** Todo post tem pelo menos um espaço `[ ]` para o caso real de quem publica.
 - **O nome é Alar.** Existiram versões com mapa de metrô e com asa em 3D. As duas foram descartadas por parecerem feitas por IA.
 - **Honestidade.** Nada de prometer emprego. Todo número precisa de fonte. Preço e gratuidade são ditos como são.
 
@@ -35,7 +40,8 @@ HTML, CSS e JavaScript puros. Sem framework, sem build, sem dependências. Todos
 
 | Arquivo | Papel |
 |---|---|
-| `dados/etapas.js` | `FASES`, `ETAPAS`, `TRILHAS` e `LIVROS`. O formato está no comentário do topo |
+| `dados/etapas.js` | `FASES`, `ETAPAS`, `TRILHAS`, `LIVROS`, `PORTFOLIO` e `MARCO`. O formato está no comentário do topo |
+| `dados/perguntas.js` | `PERGUNTAS`: o que a pessoa explica para concluir a etapa e nas revisões |
 | `dados/projetos.md` | Projetos e posts. O formato está no topo |
 | `js/conteudo.js` | Junta os dados em `Z` e converte Markdown |
 | `js/estado.js` | `E` guarda o estado; `P` calcula o progresso em horas |
@@ -48,11 +54,13 @@ HTML, CSS e JavaScript puros. Sem framework, sem build, sem dependências. Todos
 A mesma base roda em dois lugares:
 
 - **GitHub Pages ou local:** o progresso fica no `localStorage`, e o tutor abre a pergunta em uma conversa do Claude.
-- **Artefato no claude.ai:** `window.claude` existe, o progresso vai para a conta e o tutor responde na página. Não remova esses caminhos nem a tag `<claude-share>`. O artefato não se atualiza a partir do GitHub.
+- **Artefato no claude.ai:** `window.claude` existe, o progresso vai para a conta e o tutor responde na página. Não remova esses caminhos nem a tag `<claude-share>`. O artefato não se atualiza a partir do GitHub: é por ele que a pessoa estuda, então publique lá também, só os arquivos que mudaram.
 
 ## Regras que protegem o progresso de quem já usa
 
 - Não mude `id` de etapa, passo, projeto ou post. Para trocar um material, crie um item com `id` novo.
+- Critério novo em `pronto` e ponto novo em `explica` entram no fim da lista: a marcação é salva pela posição.
+- Não mude a data `REGRA` em `js/estado.js`: ela mantém concluídas as etapas de quem terminou antes da explicação existir.
 - Não mude a chave `linha-zero-v1` do `localStorage`, nem os prefixos em `js/estado.js`.
 
 ## Como acrescentar um material
@@ -90,18 +98,13 @@ Diga o que testou e o que não testou.
 - [ ] Testar o tutor respondendo dentro do claude.ai na versão atual.
 - [ ] Abrir os links abaixo, que ainda não foram conferidos, e corrigir os que falharem:
   - Tutorial oficial do Python: <https://docs.python.org/pt-br/3/tutorial/>
-  - Learn Git Branching: <https://learngitbranching.js.org/?locale=pt_BR>
-  - Pandas: <https://www.kaggle.com/learn/pandas>
   - PostgreSQL Exercises: <https://pgexercises.com/>
   - Pydantic: Models e Fields: <https://docs.pydantic.dev/latest/concepts/models/>
   - Tutorial oficial do FastAPI: <https://fastapi.tiangolo.com/pt/tutorial/>
   - Full Stack Open: <https://fullstackopen.com/en/>
   - BrasilAPI: <https://brasilapi.com.br/docs>
-  - DevOps with Docker: <https://courses.mooc.fi/>
   - Pesquisa com desenvolvedores, seção de IA: <https://survey.stackoverflow.co/2026/ai>
-  - Neural Networks: Zero to Hero: <https://karpathy.ai/zero-to-hero.html>
   - Prompt Engineering Guide: <https://www.promptingguide.ai/pt>
-  - Langfuse: rastreio, prompts e avaliação: <https://langfuse.com/docs>
   - Building a Generative AI Platform: <https://huyenchip.com/2024/07/25/genai-platform.html>
   - What We Learned from a Year of Building with LLMs: <https://applied-llms.org/>
   - LLMOps Database: <https://www.zenml.io/llmops-database>

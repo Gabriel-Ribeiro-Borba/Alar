@@ -2,6 +2,8 @@
 
 Formato: `:::projeto etapa | id | título | essencial ou extra | horas` e `:::post etapa | id | título`.
 O `id` guarda o progresso de quem estuda: não mude.
+Os projetos que formam o portfólio estão em `PORTFOLIO`, no fim de `dados/etapas.js`. Os outros são exercícios.
+Post: nada de experiência que a pessoa não viveu. Resultado, número ou caso pessoal vai entre [ ], e todo post tem pelo menos um.
 
 :::projeto partida | partida/glossario | Glossário de IA em linguagem de gente | essencial | 3
 **O que é.** Um repositório com um arquivo `README.md` que explica 12 termos de IA para alguém da sua família: token, modelo, treino, contexto, alucinação e outros que você escolher.
@@ -30,11 +32,11 @@ O `id` guarda o progresso de quem estuda: não mude.
 :::post partida | partida/comeco | Anunciar o começo, sem promessa
 Comecei a estudar engenharia de IA do zero.
 
-Curso ADS há 1 ano e percebi uma coisa: usar IA todo dia não significa saber construir com ela.
+Hoje eu [o que você faz ou estuda] e percebi uma coisa: usar IA todo dia não significa saber construir com ela.
 
 Meu plano:
 1. Programar à mão antes de delegar
-2. Um projeto público por etapa
+2. Três projetos completos, em vez de muitos pela metade
 3. Ensinar aqui o que eu aprender
 
 A primeira lição já mudou como eu uso o ChatGPT: ele não consulta fatos, ele prevê a próxima palavra.
@@ -60,7 +62,7 @@ Sem IA: 67%.
 
 O detalhe que me interessou: quem usou a IA para perguntar "por quê?" foi bem melhor do que quem pediu código pronto.
 
-Minha regra desde então: 15 minutos tentando antes de pedir uma dica.
+O que eu mudei no meu estudo depois disso: [ex.: tento por 15 minutos antes de pedir uma dica].
 
 (Estudo da Anthropic, link nos comentários.)
 
@@ -95,6 +97,30 @@ Minha regra desde então: 15 minutos tentando antes de pedir uma dica.
 
 **Por que se destaca.** Pouca gente em início de curso explica um modelo de linguagem com 30 linhas próprias.
 
+:::projeto python | python/primeiro-llm | Seu primeiro programa com LLM | essencial | 6
+**O que é.** Uma versão nova do controle de gastos. Você escreve "gastei 45 no mercado ontem" e um LLM devolve descrição, valor e categoria para o seu programa guardar.
+
+**Por que agora.** É uma amostra da profissão antes dos meses de base. Você vai ver com os próprios olhos onde o modelo ajuda e onde ele erra. O assunto volta com calma na etapa LLMs por API.
+
+**Antes de começar.** Instale o [Ollama](https://ollama.com/download), que roda modelos no seu computador, de graça e sem chave. Comece pelo [llama3.2:3b](https://ollama.com/library/llama3.2:3b), que ocupa 2 GB, e siga o exemplo da [biblioteca para Python](https://pypi.org/project/ollama/). Modelo pequeno erra mais, e aqui isso ajuda a aprender.
+
+Se o computador não aguentar, não desça para um modelo menor: o de 1,3 GB foi testado neste exercício e quase não acerta. Use a [API do Gemini](https://ai.google.dev/gemini-api/docs/quickstart?hl=pt-br), que tem nível gratuito em parte dos modelos. Nela, confira os [limites](https://ai.google.dev/gemini-api/docs/pricing?hl=pt-br), guarde a chave em uma variável de ambiente e não envie dados pessoais: no nível gratuito, o Google pode usar o que você manda para melhorar os produtos dele.
+
+**Passos**
+1. Faça o modelo responder a uma pergunta qualquer dentro de um programa seu.
+2. Escreva a função `entende(frase)`. Peça a resposta em JSON, com descrição, valor e categoria, e leia com `json.loads`. Vai dar errado, e tudo bem: olhe o texto que voltou.
+3. Conserte o que você viu. O modelo costuma pôr texto em volta do JSON: passe `format="json"` na chamada ([exemplo](https://docs.ollama.com/capabilities/structured-outputs)). Ele também inventa categorias: escreva no pedido a lista que você aceita.
+4. Confira a resposta antes de guardar: o valor é um número? A categoria existe na sua lista? Se não, peça para a pessoa corrigir.
+5. Escreva 20 frases como você fala, com gíria, vírgula e erro de digitação. Anote antes a resposta certa de cada uma.
+6. Rode as 20 e conte os acertos. Depois ponha no pedido dois exemplos de frase com a resposta certa, rode de novo e compare.
+
+**Pronto quando**
+- Uma resposta torta do modelo não derruba o programa nem entra na lista.
+- O README mostra os acertos antes e depois da mudança, como "2 de 20 para 10 de 20". Foi o que o modelo de 2 GB fez no teste deste exercício. Metade certa já é um bom resultado aqui.
+- Há três exemplos do que o modelo errou, com o seu palpite do motivo.
+
+**Por que se destaca.** Você já mede um LLM no segundo ou terceiro mês de estudo. Muita gente só mostra que ele respondeu.
+
 :::projeto python | python/forca | Jogo da forca ou termo | extra | 4
 **O que é.** Um jogo de adivinhar palavras no terminal, com limite de tentativas e dica por cor ou posição.
 
@@ -113,6 +139,19 @@ Alimentei com [texto que você usou] e ele escreveu:
 A tarefa é a mesma de um LLM: prever o próximo pedaço. A diferença é que o meu só olha 1 palavra para trás.
 
 Código nos comentários.
+
+:::post python | python/primeiro-llm | Mostrar: meu primeiro programa com LLM
+Coloquei um LLM dentro de um programa meu pela primeira vez.
+
+Eu escrevo "gastei 45 no mercado ontem" e ele separa valor, categoria e descrição.
+
+Antes de comemorar, testei com 20 frases do meu jeito de falar. Ele acertou [ ].
+
+O erro mais curioso: [frase] virou [o que ele entendeu].
+
+Mudei só o texto do pedido e foi para [ ] de 20.
+
+Código no GitHub, link nos comentários.
 
 :::post python | python/erro | Ensinar: leia o erro de baixo para cima
 A dica que mais me economizou tempo aprendendo Python:
@@ -174,7 +213,7 @@ O que fazer:
 2. Vazou? Revogue a chave no site do provedor
 3. Só depois limpe o histórico
 
-Salve para o seu próximo projeto.
+Conferi os meus repositórios hoje. Resultado: [o que você encontrou].
 
 :::post git | git/commit | Ensinar: a frase que melhora seus commits
 Um truque simples para escrever mensagens de commit:
@@ -226,7 +265,7 @@ mediana: 3 mil
 
 A média não descreve ninguém dessa sala.
 
-Desde que aprendi isso, desconfio de todo número que vem sem dizer qual dos dois é.
+Fui testar com dados de verdade: em [seus dados], a média deu [ ] e a mediana, [ ].
 
 :::post dados | dados/radar | Mostrar: li 50 vagas de IA
 Li [50] vagas de engenharia de IA e anotei tudo em um banco de dados.
@@ -290,7 +329,7 @@ No meu último projeto fiz [N] testes. Eles pegaram [N] erros, incluindo [o mais
 Você testa seus projetos pessoais ou só no trabalho?
 
 :::projeto apis | apis/api-publica | Uma API sua, no ar | essencial | 15
-**O que é.** Transforme o leitor de extrato ou o projeto de dados públicos em uma API com banco PostgreSQL, testes e endereço público.
+**O que é.** Transforme o projeto de dados públicos em uma API com banco PostgreSQL, testes e endereço público. Continue no mesmo repositório. Se preferir, use o leitor de extrato como base.
 
 **Passos**
 1. Desenhe as rotas no papel antes de programar.
@@ -324,6 +363,8 @@ Por que importa? Porque decide o que fazer.
 503? Esperar e tentar de novo.
 
 A exceção é o 429: é "culpa sua" (pedidos demais), mas esperar resolve.
+
+Na minha API, o que mais apareceu foi [código], porque [motivo].
 
 :::post apis | apis/garcom | Ensinar: async com um garçom
 Entendi async em Python pensando em um garçom.
@@ -379,6 +420,8 @@ Sem ela, o agente "melhora" tudo que encontra no caminho, e você revisa 20 arqu
 
 Meu modelo tem 5 partes: objetivo, contexto, requisitos, fora do escopo, pronto quando.
 
+No meu último pedido, o que deixei de fora foi: [ ].
+
 Qual parte você costuma esquecer?
 
 :::projeto ml | ml/classificador | Classificador que se explica | essencial | 14
@@ -408,9 +451,9 @@ Qual parte você costuma esquecer?
 Projetos de Titanic são comuns em portfólio. Use para aprender e fixe outro no perfil.
 
 :::post ml | ml/acuracia | Ensinar: 99% de acerto, inútil
-Criei um modelo com 99% de acerto. Ele é inútil.
+Dá para criar um modelo com 99% de acerto que não serve para nada.
 
-A doença atinge 1 em cada 100 pessoas. Meu modelo diz "ninguém está doente". Acerta 99%.
+Imagine uma doença que atinge 1 em cada 100 pessoas. O modelo diz "ninguém está doente". Acerta 99%.
 
 E deixa passar todos os doentes.
 
@@ -418,7 +461,7 @@ Por isso existem duas perguntas melhores:
 Precisão: dos que marquei, quantos eram?
 Recall: dos que existiam, quantos achei?
 
-Qual importa mais? Depende de qual erro custa mais caro.
+No meu classificador de [assunto], escolhi [precisão ou recall], porque errar para o outro lado custa [ ].
 
 :::post ml | ml/erros | Mostrar: li 50 erros do meu modelo
 Li 50 erros do meu modelo, um por um. Foi a melhor hora do projeto.
@@ -477,7 +520,7 @@ O que eu procuro?
 O que eu ofereço?
 O que eu entrego?
 
-Implementei em 5 linhas de NumPy. Link nos comentários.
+Entendi isso de verdade treinando um GPT pequeno com [seu corpus]. O texto que ele gerou no fim: "[ ]".
 
 :::projeto llm | llm/triagem | Triagem de mensagens: regra, ML ou LLM? | essencial | 12
 **O que é.** Resolva o mesmo problema de três formas e mostre qual vale a pena: regras escritas à mão, um modelo clássico de machine learning e um LLM com saída estruturada.
@@ -509,11 +552,11 @@ O ChatGPT não lembra do que você disse há 2 minutos.
 
 A cada mensagem, o sistema reenvia a conversa INTEIRA para o modelo.
 
-Fiz a conta: em 30 mensagens curtas, a entrada soma mais de 130 mil tokens. A primeira tinha 100.
+Faça a conta: a primeira mensagem tem 100 tokens e cada rodada acrescenta 300. Em 30 mensagens, a entrada soma mais de 130 mil.
 
 Por isso quem constrói com LLM resume, recorta e usa cache.
 
-Se o seu chat custa caro, comece olhando o histórico.
+No meu projeto, uma conversa de [N] mensagens custou [ ].
 
 :::post llm | llm/tres | Mostrar: regra, ML ou LLM?
 Resolvi o mesmo problema de 3 jeitos: regras, machine learning clássico e LLM.
@@ -605,17 +648,15 @@ Medir é menos divertido que construir. E foi o que fez funcionar.
 - Você compara pelo menos três modelos e discute as limitações.
 
 :::post evals | evals/juiz | Ensinar: 80% de concordância, zero utilidade
-Criei um "juiz" de IA para avaliar respostas. Ele concordava comigo em 80% dos casos.
+Um "juiz" de IA pode concordar com você em 80% dos casos e ser inútil.
 
-Era inútil.
+Exemplo: 8 respostas são boas, 2 são ruins. Ele aprova as 10.
 
-8 respostas eram boas, 2 eram ruins. Ele aprovou as 10.
-
-Agora eu meço separado:
+Por isso eu meço separado:
 Das boas, quantas ele aprova?
 Das ruins, quantas ele reprova?
 
-A segunda pergunta é a que importa.
+No meu juiz: [ ]% das boas e [ ]% das ruins. A segunda é a que mais me preocupa.
 
 :::post evals | evals/leitura | Mostrar: li 80 conversas
 Li 80 conversas do meu assistente, uma por uma, com um caderno do lado.
@@ -664,13 +705,9 @@ Em 10 passos, a chance de tudo dar certo é de 60%.
 
 0,95 elevado a 10.
 
-Por isso meus agentes têm:
-poucos passos
-verificação no meio
-limite para parar
-aprovação humana antes de ações sem volta
+O que ajuda: poucos passos, verificação no meio, limite para parar e aprovação humana antes de ações sem volta.
 
-Menos autonomia, mais resultado.
+No meu agente, que [o que ele faz], medi [ ]% de sucesso em [N] tentativas.
 
 :::post agentes | agentes/mcp | Mostrar: meu servidor MCP
 Publiquei um servidor MCP que conecta assistentes de IA à [API brasileira].
@@ -684,7 +721,7 @@ A parte mais difícil não foi o código. Foi escrever a descrição de cada fer
 Código aberto, link nos comentários.
 
 :::projeto producao | producao/no-ar | Seu melhor projeto em produção | essencial | 22
-**O que é.** Leve o RAG ou o agente para um endereço público, com tudo o que um time esperaria.
+**O que é.** Leve o seu RAG para um endereço público, com tudo o que um time esperaria. Continue no mesmo repositório. Se o seu agente for melhor que o RAG, use o agente.
 
 **Passos**
 1. Dockerize e suba com `docker compose` localmente.
@@ -761,6 +798,8 @@ Uma pessoa não vê. O modelo lê.
 Isso se chama injeção de prompt indireta, e não tem correção definitiva.
 
 O que funciona é limitar o estrago: o sistema que lê conteúdo de fora não pode ter, ao mesmo tempo, dados privados e um jeito de enviá-los.
+
+No meu projeto, o conteúdo de fora entra por [ ]. O que eu limitei: [ ].
 
 :::post seguranca | seguranca/trinta | Mostrar: ataquei meu projeto
 Passei um dia atacando meu próprio projeto de IA.
@@ -866,7 +905,7 @@ Eu mudaria de ideia se [condição].
 Passei a escrever uma página dessas para cada decisão. Seis semanas depois, eu já tinha esquecido metade dos motivos.
 
 :::projeto final | contratacao/campanha | Quatro semanas de busca com método | essencial | 14
-**O que é.** Rode a busca com metas semanais, registre em uma planilha ou banco e ajuste com base nos dados.
+**O que é.** Agora com os três projetos de portfólio, mire vagas de engenharia de IA. Rode a busca com metas semanais, continue a tabela da primeira rodada e ajuste com base nos dados.
 
 **Pronto quando**
 - 20 candidaturas ajustadas e 20 mensagens enviadas.
@@ -895,16 +934,16 @@ Compartilho porque quase ninguém mostra a parte do meio. Se você também está
 :::post ingles | en-ler/amigos | Ensinar: falsos amigos do inglês técnico
 "This will eventually be removed."
 
-Eu lia "talvez seja removido". Errado.
+Parece "talvez seja removido". Não é.
 
 Eventually = com o tempo. Vai ser removido, sim.
 
-Outros que me enganavam:
+Outros que enganam:
 actually = na verdade
 assume = supor
 library = biblioteca
 
-Qual falso amigo já te enganou em documentação?
+O que me pegou lendo a documentação de [ferramenta]: [ ].
 
 :::projeto ingles | en-escrever/readme-en | Seu portfólio em inglês | essencial | 6
 **O que é.** Reescreva em inglês o README dos seus três melhores projetos e o do seu perfil.
@@ -944,6 +983,8 @@ RAG is an open-book exam for the model.
 Without it: the model answers from memory and may guess.
 With it: we hand over the right pages first.
 
+I used this idea in my project about [topic].
+
 What comparison helped you understand a hard topic?
 
 :::projeto ingles | en-entrevista/banco-historias | Banco de cinco histórias em inglês | essencial | 8
@@ -961,7 +1002,7 @@ What happened: [ ]
 What I did: [ ]
 What changed: [ ]
 
-Now I write a test before I fix a bug. Every time.
+What I do differently now: [ ]
 
 What's a mistake that made you a better engineer?
 
@@ -972,6 +1013,34 @@ What's a mistake that made you a better engineer?
 - Duas pessoas leram seu perfil e disseram, com as palavras delas, o que você faz. Bateu com o que você queria?
 - Quatro posts publicados, um de cada formato.
 - Você comentou em 20 posts de outras pessoas, com algo além de "ótimo conteúdo".
+
+:::projeto carreira | contratacao/primeira-rodada | Sua primeira rodada de candidaturas | essencial | 8
+**O que é.** Duas semanas de busca por estágio, back-end júnior em Python, dados ou automação, com o primeiro projeto de portfólio na mão. Faça quando chegar ao marco "Você já pode se candidatar", depois da etapa Programar com agentes.
+
+**Passos**
+1. Escolha 10 vagas reais. Anote o que pedem, o que você já tem e o que falta.
+2. Escreva um currículo de uma página. O projeto vem no alto, com link e um número verdadeiro.
+3. Candidate-se às 10, mudando o resumo para cada uma.
+4. Escreva para 10 pessoas dessas empresas. Três frases: quem você é, o que construiu e uma pergunta específica sobre o trabalho delas.
+5. Faça uma entrevista simulada com o tutor, no modo Entrevistador, contando o seu projeto.
+
+**Pronto quando**
+- As 10 candidaturas e as 10 mensagens estão em uma tabela, com data e resposta.
+- Você conta o projeto em 60 segundos, sem ler.
+- Há uma lista do que as vagas pediram e você ainda não sabe, para ajustar o estudo.
+
+Continue estudando enquanto busca. Receber pouca ou nenhuma resposta nesta rodada é comum, e a tabela mostra o que mudar na próxima.
+
+:::post carreira | contratacao/abertura | Contar que você está buscando
+Comecei a buscar minha primeira oportunidade como [estágio, back-end júnior, dados].
+
+O que já construí: [uma frase sobre o seu projeto, com link].
+
+O que ele faz: [resultado com número].
+
+O que ainda estou aprendendo: [ ].
+
+Se a sua equipe trabalha com [tecnologia ou assunto] e recebe gente em começo de carreira, eu gostaria de conversar. Críticas ao projeto também ajudam muito.
 
 :::post carreira | vitrine/aprender-publico | Opinião: por que estudo em público
 Tenho vergonha de postar o que estudo. Posto mesmo assim.
@@ -993,16 +1062,14 @@ Hoje foi [tema]. Amanhã alguém pode me dizer que entendi errado, e vai ser ót
 :::post carreira | comunicacao/ajuda | Ensinar: como pedir ajuda
 "Não está funcionando, alguém ajuda?"
 
-Eu escrevia assim. Quase ninguém respondia.
-
-Agora uso 5 linhas:
+É difícil responder a uma pergunta assim. Estas 5 linhas facilitam:
 O que quero fazer
 O que esperava
 O que aconteceu
 O que já tentei
 Minha hipótese
 
-Metade das vezes eu resolvo antes de enviar. Na outra metade, respondem rápido.
+Usei isso com [seu problema]. O que aconteceu: [ ].
 
 :::projeto carreira | produto/descoberta | Cinco conversas e uma recomendação | essencial | 6
 **O que é.** Entreviste cinco pessoas com a mesma profissão sobre uma tarefa repetitiva e escreva uma recomendação de uma página.
