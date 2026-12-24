@@ -399,11 +399,11 @@ function troca(f, mantem) {
 }
 function rota(manter) {
   const h = location.hash.slice(1) || "inicio", y = scrollY; Tutor.contexto(null);
-  const id = Areas.escolhida(), et = h.startsWith("e-"), ar = h.startsWith("a-"), pr = h.startsWith("p-"), livre = ar || h === "areas" || h === "mercado", base = livre ? "" : h === "horas" ? "diario" : pr ? "projetos" : V[h] ? h : "inicio";
+  const id = Areas.escolhida(), et = h.startsWith("e-"), ar = h.startsWith("a-"), pr = h.startsWith("p-"), co = h.startsWith("c-"), ex = h === "experimente" || h.startsWith("x-"), livre = ar || co || ex || h === "areas" || h === "mercado", base = livre ? "" : h === "horas" ? "diario" : pr ? "projetos" : V[h] ? h : "inicio";
   if (Z.area?.id !== (id || "ia")) Z.usar(id || "ia");
   $("#nav").innerHTML = NAV.map(([k, v]) => `<a href="#${k}" ${k === base ? 'aria-current="page"' : ""}>${v}</a>`).join("");
   const at = $("#area"); at.hidden = $("#nav").hidden = !id; if (id) at.textContent = Z.area.nome; document.body.classList.toggle("sem-area", !id);
-  if (!id && !livre) Areas.vAreas(); else if (et) vEtapa(h.slice(2)); else if (pr) vProjeto(h.slice(2)); else if (ar) Areas.vArea(h.slice(2)); else (V[h] || V.inicio)();
+  if (!id && !livre) Areas.vAreas(); else if (et) vEtapa(h.slice(2)); else if (pr) vProjeto(h.slice(2)); else if (ar) Areas.vArea(h.slice(2)); else if (co) Areas.vComparar(h.slice(2)); else if (ex) Exp.vExperimente(h.startsWith("x-") ? h.slice(2) : null); else (V[h] || V.inicio)();
   if (E.modo === "erro") tela.insertAdjacentHTML("afterbegin", '<p class="alerta">Não consegui salvar na sua conta. Seu progresso está guardado neste navegador e será enviado quando você recarregar a página.</p>');
   relogio();
   if (manter === true) return scrollTo(0, y);
@@ -415,6 +415,6 @@ document.addEventListener("click", async e => {
   const a = e.target.closest?.("[data-ir]"); if (a) { e.preventDefault(); ir(a.getAttribute("href").slice(1), a.dataset.ir); return; }
   const c = e.target.closest?.("[data-copia]"); if (c) { try { await navigator.clipboard.writeText(c.parentElement.querySelector("code").textContent); c.textContent = "Copiado"; } catch { c.textContent = "Selecione e copie"; } setTimeout(() => c.textContent = "Copiar", 1800); }
 });
-E.ouvir(remoto => { if (!remoto || !Z.etapa.partida) return; const f = document.activeElement, ocupado = f && /TEXTAREA|INPUT|SELECT/.test(f.tagName) && tela.contains(f) || $("#dialogo").open; if (!ocupado && !$(".retorno:not([hidden]), details[open]")) rota(true); });
+E.ouvir(remoto => { if (!remoto || !Z.etapa.partida) return; const f = document.activeElement, ocupado = f && /TEXTAREA|INPUT|SELECT/.test(f.tagName) && tela.contains(f) || $("#dialogo").open || $(".exp[data-on]"); if (!ocupado && !$(".retorno:not([hidden]), details[open]")) rota(true); });
 Z.carregar().then(() => { rota(); E.ligar().catch(() => {}); }).catch(e => { tela.innerHTML = `<div class="pagina estreita"><h1>O roteiro não carregou</h1><p>Recarregue a página para tentar de novo.</p><p class="meta">${esc(e.message)}</p></div>`; });
 }
