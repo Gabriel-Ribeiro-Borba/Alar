@@ -1015,7 +1015,7 @@ What's a mistake that made you a better engineer?
 - Você comentou em 20 posts de outras pessoas, com algo além de "ótimo conteúdo".
 
 :::projeto carreira | contratacao/primeira-rodada | Sua primeira rodada de candidaturas | essencial | 8
-**O que é.** Duas semanas de busca por estágio, back-end júnior em Python, dados ou automação, com o primeiro projeto de portfólio na mão. Faça no fim do plano da vaga ou quando chegar ao marco "Você já pode se candidatar".
+**O que é.** Duas semanas de busca por estágio ou vaga júnior na sua área, com o primeiro projeto de portfólio na mão. Faça no fim do plano da vaga ou quando chegar ao marco "Você já pode se candidatar".
 
 **Passos**
 1. Escolha 10 vagas reais. Anote o que pedem, o que você já tem e o que falta.
@@ -1137,13 +1137,13 @@ Com poucos casos, a sorte pesa demais. Fiz um gráfico para ver isso acontecer.
 Antes de comemorar um número, pergunto: quantos casos?
 
 :::projeto carreira | carreira/curriculo | Currículo de uma página | extra | 3
-**O que é.** Um currículo simples, honesto e pronto para adaptar a cada vaga de estágio ou júnior em dados.
+**O que é.** Um currículo simples, honesto e pronto para adaptar a cada vaga de estágio ou júnior.
 
 **Passos**
 1. No topo: nome, cidade, contato, LinkedIn e GitHub. Logo abaixo, uma linha com o que você busca.
 2. Formação, com o semestre atual e a previsão de conclusão. Para estágio, isso é filtro.
 3. Projetos antes de cursos. Enquanto não houver um pronto, escreva só o que está em andamento, com esse nome.
-4. Experiência: conte o que você já fez com dados, planilha ou processo no trabalho atual, mesmo que o cargo não seja de tecnologia. Use números que você possa explicar.
+4. Experiência: conte o que você já fez que se parece com a vaga, mesmo que o cargo não fosse de tecnologia. Use números que você possa explicar.
 5. Ferramentas: só as que você aguenta em uma pergunta.
 6. Salve em PDF com seu nome no arquivo.
 

@@ -402,6 +402,19 @@ window.TRILHAS = [
 
 // Livros: id -> dados. img em img/livros/
 window.LIVROS = {
+  algoritmos: { n: "Entendendo Algoritmos", a: "Aditya Bhargava", l: "pt", c: "pago", u: "https://www.novatec.com.br/livros/entendendo-algoritmos/", d: "Algoritmos explicados com desenhos." },
+  naofaca: { n: "Não me faça pensar", a: "Steve Krug", l: "pt", c: "pago", u: "https://sensible.com/dont-make-me-think/", d: "Usabilidade em uma tarde de leitura." },
+  story: { n: "Storytelling com dados", a: "Cole Nussbaumer Knaflic", l: "pt", c: "pago", u: "https://www.storytellingwithdata.com/books", d: "Gráficos que fazem alguém decidir." },
+  eloquent: { n: "Eloquent JavaScript, 4ª edição", a: "Marijn Haverbeke", l: "en", c: "grátis online", u: "https://eloquentjavascript.net/", d: "JavaScript a fundo." },
+  javaef: { sem: 1, n: "Java Efetivo, 3ª edição", a: "Joshua Bloch", l: "pt", c: "pago", u: "https://www.oreilly.com/library/view/effective-java/9780134686097/", d: "As boas práticas de quem ajudou a criar a linguagem." },
+  fde: { sem: 1, n: "Fundamentals of Data Engineering", a: "Joe Reis e Matt Housley", l: "en", c: "pago", u: "https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/", d: "O mapa da engenharia de dados." },
+  sre: { n: "Site Reliability Engineering", a: "Google", l: "en", c: "grátis online", u: "https://sre.google/books/", d: "Como o Google mantém sistemas no ar." },
+  tlcl: { n: "The Linux Command Line", a: "William Shotts", l: "en", c: "PDF grátis", u: "https://linuxcommand.org/tlcl.php", d: "Terminal do zero." },
+  gpp: { n: "Game Programming Patterns", a: "Robert Nystrom", l: "en", c: "grátis online", u: "https://gameprogrammingpatterns.com/", d: "Como organizar o código de um jogo." },
+  webhack: { n: "The Web Application Hacker’s Handbook", a: "Dafydd Stuttard e Marcus Pinto", l: "en", c: "pago", u: "https://portswigger.net/web-security/web-application-hackers-handbook", d: "O clássico de segurança web." },
+  agiletest: { n: "Agile Testing", a: "Lisa Crispin e Janet Gregory", l: "en", c: "pago", u: "https://agiletester.ca/", d: "Teste dentro do time." },
+  make: { n: "Make: Electronics, 3ª edição", a: "Charles Platt", l: "en", c: "pago", u: "https://www.makershed.com/products/make-electronics-3ed", d: "Eletrônica aprendida na prática." },
+  sdi: { n: "System Design Interview", a: "Alex Xu", l: "en", c: "pago", u: "https://bytebytego.com/", d: "Entrevistas de arquitetura, uma por capítulo." },
   aie: { n: "Engenharia de IA", a: "Chip Huyen", l: "pt", c: "pago", u: "https://www.martinsfontespaulista.com.br/engenharia-de-ia-1200231/p", q: CONTRATADOS, d: "O livro da profissão." },
   pense: { n: "Pense em Python, 2ª edição", a: "Allen Downey", l: "pt", c: "grátis online", u: "https://penseallen.github.io/PensePython2e/", d: "Programar pensando, em português." },
   automate: { n: "Automate the Boring Stuff, 3ª edição", a: "Al Sweigart", l: "en", c: "grátis online", u: "https://automatetheboringstuff.com/", d: "Python resolvendo tarefas do dia a dia." },

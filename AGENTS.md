@@ -4,9 +4,18 @@ Leia este arquivo inteiro antes de mudar qualquer coisa. O `README.md` explica o
 
 ## O que é
 
-Um roteiro em português do Brasil para quem quer ir do zero a engenheiro(a) de IA. A pessoa vê o que estudar, em que ordem e com qual material, constrói projetos, publica no LinkedIn e registra o progresso.
+Trilhas em português do Brasil para 20 áreas de tecnologia. A pessoa pesquisa a área, vê o que estudar e em que ordem, constrói projetos, conta no LinkedIn e registra o progresso.
 
-Quem usa: o dono do projeto, uma pessoa só, partindo do zero. Decida pelo que ajuda essa pessoa a estudar, e teste você mesmo. Nada de planos de divulgação ou teste com usuários. Texto claro, frases curtas, sem jargão sem explicação.
+Público: brasileiros no começo da carreira. Texto claro, frases curtas, sem jargão sem explicação.
+
+## Como as áreas funcionam
+
+- Uma área (`dados/areas.js`) é só uma ordem de etapas. As etapas são compartilhadas, e o progresso é da pessoa, não da área.
+- `Z.usar(id)` troca as listas globais `ETAPAS`, `FASES`, `PORTFOLIO`, `MARCO` e `ROTA`. `TODAS` tem todas as etapas.
+- `{ ref: "etapa/id" }` reaproveita um item de outra etapa. Não duplique um curso que já existe.
+- A área `ia` é a trilha original e usa os dados de `etapas.js`. Quem tinha progresso antes das áreas cai nela.
+- Post: ideia (gancho, o que contar e imagem), e não texto pronto.
+- Salário só com fonte e tamanho da amostra. Sem dado bom, diga que não há.
 
 ## Decisões já tomadas
 
@@ -45,6 +54,9 @@ HTML, CSS e JavaScript puros. Sem framework, sem build, sem dependências. Todos
 |---|---|
 | `dados/etapas.js` | `FASES`, `ETAPAS`, `TRILHAS`, `LIVROS`, `PORTFOLIO` e `MARCO`. O formato está no comentário do topo |
 | `dados/perguntas.js` | `PERGUNTAS`: o que a pessoa explica para concluir a etapa e nas revisões |
+| `dados/areas.js` | `AREAS`, `ESCOLHA`, `IMAGENS` e `FONTES` |
+| `dados/*-areas.*` | Etapas, perguntas, projetos e posts das outras áreas |
+| `js/areas.js` | Telas de área e criador de imagem |
 | `dados/rota.js` | `ROTA`, `ESTAGIO`, `ESCADA` (inglês) e `CERTIFICADOS` |
 | `dados/projetos.md` | Projetos e posts. O formato está no topo |
 | `js/conteudo.js` | Junta os dados em `Z` e converte Markdown |

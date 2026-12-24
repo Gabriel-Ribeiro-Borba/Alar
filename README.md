@@ -1,23 +1,22 @@
 # Alar
 
-Um roteiro do zero a engenheiro(a) de IA, em português: o que estudar, em que ordem e com o quê.
+Trilhas de estudo em português para 20 áreas de tecnologia: o que aprender, em que ordem, o que construir e como mostrar.
 
-**Endereço, quando o GitHub Pages estiver ativo:** https://gabriel-ribeiro-borba.github.io/Alar/
+**No ar:** https://gabriel-ribeiro-borba.github.io/Alar/
 
-- Plano da vaga: um caminho curto até um estágio ou vaga júnior em dados, com data, horas e dias da semana
-- Português primeiro, com o inglês em cinco degraus, e registro de certificados para horas complementares
-- 19 etapas em ordem, com inglês e carreira em paralelo
-- 137 cursos, vídeos e práticas, quase todos gratuitos, e 22 livros
-- 3 projetos de portfólio, que crescem ao longo das etapas, e 39 exercícios
-- Um marco no meio do caminho: quando você já pode se candidatar
-- 50 modelos de post para o LinkedIn, todos com espaço para o seu caso real
-- Etapa só conclui com critérios conferidos e uma explicação sua, que volta em 7 e 30 dias
-- Progresso, diário de estudo, busca e um tutor de IA
+- 20 áreas, de front-end a cibersegurança, com pesquisa, comparação e ajuda para escolher
+- 67 etapas compartilhadas: trocar de área não apaga o que já foi feito
+- 254 cursos, vídeos e práticas, mais da metade em português, e 35 livros
+- 98 projetos e exercícios, com três projetos de vitrine por área
+- 98 ideias de post para o LinkedIn, com sugestão de imagem e um criador de imagem
+- Plano até a primeira vaga, com data, horas e dias da semana
+- Inglês em cinco degraus, registro de horas complementares, diário e tutor de IA
 
-O roteiro não dá aulas. Ele aponta para quem ensina melhor e diz o que fazer com cada material.
+As trilhas não dão aulas. Elas apontam para quem ensina bem e dizem o que fazer com cada material.
 
 ## Como as escolhas foram feitas
 
+- **As áreas:** [Pesquisa Salarial de Programadores 2026](https://pesquisa.codigofonte.com.br/2026), do Código Fonte TV, guias salariais de 2027 e o relatório Future of Jobs do Fórum Econômico Mundial.
 - **O que estudar:** [AI Engineering Field Guide](https://github.com/alexeygrigorev/ai-engineering-field-guide), com 9.760 vagas de 2026, e os dados abertos do [State of Data Brazil 2025-2026](https://github.com/data-hackers-br/state-of-data-brazil) (CC BY-NC-SA 4.0).
 - **Com o quê:** listas de [Chip Huyen](https://github.com/chiphuyen/aie-book/blob/main/resources.md) e [Maxime Labonne](https://github.com/mlabonne/llm-course), relatos de quem foi contratado, e busca própria pelo material em português.
 
@@ -27,11 +26,14 @@ Preços, links e números foram vistos em dezembro de 2026 e podem mudar.
 
 - `dados/etapas.js`: etapas, passos, opções, leituras, livros e a lista do portfólio
 - `dados/perguntas.js`: as perguntas que fecham e revisam cada etapa
+- `dados/areas.js`: as 20 áreas, a ajuda para escolher e as ideias de imagem
+- `dados/etapas-areas.js`, `dados/perguntas-areas.js` e `dados/projetos-areas.md`: etapas das outras áreas
 - `dados/rota.js`: plano da vaga, degraus de inglês e cursos com certificado
 - `dados/projetos.md`: projetos, exercícios e posts
 - `js/conteudo.js`: junta os dados e converte o Markdown
 - `js/estado.js`: progresso e sincronização
 - `js/tutor.js`: tutor de IA
+- `js/areas.js`: escolha, página e comparação de áreas, e criador de imagem
 - `js/app.js`: telas
 - `img/v` e `img/livros`: capas, nomeadas pelo id do vídeo e do livro
 
