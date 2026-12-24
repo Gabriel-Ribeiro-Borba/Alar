@@ -95,32 +95,4 @@ Diga o que testou e o que não testou.
 ## O que falta
 
 - [ ] Testar o tutor respondendo dentro do claude.ai na versão atual.
-- [ ] Abrir os links abaixo, que ainda não foram conferidos, e corrigir os que falharem:
-  - Tutorial oficial do Python: <https://docs.python.org/pt-br/3/tutorial/>
-  - PostgreSQL Exercises: <https://pgexercises.com/>
-  - Pydantic: Models e Fields: <https://docs.pydantic.dev/latest/concepts/models/>
-  - Tutorial oficial do FastAPI: <https://fastapi.tiangolo.com/pt/tutorial/>
-  - Full Stack Open: <https://fullstackopen.com/en/>
-  - BrasilAPI: <https://brasilapi.com.br/docs>
-  - Pesquisa com desenvolvedores, seção de IA: <https://survey.stackoverflow.co/2026/ai>
-  - Prompt Engineering Guide: <https://www.promptingguide.ai/pt>
-  - Building a Generative AI Platform: <https://huyenchip.com/2024/07/25/genai-platform.html>
-  - What We Learned from a Year of Building with LLMs: <https://applied-llms.org/>
-  - LLMOps Database: <https://www.zenml.io/llmops-database>
-  - Textos sobre prompt injection: <https://simonwillison.net/tags/prompt-injection/>
-  - LGPD, texto da lei: <https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm>
-  - Deep-ML: <https://www.deep-ml.com/>
-  - Latent Space: <https://www.latent.space/podcast>
-  - Learn in Public: <https://www.swyx.io/learn-in-public>
-  - How to ask good questions: <https://jvns.ca/blog/good-questions/>
-  - Pro Git: <https://git-scm.com/book/pt-br/v2>
-  - Python for Data Analysis, 3ª edição: <https://wesmckinney.com/book/>
-  - Robust Python: <https://www.oreilly.com/library/view/robust-python/9781098100650/>
-  - Architecture Patterns with Python: <https://www.cosmicpython.com/>
-  - Mathematics for Machine Learning: <https://mml-book.github.io/>
-  - An Introduction to Statistical Learning: <https://www.statlearning.com/>
-  - Hands-On Large Language Models: <https://www.oreilly.com/library/view/hands-on-large-language/9781098150952/>
-  - Evals for AI Engineers: <https://www.oreilly.com/library/view/evals-for-ai/9798341660717/>
-  - The Mom Test: <https://www.momtestbook.com/>
-  - Mostre seu trabalho!: <https://austinkleon.com/show-your-work/>
-  - Inspirado: <https://www.svpg.com/books/inspired-how-to-create-tech-products-customers-love-2nd-edition/>
+- [ ] Repetir a conferência dos links de tempos em tempos. A última lista pendente foi conferida em 24/12/2026. A O'Reilly bloqueia acesso automático: confira os livros dela no navegador.

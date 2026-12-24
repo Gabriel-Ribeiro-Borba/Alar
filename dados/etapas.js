@@ -129,7 +129,7 @@ window.ETAPAS = [
 
 { id: "dev-ia", fase: 2, nome: "Programar com agentes", titulo: "Especifique, delegue e revise",
   porque: "Agora que você sabe programar, aprenda a trabalhar como os times trabalham: com agentes escrevendo e você decidindo.",
-  mercado: "83% dos desenvolvedores usam IA, mas só 7% confiam nela para decisões importantes. Empresas já testam em entrevista como você dirige e confere.",
+  mercado: "48% dos desenvolvedores confiam na IA quando conseguem conferir a resposta, e só 7% confiam nela para decisões importantes. Empresas já testam em entrevista como você dirige e confere.",
   passos: [
     { id: "ng-prompt", t: "curso", n: "Full AI Prompting Course", a: "Andrew Ng, DeepLearning.AI", l: "en", c: "grátis", h: 5, u: yt("8ib4Qnh2HFE"), y: "8ib4Qnh2HFE", f: "Curso inteiro no YouTube. Aplique cada técnica em um problema seu.", p: "A base para pedir bem, por quem mais ensinou IA no mundo.", q: ["Quase 1 milhão de visualizações em sete meses", yt("8ib4Qnh2HFE")] },
     { id: "sdd", t: "curso", n: "Spec-Driven Development with Coding Agents", a: "DeepLearning.AI e JetBrains", l: "en", c: "grátis", h: 4, u: yt("hy8UstR2NEg"), y: "hy8UstR2NEg", f: "Refaça um projeto pequeno começando pela especificação.", p: "O método que substituiu o pedido solto: escrever o que se quer antes de gerar código." },
