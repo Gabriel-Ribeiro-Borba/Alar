@@ -183,7 +183,7 @@ Mais para frente vou usar agentes para programar. Quero saber conferir o que ele
 **Passos**
 1. Escreva quem você é em duas frases, o que está estudando e o que já construiu.
 2. Liste seus projetos com uma linha cada: problema e resultado.
-3. Suba o controle de gastos e o gerador de texto, cada um com README.
+3. Suba os projetos que você já terminou, cada um com README.
 4. Fixe os melhores no perfil.
 
 **Pronto quando**
@@ -232,14 +232,14 @@ Qual foi a sua pior?
 
 **Passos**
 1. Escreva a pergunta antes de baixar qualquer coisa. "O etanol compensou mais que a gasolina em Maringá em 2026?"
-2. Carregue o CSV em um banco SQLite com um script que pode rodar de novo.
-3. Limpe com pandas, anotando cada decisão.
+2. Carregue o CSV em um banco SQLite. Se já programa, faça um script que pode rodar de novo. Se não, importe pelo menu do DB Browser for SQLite, que é gratuito, e anote cada passo.
+3. Limpe com o que você já sabe: SQL, planilha ou pandas. Anote cada decisão.
 4. Responda com SQL. Guarde as consultas em arquivos `.sql`.
-5. Escreva a resposta no topo do README, com um gráfico.
+5. Escreva a resposta no topo da apresentação do projeto, com um gráfico. No GitHub, é o README.
 
 **Pronto quando**
-- A resposta está na primeira linha do README, em português simples.
-- Qualquer pessoa repete seu resultado com dois comandos.
+- A resposta está na primeira linha da apresentação, em português simples.
+- Qualquer pessoa repete seu resultado seguindo os passos que você escreveu.
 - Você lista as limitações dos dados.
 
 :::projeto dados | dados/vagas | Radar de vagas de IA | extra | 10
@@ -378,7 +378,7 @@ await é o "vou atender outra mesa enquanto isso".
 No meu projeto, [N] chamadas caíram de [X]s para [Y]s só com isso.
 
 :::projeto dev-ia | dev-ia/com-agente | Um aplicativo construído com agente, documentado | essencial | 8
-**O que é.** Construa uma interface web para a sua API usando um agente de programação, e registre o processo.
+**O que é.** Construa com um agente de programação algo pequeno que você usaria, e registre o processo. Se já tem uma API, faça a interface dela. Se não, escolha uma página que mostre os seus dados, um script que poupe uma tarefa chata ou uma melhoria em um projeto seu.
 
 **Passos**
 1. Escreva a especificação com objetivo, contexto, requisitos, fora do escopo e critério de pronto. Ela vai para o repositório, em `specs/`.
@@ -924,10 +924,10 @@ O que mais trouxe resposta: [ ]
 Compartilho porque quase ninguém mostra a parte do meio. Se você também está nela, força.
 
 :::projeto ingles | en-ler/vocab | Glossário vivo de inglês técnico | essencial | 4
-**O que é.** Um repositório com 100 termos que **você** encontrou lendo, cada um com a frase original e a tradução no contexto.
+**O que é.** Uma lista com 100 termos que **você** encontrou lendo, cada um com a frase original e a tradução no contexto.
 
 **Pronto quando**
-- Todas as frases vêm de documentação ou issues reais, com link.
+- Todas as frases vêm de textos reais da sua área, com link.
 - Há uma seção de falsos amigos.
 
 :::post ingles | en-ler/amigos | Ensinar: falsos amigos do inglês técnico
@@ -945,15 +945,15 @@ library = biblioteca
 O que me pegou lendo a documentação de [ferramenta]: [ ].
 
 :::projeto ingles | en-escrever/readme-en | Seu portfólio em inglês | essencial | 6
-**O que é.** Reescreva em inglês o README dos seus três melhores projetos e o do seu perfil.
+**O que é.** Reescreva em inglês a apresentação dos seus três melhores projetos e a do seu perfil. No GitHub, é o README.
 
 **Pronto quando**
 - Você escreveu a primeira versão sem tradutor.
-- `CORRECTIONS.md` lista os erros que mais repetiu.
-- A versão em português continua acessível em `README.pt-br.md`.
+- Uma página lista os erros que você mais repetiu.
+- A versão em português continua fácil de achar.
 
 :::post ingles | en-escrever/readme | Mostrar: meus erros de inglês
-Reescrevi o README dos meus projetos em inglês. Sem tradutor na primeira versão.
+Reescrevi a apresentação dos meus projetos em inglês. Sem tradutor na primeira versão.
 
 Meus 3 erros mais repetidos:
 
@@ -1003,7 +1003,7 @@ What changed: [ ]
 
 What I do differently now: [ ]
 
-What's a mistake that made you a better engineer?
+What's a mistake that made you better at your job?
 
 :::projeto carreira | vitrine/perfil-li | Perfil e primeiras quatro semanas | essencial | 4
 **O que é.** Refaça o perfil e publique quatro posts em quatro semanas.
@@ -1087,11 +1087,34 @@ Sem modelo, sem agente.
 
 Aprendi a perguntar "como você fez isso da última vez?" antes de pensar em tecnologia.
 
-:::projeto nuvem | nuvem/pacote | Sua API, em contêiner e na nuvem | essencial | 8
-**O que é.** A API da etapa anterior, empacotada com Docker, testada a cada push e rodando em um provedor de nuvem.
+:::projeto nuvem | nuvem/pacote | Um serviço em contêiner e na nuvem | essencial | 8
+**O que é.** Um serviço pequeno, empacotado com Docker, testado a cada push e rodando em um provedor de nuvem. Se você já fez uma API, use a sua. Se não, comece com a que está logo abaixo.
+
+**Ainda não tem uma API?** Use esta. Ela diz se uma temperatura pede casaco, e o teste vem junto. Instale com `pip install "fastapi[standard]" pytest`.
+
+```python
+# main.py
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/casaco")
+def casaco(graus: float):
+    return {"graus": graus, "leve_casaco": graus < 18}
+```
+
+```python
+# test_main.py
+from fastapi.testclient import TestClient
+from main import app
+
+def test_dia_frio():
+    r = TestClient(app).get("/casaco", params={"graus": 12})
+    assert r.json()["leve_casaco"] is True
+```
 
 **Passos**
-1. Escreva o Dockerfile e o Compose com API e PostgreSQL.
+1. Escreva o Dockerfile e um Compose. Se o serviço usa banco, ponha o PostgreSQL junto.
 2. Configure o GitHub Actions para testar, construir a imagem e barrar o que falhar.
 3. Antes do deploy, crie um alerta de orçamento baixo.
 4. Publique. Prefira um serviço simples de contêiner a montar servidores.
@@ -1139,7 +1162,7 @@ Antes de comemorar um número, pergunto: quantos casos?
 **O que é.** Um currículo simples, honesto e pronto para adaptar a cada vaga de estágio ou júnior.
 
 **Passos**
-1. No topo: nome, cidade, contato, LinkedIn e GitHub. Logo abaixo, uma linha com o que você busca.
+1. No topo: nome, cidade, contato, LinkedIn e o link dos seus projetos. Logo abaixo, uma linha com o que você busca.
 2. Formação, com o semestre atual e a previsão de conclusão. Para estágio, isso é filtro.
 3. Projetos antes de cursos. Enquanto não houver um pronto, escreva só o que está em andamento, com esse nome.
 4. Experiência: conte o que você já fez que se parece com a vaga, mesmo que o cargo não fosse de tecnologia. Use números que você possa explicar.

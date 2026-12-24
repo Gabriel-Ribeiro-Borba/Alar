@@ -897,7 +897,7 @@ Imagem: Vídeo acelerado do robô preenchendo a tela, com o contador de linhas a
 - Você conta em 60 segundos, com um número verdadeiro.
 
 :::projeto chegada | chegada/simulados | Três entrevistas simuladas | essencial | 4
-**O que é.** Três simulações: uma técnica, uma sobre o seu projeto e uma sobre comportamento.
+**O que é.** Três simulações: uma do teste que a sua área costuma pedir, uma sobre o seu projeto e uma sobre comportamento.
 
 **Passos**
 1. Use o tutor no modo Entrevistador.

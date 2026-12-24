@@ -17,6 +17,10 @@ Público: brasileiros no começo da carreira. Texto claro, frases curtas, sem ja
 - A área é o contexto de tudo, e não uma aba. Sem área escolhida, só aparece a escolha. Texto, projeto ou post de etapa compartilhada não pode supor uma área: o que for só de IA vai em `SO_IA`.
 - Ciclo de cada etapa: estude, construa, conte. `P.proximo` segue essa ordem. O post tem `Quando: estudo` ou projeto, e só aparece quando a pessoa já tem o que contar.
 - **Carga curta.** Trilha de até 330 horas e nível de até 75, conferidos no teste. Curso longo vira opção "para ir mais fundo", e `f` diz qual parte ver. Não esconda horas: corte.
+- **Etapa compartilhada muda por área em `AJUSTES`** (`dados/areas.js`): promover, tirar ou mover um passo, dizer que a área não entrega código, por onde se entra (`ponte`) e o ensaio de entrevista (`treino`). O teste barra pandas antes do Python e LeetCode para quem não programa.
+- Projeto de etapa compartilhada não pode supor a etapa anterior ("a sua API"): diga o que fazer se a pessoa não tiver.
+- Não indique aula solta de uma série como passo obrigatório. Prefira a série inteira ou o guia oficial.
+- Material sem `q` aparece como "Escolha da Alar, sem indicação de terceiros conferida". Só ponha `q` depois de abrir a página e ler o nome nela. Texto dos próprios autores não conta.
 - Todo projeto essencial precisa de uma linha em `dados/mais.js`.
 - Post: ideia (gancho, o que contar e imagem), e não texto pronto.
 - **Escolher é experimentar.** Não há questionário: quem nunca programou não sabe dizer se gosta. A pessoa faz oito situações de trabalho (`DESAFIOS`), diz se quer repetir, e o resultado mostra o que ela fez, a parte chata e o que não combinou. O gosto pesa mais que o acerto. O teste simula respostas ao acaso: toda área precisa poder sair em primeiro, e nenhuma passa de 12%.
@@ -60,7 +64,7 @@ HTML, CSS e JavaScript puros. Sem framework, sem build, sem dependências. Todos
 |---|---|
 | `dados/etapas.js` | `FASES`, `ETAPAS`, `TRILHAS`, `LIVROS`, `PORTFOLIO` e `MARCO`. O formato está no comentário do topo |
 | `dados/perguntas.js` | `PERGUNTAS`: o que a pessoa explica para concluir a etapa e nas revisões |
-| `dados/areas.js` | `AREAS`, `IMAGENS` e `FONTES` |
+| `dados/areas.js` | `AREAS`, `AJUSTES`, `IMAGENS` e `FONTES` |
 | `dados/escolha.js` | `DESAFIOS`, `CENA` e `LADO`: o "Experimente" e a comparação |
 | `js/experimente.js` | As cenas dos desafios, a conta e o resultado |
 | `dados/*-areas.*` | Etapas, perguntas, projetos e posts das outras áreas |
@@ -120,4 +124,5 @@ Diga o que testou e o que não testou.
 ## O que falta
 
 - [ ] Testar o tutor respondendo dentro do claude.ai na versão atual.
+- [ ] Achar indicação de terceiros para os materiais que ainda não têm, a começar pelos obrigatórios.
 - [ ] Repetir a conferência dos links de tempos em tempos. A última lista pendente foi conferida em 24/12/2026. A O'Reilly bloqueia acesso automático: confira os livros dela no navegador.

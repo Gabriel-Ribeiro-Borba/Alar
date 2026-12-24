@@ -66,7 +66,7 @@ window.ETAPAS = [
   mercado: "Controle de versão é usado por 74% dos profissionais brasileiros de IA que detalharam suas ferramentas.",
   passos: [
     { id: "missing", t: "curso", n: "The Missing Semester, edição 2026", a: "MIT", l: "en", c: "grátis", h: 18, u: "https://missing.csail.mit.edu/", y: "MSgoeuMqUmU", f: "As nove aulas, com os exercícios. A edição de 2026 já inclui programar com agentes.", p: "Ensina shell, Git, depuração e ambiente: o que se espera que você já saiba no primeiro dia." },
-    { id: "gitbranching", t: "pratica", n: "Learn Git Branching", a: "Peter Cottle", l: "pt", c: "grátis", h: 2, u: "https://learngitbranching.js.org/?locale=pt_BR", f: "Só a trilha principal, até a quarta lição.", p: "Um jogo que desenha as branches enquanto você digita os comandos." }
+    { id: "gitbranching", t: "pratica", n: "Learn Git Branching", a: "Peter Cottle", l: "pt", c: "grátis", h: 2, u: "https://learngitbranching.js.org/?locale=pt_BR", f: "Só a trilha principal, até a quarta lição.", p: "Um jogo que desenha as branches enquanto você digita os comandos.", q: ["Documentação do GitHub", "https://docs.github.com/en/get-started/start-your-journey/git-and-github-learning-resources"] }
   ],
   opcoes: [
     { id: "gh-skills", t: "pratica", n: "Introduction to GitHub", a: "GitHub Skills", l: "en", c: "grátis", h: 1, u: "https://github.com/skills/introduction-to-github", f: "Abra seu primeiro pull request guiado.", g: "fundo", p: "Você aprende fazendo, em um repositório seu." },
@@ -85,7 +85,7 @@ window.ETAPAS = [
   ],
   opcoes: [
     { id: "sqlbolt", t: "pratica", n: "SQLBolt", a: "sqlbolt.com", l: "en", c: "grátis", h: 5, u: "https://sqlbolt.com/", f: "Todas as lições, no navegador.", g: "fundo", p: "Curto e prático. Em um fim de semana você já consulta um banco." },
-    { id: "teo-sql", sub: "cs50sql", f: "Na ordem, digitando junto. Pule as aulas do que você já domina.", t: "curso", n: "Aprenda SQL", a: "Téo Me Why", l: "pt", c: "grátis", h: 18, u: yt("", "PLvlkVRRKOYFRo651oD0JptVqfQGDvMi3j"), y: "VmkJG8awKqM", g: "pt", p: "Trinta aulas em português, de quem trabalha com dados. Substitui o CS50 SQL." },
+    { id: "teo-sql", sub: "cs50sql", f: "Na ordem, digitando junto. Pule as aulas do que você já domina.", t: "curso", n: "Aprenda SQL", a: "Téo Me Why", l: "pt", c: "grátis", h: 18, u: yt("", "PLvlkVRRKOYFRo651oD0JptVqfQGDvMi3j"), y: "VmkJG8awKqM", g: "pt", p: "Trinta aulas em português, de quem trabalha com dados. Substitui o CS50 SQL.", q: ["Data Hackers, sobre o canal", "https://www.datahackers.news/p/10-formas-de-aprender-sql-gratuitamente"] },
     { id: "pgex", t: "pratica", n: "PostgreSQL Exercises", a: "pgexercises.com", l: "en", c: "grátis", h: 8, u: "https://pgexercises.com/", g: "fundo", p: "Consultas de nível de entrevista, com explicação." },
     { id: "excel-hashtag", t: "video", n: "Curso de Excel: saia do zero em 2 horas", a: "Hashtag Treinamentos", l: "pt", c: "grátis", h: 4, u: yt("xrXYpn-wqIk"), y: "xrXYpn-wqIk", g: "pt", f: "Faça junto. Depois refaça sozinho uma tabela dinâmica e um PROCV ou PROCX.", p: "Planilha aparece em quase todo estágio de dados." },
     { id: "powerbi-hashtag", t: "video", n: "Curso básico de Power BI 2026", a: "Hashtag Treinamentos", l: "pt", c: "grátis", h: 5, u: yt("7cUrsltJbEI"), y: "7cUrsltJbEI", g: "pt", f: "Monte o painel junto com a aula. Precisa de Windows; sem ele, use o Looker Studio.", p: "A ferramenta de painéis mais usada por quem começa na área no Brasil." },
@@ -129,21 +129,21 @@ window.ETAPAS = [
   porque: "A diferença entre um projeto de estudo e um sistema é rodar fora do seu computador.",
   mercado: "CI/CD aparece em 37% das vagas, AWS em 39%, Docker em 24%. No Brasil, 63% dos profissionais de IA que responderam usam AWS.",
   passos: [
-    { id: "nana-docker", t: "video", n: "Docker Crash Course for Absolute Beginners", a: "TechWorld with Nana", l: "en", c: "grátis", h: 3, u: yt("pg19Z8LL06w"), y: "pg19Z8LL06w", f: "Assista e empacote a sua API da etapa anterior.", p: "A explicação mais clara do que é um contêiner e por que ele existe.", q: ["3,2 milhões de visualizações", yt("pg19Z8LL06w")] },
-    { id: "gh-actions", t: "video", n: "GitHub Actions: CI/CD com Docker", a: "TechWorld with Nana", l: "en", c: "grátis", h: 2, u: yt("R8_veQiYBjI"), y: "R8_veQiYBjI", f: "Faça os testes da sua API rodarem a cada push.", p: "Trinta minutos que automatizam o resto da sua carreira." }
+    { id: "nana-docker", t: "video", n: "Docker Crash Course for Absolute Beginners", a: "TechWorld with Nana", l: "en", c: "grátis", h: 3, u: yt("pg19Z8LL06w"), y: "pg19Z8LL06w", f: "Assista e empacote o serviço do projeto desta etapa.", p: "A explicação mais clara do que é um contêiner e por que ele existe.", q: ["3,2 milhões de visualizações", yt("pg19Z8LL06w")] },
+    { id: "gh-actions", t: "video", n: "GitHub Actions: CI/CD com Docker", a: "TechWorld with Nana", l: "en", c: "grátis", h: 2, u: yt("R8_veQiYBjI"), y: "R8_veQiYBjI", f: "Faça os testes do seu projeto rodarem a cada push.", p: "Trinta minutos que automatizam o resto da sua carreira.", q: ["roadmap.sh, na trilha de Git e GitHub", "https://roadmap.sh/git-github"] }
   ],
   opcoes: [
     { id: "devops-docker", t: "curso", n: "DevOps with Docker", a: "Universidade de Helsinque", l: "en", c: "grátis", h: 25, u: "https://devopswithdocker.com/", f: "Faça as três partes: contêineres, Compose e segurança. Se a turma já tiver encerrado, use o material e confira os exercícios por conta própria.", g: "fundo", p: "Curso universitário baseado em exercícios, atualizado todo ano." },
     { id: "aws-pt", t: "curso", n: "AWS Cloud Practitioner completo", a: "Adriano Torres", l: "pt", c: "grátis", h: 10, u: yt("", "PLVBRdF4xJ2gs"), y: "bMOlwW_MQCs", f: "Só conceitos, computação, armazenamento, rede e custos. A prova é paga e opcional.", g: "fundo", p: "O vocabulário de nuvem que aparece em entrevistas, em português." },
-    { id: "kipper-docker", sub: "nana-docker", f: "Assista e empacote a sua API da etapa anterior.", t: "video", n: "Aprenda Docker do zero, com deploy", a: "Fernanda Kipper", l: "pt", c: "grátis", h: 1.5, u: yt("DdoncfOdru8"), y: "DdoncfOdru8", g: "pt", p: "Em português, com um projeto indo ao ar." },
+    { id: "kipper-docker", sub: "nana-docker", f: "Assista e empacote o serviço do projeto desta etapa.", t: "video", n: "Aprenda Docker do zero, com deploy", a: "Fernanda Kipper", l: "pt", c: "grátis", h: 1.5, u: yt("DdoncfOdru8"), y: "DdoncfOdru8", g: "pt", p: "Em português, com um projeto indo ao ar." },
     { id: "otavio-docker", f: "Faça junto, com um projeto seu.", t: "video", n: "Docker: do iniciante ao avançado", a: "Otávio Miranda", l: "pt", c: "grátis", h: 4, u: yt("IeyO3TnHcaw"), y: "IeyO3TnHcaw", g: "pt", p: "Mais completo, com foco em Python." },
-    { id: "kipper-actions", sub: "gh-actions", t: "video", n: "CI com GitHub Actions", a: "Fernanda Kipper", l: "pt", c: "grátis", h: 1.5, u: yt("F51HlrEeedw"), y: "F51HlrEeedw", g: "pt", f: "Faça os testes da sua API rodarem a cada push.", p: "Quinze minutos, com o fluxo inteiro." }
+    { id: "kipper-actions", sub: "gh-actions", t: "video", n: "CI com GitHub Actions", a: "Fernanda Kipper", l: "pt", c: "grátis", h: 1.5, u: yt("F51HlrEeedw"), y: "F51HlrEeedw", g: "pt", f: "Faça os testes do seu projeto rodarem a cada push.", p: "Quinze minutos, com o fluxo inteiro." }
   ],
   livros: ["ddia:Só depois de trabalhar com sistemas. Base para entrevistas de arquitetura."],
   pronto: ["Qualquer pessoa roda meu projeto com um comando.", "Um push quebrado é barrado sozinho.", "Tenho um alerta de orçamento na conta de nuvem."] },
 
 { id: "dev-ia", fase: 4, nome: "Programar com agentes", titulo: "Especifique, delegue e revise",
-  porque: "Agora que você sabe programar, aprenda a trabalhar como os times trabalham: com agentes escrevendo e você decidindo.",
+  porque: "Agentes já escrevem código e configuração em muitos times. Aprenda a trabalhar assim: eles escrevem, e você decide, confere e assume.",
   mercado: "48% dos desenvolvedores confiam na IA quando conseguem conferir a resposta, e só 7% confiam nela para decisões importantes. Empresas já testam em entrevista como você dirige e confere.",
   passos: [
     { id: "ng-prompt", t: "curso", n: "Full AI Prompting Course", a: "Andrew Ng, DeepLearning.AI", l: "en", c: "grátis", h: 5, u: yt("8ib4Qnh2HFE"), y: "8ib4Qnh2HFE", f: "Curso inteiro no YouTube. Aplique cada técnica em um problema seu.", p: "A base para pedir bem, por quem mais ensinou IA no mundo.", q: ["Quase 1 milhão de visualizações em sete meses", yt("8ib4Qnh2HFE")] },
@@ -172,7 +172,7 @@ window.ETAPAS = [
   opcoes: [
     { id: "statquest-stats", t: "video", n: "Statistics Fundamentals", a: "StatQuest, Josh Starmer", l: "en", c: "grátis", h: 10, u: yt("", "PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9"), y: "qBigTkBLU6g", f: "Distribuições, média, variância, p-valor e intervalos de confiança.", g: "fundo", p: "Estatística explicada com calma. Você vai usar em toda avaliação de modelo.", q: LAB },
     { id: "poli-usp", t: "curso", n: "Álgebra Linear 1, MAT3457", a: "Escola Politécnica da USP", l: "pt", c: "grátis", h: 40, u: yt("-JcQJFNVjaA"), y: "-JcQJFNVjaA", g: "pt", p: "As aulas gravadas da graduação da Poli. Use para ir a fundo em um tema, não para ver tudo." },
-    { id: "teo-stats", f: "Na ordem, com o código. Pule o que já viu na faculdade.", t: "curso", n: "Estatística 2025", a: "Téo Me Why", l: "pt", c: "grátis", h: 14, u: yt("", "PLvlkVRRKOYFQGIZdz7BycJet9OncyXlbq"), g: "pt", p: "Estatística aplicada a dados, em português, com código." }
+    { id: "teo-stats", f: "Na ordem, com o código. Pule o que já viu na faculdade.", t: "curso", n: "Estatística 2025", a: "Téo Me Why", l: "pt", c: "grátis", h: 14, u: yt("", "PLvlkVRRKOYFQGIZdz7BycJet9OncyXlbq"), g: "pt", p: "Estatística aplicada a dados, em português, com código.", q: ["Data Hackers, sobre o canal", "https://www.datahackers.news/p/10-formas-de-aprender-sql-gratuitamente"] }
   ],
   livros: ["mml:Gratuito em PDF. Consulta, não leitura de ponta a ponta."],
   pronto: ["Explico o que é produto escalar com um desenho.", "Sei o que uma derivada diz sobre subir ou descer.", "Entendo por que uma amostra de 20 casos engana."] },
@@ -185,7 +185,7 @@ window.ETAPAS = [
   ],
   opcoes: [
     { id: "ng-mls", t: "curso", n: "Machine Learning Specialization", a: "Andrew Ng, Stanford e DeepLearning.AI", l: "en", c: "vídeos grátis", h: 45, u: "https://www.deeplearning.ai/specializations/machine-learning", y: "SZz1qC-X1uA", f: "Assista como ouvinte. Faça os cursos 1 e 2 inteiros e o 3 por cima.", g: "fundo", p: "O curso de IA mais feito do mundo, e ainda o melhor começo.", q: ["4,8 milhões de alunos desde 2012, nota 4,9", "https://www.deeplearning.ai/specializations/machine-learning"] },
-    { id: "teo-ml", f: "As 25 aulas, com o projeto.", t: "curso", n: "Machine Learning 2025", a: "Téo Me Why", l: "pt", c: "grátis", h: 16, u: yt("", "PLvlkVRRKOYFR6_LmNcJliicNan2TYeFO2"), y: "oz_rZ92Tmls", g: "pt", p: "Vinte e cinco aulas em português, com projeto real." },
+    { id: "teo-ml", f: "As 25 aulas, com o projeto.", t: "curso", n: "Machine Learning 2025", a: "Téo Me Why", l: "pt", c: "grátis", h: 16, u: yt("", "PLvlkVRRKOYFR6_LmNcJliicNan2TYeFO2"), y: "oz_rZ92Tmls", g: "pt", p: "Vinte e cinco aulas em português, com projeto real.", q: ["Data Hackers, sobre o canal", "https://www.datahackers.news/p/10-formas-de-aprender-sql-gratuitamente"] },
     { id: "ml-zoomcamp", t: "curso", n: "Machine Learning Zoomcamp", a: "Alexey Grigorev, DataTalks.Club", l: "en", c: "grátis", h: 90, u: "https://github.com/DataTalksClub/machine-learning-zoomcamp", g: "fundo", p: "Mais voltado a engenharia, com deploy e projetos avaliados pela comunidade." },
     { id: "statquest-ml", t: "video", n: "Machine Learning, a coleção", a: "StatQuest, Josh Starmer", l: "en", c: "grátis", h: 20, u: yt("", "PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF"), y: "Gv9_4yMHFhI", p: "Para consultar quando travar em um algoritmo." }
   ],
@@ -386,7 +386,7 @@ window.TRILHAS = [
     { id: "exponent-comp", t: "video", n: "Top 10 behavioral interview questions", a: "Exponent", l: "en", c: "grátis", h: .5, u: yt("T25I2FQ9Mok"), y: "T25I2FQ9Mok", p: "As perguntas comportamentais que mais aparecem." }
   ],
   livros: [],
-  pronto: ["Leio documentação sem traduzir palavra por palavra.", "Escrevo commits, issues e README em inglês.", "Conto um projeto em inglês por dois minutos."] },
+  pronto: ["Leio documentação sem traduzir palavra por palavra.", "Escrevo em inglês sobre o meu trabalho: uma mensagem, um relato, a apresentação de um projeto.", "Conto um projeto em inglês por dois minutos."] },
 { id: "carreira", nome: "Carreira e LinkedIn", titulo: "Ser encontrado, entendido e lembrado", trilha: true,
   porque: "Projeto que ninguém vê não gera entrevista. Publique o que aprende desde a primeira etapa.",
   mercado: "Nos relatos reunidos no guia, indicação pesa mais que candidatura fria, e contato direto com quem contrata funciona.",
