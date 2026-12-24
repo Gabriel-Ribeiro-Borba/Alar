@@ -52,6 +52,17 @@ for (const a of w.AREAS) {
   const h = L => w.P.soma(L.filter(e => !e.opcional)).total, N = w.FASES.map(f => h(w.ETAPAS.filter(e => e.fase === f.id))); horas.push(`${a.id} ${h(w.ETAPAS)} (${N.join(" ")})`);
   exige(h(w.ETAPAS) <= 330, `${a.id}: trilha com ${h(w.ETAPAS)} horas, o limite é 330`); exige(N.every(n => n >= 10 && n <= 75), `${a.id}: nível longo demais: ${N}`);
 }
+// Ajustes por área: nada pode depender do que a pessoa ainda não viu, nem cobrar programação de quem não programa.
+for (const a of w.AREAS) {
+  Z.usar(a.id); const aj = w.AJUSTES[a.id], E = w.ETAPAS, onde = id => E.findIndex(e => e.id === id), tem = k => E.findIndex(e => e.passos.some(p => p.k === k)); exige(aj, a.id + ": falta em AJUSTES"); if (!aj) continue;
+  const ch = [...(aj.mais || []), ...(aj.sem || []).filter(k => !k.startsWith("livro:")), ...Object.values(aj.com || {}).flat()]; exige(ch.every(k => Z.item[k]) && Object.keys(aj.com || {}).every(id => onde(id) >= 0), `${a.id}: ajuste com item ou etapa inexistente`);
+  exige(E.every(e => e.passos.length && new Set([...e.passos, ...e.opcoes]).size === e.passos.length + e.opcoes.length), a.id + ": etapa vazia ou item repetido depois do ajuste");
+  exige((aj.mais || []).every(k => tem(k) >= 0), a.id + ": item promovido que não apareceu");
+  const pd = tem("dados/kaggle-pandas"); exige(pd < 0 || onde("python") >= 0 && onde("python") <= pd, a.id + ": pandas antes do Python");
+  if (aj.codigo === false) exige(!E.filter(e => !e.opcional).some(e => e.passos.some(p => /leet|neetcode|carreira\/kich/.test(p.k))), a.id + ": cobra código de quem não programa");
+  if (onde("chegada") >= 0) exige(aj.treino?.length === 3, a.id + ": treino de entrevista com três itens"); if (onde("git") < 0) exige(!w.MARCO.precisa.includes("git/perfil"), a.id + ": marco pede GitHub sem ensinar");
+  exige(w.MARCO.precisa.every(id => !Z.projeto[id] || E.some(e => e.id === Z.projeto[id].est) || w.TRILHAS.some(e => e.id === Z.projeto[id].est)), a.id + ": marco com projeto de fora da trilha");
+}
 for (const e of w.EXTRA) exige(w.AREAS.some(a => a.etapas.includes(e)), "etapa sem área: " + e.id);
 // Experimente: pesos, textos e uma simulação de respostas ao acaso. Toda área precisa poder sair em primeiro, e nenhuma pode dominar.
 const ID = w.AREAS.map(a => a.id), { ORDEM, pontos, CENAS } = w.Exp; exige([...ORDEM].sort().join() === w.DESAFIOS.map(d => d.id).sort().join() && ORDEM.every(d => CENAS[d]), "desafio sem cena ou fora da ordem");

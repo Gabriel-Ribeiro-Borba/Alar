@@ -14,18 +14,18 @@ window.ESTAGIO = { n: 126, det: 95, usa: [["Python", 95], ["Planilhas", 82], ["S
 
 // Inglês em degraus. Cada degrau: como usar os materiais em inglês, o que fazer em cada dia útil (15 minutos) e o sinal de que pode subir.
 window.ESCADA = [
-  { nome: "Primeiras palavras", agora: "Estude tudo em português. O inglês entra só como vocabulário de programação.",
-    dias: ["Uma aula da playlist Inglês para profissionais de TI.", "Anote cinco palavras em inglês que apareceram no seu estudo e escreva uma frase com cada uma.", "Mais uma aula da playlist. Repita em voz alta.", "Leia uma mensagem de erro do seu código sem traduzir. Depois confira.", "Revise as palavras da semana, tapando a tradução."],
-    subir: ["Reconheço 50 palavras comuns de programação.", "Entendo a maioria das mensagens de erro curtas."] },
+  { nome: "Primeiras palavras", agora: "Estude tudo em português. O inglês entra só como vocabulário da sua área.",
+    dias: ["Uma aula da playlist Inglês para profissionais de TI.", "Anote cinco palavras em inglês que apareceram no seu estudo e escreva uma frase com cada uma.", "Mais uma aula da playlist. Repita em voz alta.", "Leia em inglês um aviso, um menu ou uma mensagem de erro da ferramenta que você usa. Depois confira.", "Revise as palavras da semana, tapando a tradução."],
+    subir: ["Reconheço 50 palavras comuns da minha área.", "Entendo a maioria dos avisos e erros curtos."] },
   { nome: "Ler com apoio", agora: "Continue em português. Leia em inglês textos curtos, com o tradutor ao lado.",
-    dias: ["Uma lição do curso A2 da freeCodeCamp.", "Leia um parágrafo de documentação. Diga em português o que entendeu e só então traduza.", "Mais uma lição do A2.", "Leia o README de um projeto em inglês e anote três frases úteis.", "Escreva em inglês a mensagem de um commit seu. Peça correção ao tutor, no modo Conversa em inglês."],
-    subir: ["Leio um README curto e entendo a ideia geral.", "Terminei metade do curso A2."] },
+    dias: ["Uma lição do curso A2 da freeCodeCamp.", "Leia um parágrafo da ajuda de uma ferramenta que você usa. Diga em português o que entendeu e só então traduza.", "Mais uma lição do A2.", "Leia a apresentação de um projeto da sua área em inglês e anote três frases úteis.", "Escreva em inglês uma frase sobre o que você fez hoje. Peça correção ao tutor, no modo Conversa em inglês."],
+    subir: ["Leio um texto curto da minha área e entendo a ideia geral.", "Terminei metade do curso A2."] },
   { nome: "Ver com legenda em português", agora: "Já dá para ver vídeos curtos em inglês, com legenda em português. Os cursos longos seguem em português.",
     dias: ["Cinco minutos de um vídeo do roteiro, com áudio em inglês e legenda em português.", "Os mesmos cinco minutos, agora com legenda em inglês.", "Uma lição do A2 ou do B1.", "Grave um minuto contando o que estudou hoje, em inglês. Não regrave.", "Leia um texto curto do roteiro sem tradutor. Marque só o que travou."],
     subir: ["Sigo um vídeo de dez minutos com legenda em português sem me perder.", "Terminei o curso A2."] },
   { nome: "Ver com legenda em inglês", agora: "Troque um curso por vez para o original. Se a matéria for difícil, volte para o português sem culpa.",
-    dias: ["Dez minutos de um vídeo do roteiro com legenda em inglês.", "Uma lição do B1.", "Escreva o resumo de um projeto seu em inglês, em cinco frases.", "Converse dez minutos com o tutor, no modo Conversa em inglês.", "Reescreva em inglês um trecho do seu melhor README."],
-    subir: ["Entendo uma aula de 20 minutos com legenda em inglês.", "Escrevo um README em inglês com pouca correção."] },
+    dias: ["Dez minutos de um vídeo do roteiro com legenda em inglês.", "Uma lição do B1.", "Escreva o resumo de um projeto seu em inglês, em cinco frases.", "Converse dez minutos com o tutor, no modo Conversa em inglês.", "Reescreva em inglês a apresentação do seu melhor projeto."],
+    subir: ["Entendo uma aula de 20 minutos com legenda em inglês.", "Apresento um projeto por escrito, em inglês, com pouca correção."] },
   { nome: "Estudar em inglês", agora: "Use os originais. Desligue Priorizar português quando se sentir à vontade.",
     dias: ["Uma aula do roteiro em inglês, sem legenda.", "Conte um projeto em inglês em um minuto e grave.", "Leia um artigo técnico do roteiro.", "Responda em inglês a uma pergunta de entrevista.", "Um episódio curto de podcast da área."],
     subir: [] }
