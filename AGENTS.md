@@ -30,6 +30,7 @@ Os papéis estão em `.claude/agents/`: `pedagogia`, `curadoria`, `projetos`, `c
 
 - É opcional, pedida pelo dono em 24/12/2026. Tudo precisa funcionar sem ela. O passo a passo e os cuidados estão em `docs/CONTAS.md`.
 - `dados/conta.js` vazio desliga as contas: nada de login aparece. No artefato do claude.ai, o banco é o do Claude, e o login não aparece.
+- "Entrar com GitHub" só aparece quando está ligado no Supabase (`Conta.temGitHub`).
 - Progresso de uma pessoa nunca entra na conta de outra. Quem mexer em `abre`, `sair` ou `fecha`, em `js/conta.js`, roda `testes/conta.mjs`.
 - Tabela nova precisa de RLS e de `grant` explícito em `banco/esquema.sql`, e de uma linha em `testes/banco.sql`.
 - O perfil (`#perfil`) mostra só o que a pessoa marcou. Sem nota, nível ou comparação com os outros.
@@ -169,7 +170,7 @@ Diga o que testou e o que não testou.
 
 ## O que falta
 
-- [ ] Terminar de ligar as contas no painel do Supabase: endereço do site, senha de 8 caracteres e SMTP próprio (a lista está em `docs/CONTAS.md`). Antes de divulgar, decidir idade mínima e canal para pedidos sobre dados.
+- [ ] Terminar de ligar as contas no painel do Supabase: GitHub e, para o cadastro por e-mail, SMTP próprio (a lista está em `docs/CONTAS.md`). Antes de divulgar, decidir idade mínima e canal para pedidos sobre dados.
 - [ ] Testar o tutor respondendo dentro do claude.ai na versão atual.
 - [ ] Aprofundar, com contagem de vagas: back-end, front-end, QA e IA. Suporte e análise de dados estão feitos.
 - [ ] Abrir e conferir o conteúdo dos 142 materiais com conferência pendente, a começar pelos obrigatórios. A lista está no painel editorial.
