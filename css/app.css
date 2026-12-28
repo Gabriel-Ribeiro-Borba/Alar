@@ -255,3 +255,4 @@ main:has(+.fim:not([hidden]))>:is(.pagina,.etapa){padding-bottom:40px}.volta.fim
 /* entrar e criar conta */
 .conta-f form{display:grid;gap:7px;max-width:420px;margin-top:30px}.conta-f form>label:not(:first-child):not(.liga){margin-top:12px}.conta-f .cheio{margin-top:8px}.conta-f form~p{max-width:420px;margin-top:20px}.outros{display:flex;flex-wrap:wrap;gap:4px 24px}.outros a{padding:9px 0}.erro-f{color:light-dark(#a33325,#f08c7d);font-weight:500}.erro-f:empty{display:none}.conta-f .lide+p{margin-top:16px}.conta-f .acoes{margin-top:24px}.conta-f h1:focus{outline:none}
 #dialogo p+p{margin-top:10px}
+.gh{max-width:420px}.gh:empty{display:none}.gh .botao{width:100%}.gh .ou{margin:14px 0;text-align:center;color:var(--apoio)}.gh .meta{margin-top:8px}

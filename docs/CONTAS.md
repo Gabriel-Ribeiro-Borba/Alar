@@ -8,10 +8,10 @@ Com `dados/conta.js` vazio, o site não mostra nada de login. O perfil e o progr
 
 - [x] Projeto `alar` criado em 24/12/2026, no plano grátis, em São Paulo.
 - [x] Tabelas e regras instaladas. `testes/banco.sql` passou no projeto real.
-- [x] `dados/conta.js` preenchido. Entrar, sincronizar, trocar senha, sair e excluir foram testados no projeto real. Falta testar o cadastro com o link do e-mail.
-- [ ] [Endereço do site](https://supabase.com/dashboard/project/swijzpxcixprwxxacdlw/auth/url-configuration) (passo 3). Sem ele, o link do e-mail abre um endereço errado.
-- [ ] [Senha de 8 caracteres](https://supabase.com/dashboard/project/swijzpxcixprwxxacdlw/auth/providers) (passo 4).
-- [ ] [Servidor de e-mail](https://supabase.com/dashboard/project/swijzpxcixprwxxacdlw/auth/smtp) (passo 5). Sem ele, só quem é da equipe do projeto consegue criar conta.
+- [x] `dados/conta.js` preenchido. Entrar, sincronizar, trocar senha, sair e excluir foram testados no projeto real.
+- [x] Endereço do site (passo 3) e senha de 8 caracteres (passo 4) configurados no painel.
+- [ ] [GitHub](https://supabase.com/dashboard/project/swijzpxcixprwxxacdlw/auth/providers) (veja "Entrar com GitHub"). O botão aparece sozinho quando ele for ligado.
+- [ ] [Servidor de e-mail](https://supabase.com/dashboard/project/swijzpxcixprwxxacdlw/auth/smtp) (passo 5). Sem ele, só quem é da equipe do projeto consegue criar conta com e-mail e senha.
 
 O aviso do Supabase sobre `excluir_conta` é esperado: a função roda com permissão maior, mas só apaga a conta de quem a chama.
 
@@ -27,11 +27,20 @@ O aviso do Supabase sobre `excluir_conta` é esperado: a função roda com permi
 
 A chave publishable é feita para ficar pública. Quem protege os dados são as regras do banco. **Nunca** ponha no repositório a chave secret, a `service_role` nem a senha do banco.
 
+## Entrar com GitHub
+
+Não depende de envio de e-mail. O site pergunta ao Supabase se o GitHub está ligado, e só então mostra o botão.
+
+1. No GitHub, crie um [OAuth app](https://github.com/settings/applications/new) com o nome Alar, a página `https://gabriel-ribeiro-borba.github.io/Alar/` e o callback `https://swijzpxcixprwxxacdlw.supabase.co/auth/v1/callback`.
+2. Gere um **client secret**. Copie o Client ID e o secret para o provedor GitHub, no [painel do Supabase](https://supabase.com/dashboard/project/swijzpxcixprwxxacdlw/auth/providers). O secret nunca vai para o repositório.
+
+Quem entra pelo GitHub com o e-mail de uma conta que já existe cai na mesma conta.
+
 ## O que fica guardado
 
 | Onde | O quê |
 |---|---|
-| `auth.users`, do Supabase | e-mail e hash da senha (bcrypt). A Alar nunca vê a senha |
+| `auth.users`, do Supabase | e-mail e hash da senha (bcrypt). A Alar nunca vê a senha. De quem entra pelo GitHub, também nome, usuário e endereço da foto |
 | `perfis` | nome e data de criação |
 | `progresso` | uma linha por chave: `usuario_id`, `chave`, `valor`, `quando`. É o mesmo mapa de [`DATABASE.md`](DATABASE.md) |
 

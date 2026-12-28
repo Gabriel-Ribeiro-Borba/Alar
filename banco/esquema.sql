@@ -31,10 +31,10 @@ revoke all on public.perfis, public.progresso from anon, authenticated;
 grant select, update (nome) on public.perfis to authenticated;
 grant select, insert, update, delete on public.progresso to authenticated;
 
--- Toda conta nova ganha um perfil com o nome escrito no cadastro.
+-- Toda conta nova ganha um perfil com o nome escrito no cadastro ou informado pelo GitHub.
 create or replace function public.novo_perfil() returns trigger language plpgsql security definer set search_path = '' as $$
 begin
-  insert into public.perfis (id, nome) values (new.id, left(trim(coalesce(new.raw_user_meta_data ->> 'nome', '')), 60)) on conflict (id) do nothing;
+  insert into public.perfis (id, nome) values (new.id, left(trim(coalesce(nullif(trim(new.raw_user_meta_data ->> 'nome'), ''), new.raw_user_meta_data ->> 'full_name', new.raw_user_meta_data ->> 'user_name', '')), 60)) on conflict (id) do nothing;
   return new;
 end $$;
 drop trigger if exists alar_novo_perfil on auth.users;

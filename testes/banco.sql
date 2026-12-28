@@ -7,6 +7,9 @@ create function pg_temp.recusa(q text, m text) returns void language plpgsql as 
 create function pg_temp.sou(u text) returns void language sql as $$ select set_config('request.jwt.claims', json_build_object('sub', u)::text, true) $$;
 insert into auth.users (id, email, raw_user_meta_data) values ('00000000-0000-4000-8000-00000000000a', 'a@teste.invalid', '{"nome":"  Ana  "}'), ('00000000-0000-4000-8000-00000000000b', 'b@teste.invalid', null);
 select pg_temp.exige((select nome from public.perfis where id = '00000000-0000-4000-8000-00000000000a') = 'Ana', 'a conta nova ganha perfil com nome');
+insert into auth.users (id, email, raw_user_meta_data) values ('00000000-0000-4000-8000-00000000000c', 'c@teste.invalid', '{"full_name":"Caio","user_name":"caio1"}'), ('00000000-0000-4000-8000-00000000000d', 'd@teste.invalid', '{"user_name":"dani1"}');
+select pg_temp.exige((select string_agg(nome, ',' order by nome) from public.perfis where id in ('00000000-0000-4000-8000-00000000000c', '00000000-0000-4000-8000-00000000000d')) = 'Caio,dani1', 'quem vem do GitHub ganha o nome de lá, ou o usuário');
+delete from auth.users where id in ('00000000-0000-4000-8000-00000000000c', '00000000-0000-4000-8000-00000000000d');
 
 set local role authenticated;
 select pg_temp.sou('00000000-0000-4000-8000-00000000000a');

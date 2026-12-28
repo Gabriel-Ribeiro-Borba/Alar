@@ -63,13 +63,13 @@ addEventListener("storage", e => { if (e.key === SES && deTexto(e.oldValue)?.id 
 // O navegador pode ser dividido. Progresso sem conta só entra na conta se a pessoa disser que é dela, e o de outra conta nunca se mistura.
 const pergunta = email => new Promise(ok => { const d = document.querySelector("#dialogo"); d.innerHTML = `<form method="dialog"><h2>Juntar o progresso deste navegador?</h2><p>Já existe progresso guardado aqui, sem conta. Se ele é seu, junte com a conta <b>${Z.esc(email)}</b>.</p><p>Se é de outra pessoa, deixe separado. Ele volta a aparecer quando você sair.</p><div class="acoes"><button class="cheio" value="junta">É meu, juntar</button><button value="separa">Deixar separado</button></div></form>`; d.returnValue = "separa"; d.onclose = () => ok(d.returnValue === "junta"); d.showModal(); });
 async function abre(d, u = d.user) {
-  const s = { id: u.id, email: u.email, nome: u.user_metadata?.nome || "", desde: u.created_at, ...daResposta(d) }, dono = guardado(DONO), junta = dono || !E.tem() || await pergunta(s.email);
+  const s = { id: u.id, email: u.email, nome: ["nome", "full_name", "user_name"].map(k => u.user_metadata?.[k]).find(Boolean) || "", desde: u.created_at, ...daResposta(d) }, dono = guardado(DONO), junta = dono || !E.tem() || await pergunta(s.email);
   // Daqui até ligar não há espera: ou tudo muda, ou nada muda
   if (dono !== s.id) { if (dono) E.guarda(dono); else if (junta) E.cede(); else E.guarda("anonimo"); poe(DONO, s.id); }
   E.devolve(s.id); poe(SES, JSON.stringify(s)); await E.ligar().catch(() => {});
 }
 function fecha(apaga) { const s = sessao(), tema = E.ler("cfg:tema"); E.desligar(); if (apaga) E.limpa(); else E.guarda(s.id); poe(DONO, null); poe(SES, null); E.devolve("anonimo"); if (tema) E.gravar("cfg:tema", tema, true); }
-const volta = () => encodeURIComponent(location.origin + location.pathname);
+let ajustes = null; const volta = () => encodeURIComponent(location.origin + location.pathname);
 
 window.Conta = {
   get ativa() { return ativa(); },
@@ -78,6 +78,10 @@ window.Conta = {
   async entrar(email, password) { await abre(await pede("/auth/v1/token?grant_type=password", { metodo: "POST", corpo: { email, password } })); },
   // Devolve true quando já entrou, e false quando falta abrir o link que foi por e-mail
   async criar(nome, email, password) { const d = await pede("/auth/v1/signup?redirect_to=" + volta(), { metodo: "POST", corpo: { email, password, data: { nome } } }); if (!d?.access_token) return false; await abre(d); return true; },
+  // O GitHub só aparece quando está ligado no Supabase. Uma falha aqui apenas esconde o botão
+  temGitHub: () => ajustes ||= pede("/auth/v1/settings").then(d => !!d?.external?.github, () => { ajustes = null; return false; }),
+  // A pessoa autoriza no site do GitHub e volta com o acesso no endereço, como no link do e-mail
+  get github() { return `${base}/auth/v1/authorize?provider=github&redirect_to=${volta()}`; },
   recuperar: email => pede("/auth/v1/recover?redirect_to=" + volta(), { metodo: "POST", corpo: { email } }),
   novaSenha: password => comToken("/auth/v1/user", { metodo: "PUT", corpo: { password } }),
   async mudaNome(nome) { const s = sessao(); await comToken("/rest/v1/perfis?id=eq." + s.id, { metodo: "PATCH", corpo: { nome }, cab: { Prefer: "return=minimal" } }); poe(SES, JSON.stringify({ ...sessao(), nome })); },
@@ -87,8 +91,8 @@ window.Conta = {
   // Quem abre o link do e-mail chega com o acesso no endereço. Ele sai do endereço antes de qualquer outra coisa.
   ehLink: h => /(^|&)(access_token|error|error_code)=/.test(h),
   async chegada(h) {
-    const q = new URLSearchParams(h), t = q.get("access_token"); history.replaceState(history.state, "", "#entrar"); if (!ativa()) return "";
-    if (!t) return q.get("error_code") || "otp_expired";
+    const q = new URLSearchParams(h), t = q.get("access_token"); history.replaceState(history.state, "", location.pathname + "#entrar"); if (!ativa()) return "";
+    if (!t) return q.get("error_code") || q.get("error") || "erro";
     try { await abre({ access_token: t, refresh_token: q.get("refresh_token"), expires_in: q.get("expires_in") }, await pede("/auth/v1/user", { token: t })); history.replaceState(history.state, "", q.get("type") === "recovery" ? "#nova-senha" : "#perfil"); return ""; } catch (e) { return e.code || "erro"; }
   }
 };
